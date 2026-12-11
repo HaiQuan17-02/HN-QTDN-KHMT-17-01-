@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- ===================== TIÊU ĐỀ ===================== -->
+    <mxCell id="title" value="HRM + Chấm Công + Tính Lương &amp; Telegram API&#xa;Quy trình nghiệp vụ End-to-End | Odoo 15 ERP" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#1a1a2e;" vertex="1" parent="1">
+      <mxGeometry x="60" y="10" width="1560" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ===================== SWIMLANE CONTAINER ===================== -->
+    <mxCell id="swim_main" value="" style="shape=pool;startSize=0;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneHead=0;fillColor=none;strokeColor=#666666;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="60" y="70" width="1560" height="1060" as="geometry" />
+    </mxCell>
+
+    <!-- ===== LANE 1: HR ===== -->
+    <mxCell id="lane_hr" value="HR" style="swimlane;startSize=30;horizontal=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;fontColor=#1e4d8c;" vertex="1" parent="swim_main">
+      <mxGeometry x="0" y="0" width="1560" height="160" as="geometry" />
+    </mxCell>
+
+    <!-- HR: Tạo hồ sơ nhân viên -->
+    <mxCell id="hr_create" value="&lt;b&gt;Tạo / Cập nhật&#xa;Hồ sơ Nhân viên&lt;/b&gt;&#xa;(Module HRM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#1e4d8c;fontSize=11;fontColor=#1e4d8c;" vertex="1" parent="lane_hr">
+      <mxGeometry x="60" y="50" width="160" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- HR: Data box -->
+    <mxCell id="hr_data" value="&lt;b&gt;Dữ liệu nhân viên:&lt;/b&gt;&#xa;• Họ tên, Mã NV&#xa;• Phòng ban, Chức vụ&#xa;• Lương cơ bản&#xa;• Trạng thái làm việc&#xa;• Telegram Chat ID" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;" vertex="1" parent="lane_hr">
+      <mxGeometry x="270" y="30" width="180" height="110" as="geometry" />
+    </mxCell>
+
+    <!-- Level 1 label -->
+    <mxCell id="lv1_label" value="⭐ MỨC 1: HRM là nguồn dữ liệu nhân viên trung tâm.&#xa;Chấm công &amp; Tính lương đều lấy dữ liệu từ HRM, không nhập lại thủ công." style="text;html=1;strokeColor=#27ae60;fillColor=#d5f5e3;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;fontColor=#1e8449;fontStyle=2;" vertex="1" parent="lane_hr">
+      <mxGeometry x="500" y="40" width="480" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- ===== LANE 2: EMPLOYEE ===== -->
+    <mxCell id="lane_emp" value="Nhân Viên" style="swimlane;startSize=30;horizontal=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;fontColor=#2d6a2d;" vertex="1" parent="swim_main">
+      <mxGeometry x="0" y="160" width="1560" height="140" as="geometry" />
+    </mxCell>
+
+    <!-- Employee: checkin -->
+    <mxCell id="emp_checkin" value="&lt;b&gt;Chấm công hàng ngày&lt;/b&gt;&#xa;Check-in / Check-out" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#2d6a2d;fontSize=11;fontColor=#2d6a2d;" vertex="1" parent="lane_emp">
+      <mxGeometry x="60" y="40" width="160" height="70" as="geometry" />
+    </mxCell>
+
+    <!-- Employee: data -->
+    <mxCell id="emp_data" value="&lt;b&gt;Dữ liệu chấm công:&lt;/b&gt;&#xa;• Giờ vào / Giờ ra&#xa;• Số ngày công&#xa;• Giờ tăng ca&#xa;• Ngày nghỉ phép&#xa;• Đi muộn / về sớm" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;" vertex="1" parent="lane_emp">
+      <mxGeometry x="270" y="15" width="170" height="110" as="geometry" />
+    </mxCell>
+
+    <!-- ===== LANE 3: ODOO SYSTEM ===== -->
+    <mxCell id="lane_sys" value="Hệ Thống Odoo" style="swimlane;startSize=30;horizontal=0;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontStyle=1;fontColor=#6d1f1c;" vertex="1" parent="swim_main">
+      <mxGeometry x="0" y="300" width="1560" height="440" as="geometry" />
+    </mxCell>
+
+    <!-- System: lưu chấm công -->
+    <mxCell id="sys_save_cc" value="&lt;b&gt;Lưu bản ghi&#xa;Chấm công&lt;/b&gt;&#xa;(liên kết với NV từ HRM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontColor=#6d1f1c;" vertex="1" parent="lane_sys">
+      <mxGeometry x="60" y="60" width="160" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- System: tổng hợp -->
+    <mxCell id="sys_aggregate" value="&lt;b&gt;Tổng hợp dữ liệu&#xa;Chấm công&lt;/b&gt;&#xa;• Tổng ngày công&#xa;• Tổng giờ tăng ca&#xa;• Số ngày nghỉ&#xa;• Số lần đi muộn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontColor=#6d1f1c;" vertex="1" parent="lane_sys">
+      <mxGeometry x="430" y="40" width="160" height="120" as="geometry" />
+    </mxCell>
+
+    <!-- System: lấy data từ HRM -->
+    <mxCell id="sys_get_hrm" value="&lt;b&gt;Lấy dữ liệu từ HRM&lt;/b&gt;&#xa;• Nhân viên&#xa;• Phòng ban, Chức vụ&#xa;• Lương cơ bản" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontColor=#6d1f1c;" vertex="1" parent="lane_sys">
+      <mxGeometry x="430" y="190" width="160" height="90" as="geometry" />
+    </mxCell>
+
+    <!-- System: tạo bảng lương -->
+    <mxCell id="sys_create_bl" value="&lt;b&gt;Tự động tạo&#xa;Bảng Lương&lt;/b&gt;" style="shape=process;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontColor=#7d4a00;fontStyle=1;" vertex="1" parent="lane_sys">
+      <mxGeometry x="640" y="100" width="160" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- AUTO-CREATE label -->
+    <mxCell id="auto_create_label" value="AUTO-CREATE&#xa;PAYROLL RECORD" style="text;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=9;fontStyle=1;fontColor=#7d4a00;" vertex="1" parent="lane_sys">
+      <mxGeometry x="643" y="190" width="154" height="35" as="geometry" />
+    </mxCell>
+
+    <!-- System: tính lương -->
+    <mxCell id="sys_calc" value="&lt;b&gt;Tính lương&lt;/b&gt;&#xa;• Lương ngày = LCB ÷ 26&#xa;• Lương công = LN × ngày công&#xa;• Phụ cấp tăng ca&#xa;• Lương thực nhận&#xa;  = L.công + TC + PC - KT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontColor=#6d1f1c;align=left;" vertex="1" parent="lane_sys">
+      <mxGeometry x="850" y="50" width="190" height="130" as="geometry" />
+    </mxCell>
+
+    <!-- System: chuẩn bị thông báo -->
+    <mxCell id="sys_prep_tg" value="&lt;b&gt;Chuẩn bị tin nhắn&#xa;Telegram&lt;/b&gt;&#xa;(HTML message)" style="shape=process;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#1e4d8c;fontSize=11;fontColor=#1e4d8c;fontStyle=1;" vertex="1" parent="lane_sys">
+      <mxGeometry x="1090" y="60" width="160" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- Level 3 label -->
+    <mxCell id="lv3_label" value="🔵 MỨC 3: EXTERNAL API PROCESSING&#xa;Payroll Slip + Attendance Summary + Employee Data&#xa;→ Telegram Bot API → Notification + API Log" style="text;html=1;strokeColor=#1e4d8c;fillColor=#dae8fc;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;fontColor=#1e4d8c;fontStyle=2;" vertex="1" parent="lane_sys">
+      <mxGeometry x="1090" y="160" width="410" height="70" as="geometry" />
+    </mxCell>
+
+    <!-- API Input box -->
+    <mxCell id="api_input" value="&lt;b&gt;INPUT:&lt;/b&gt;&#xa;• Dữ liệu NV từ HRM&#xa;• Tổng hợp chấm công&#xa;• Số liệu bảng lương&#xa;• Telegram Chat ID&#xa;• Bot Token (Config)" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#1e4d8c;fontSize=10;align=left;fontColor=#1e4d8c;" vertex="1" parent="lane_sys">
+      <mxGeometry x="1090" y="250" width="175" height="130" as="geometry" />
+    </mxCell>
+
+    <!-- System: gửi Telegram -->
+    <mxCell id="sys_send_tg" value="&lt;b&gt;Gọi Telegram&#xa;Bot API&lt;/b&gt;&#xa;POST /sendMessage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#1e4d8c;fontSize=11;fontColor=#1e4d8c;fontStyle=1;" vertex="1" parent="lane_sys">
+      <mxGeometry x="1310" y="70" width="160" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- System: lưu log -->
+    <mxCell id="sys_log" value="&lt;b&gt;Lưu API Log&lt;/b&gt;&#xa;(thong_bao_log)&#xa;• Trạng thái gửi&#xa;• Thời gian gửi&#xa;• Nội dung tin&#xa;• Phản hồi API&#xa;• Lỗi (nếu có)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontColor=#7d4a00;align=center;" vertex="1" parent="lane_sys">
+      <mxGeometry x="1320" y="230" width="145" height="130" as="geometry" />
+    </mxCell>
+
+    <!-- OUTPUT box -->
+    <mxCell id="api_output" value="&lt;b&gt;OUTPUT:&lt;/b&gt;&#xa;• ok: true/false&#xa;• message_id&#xa;• Trạng thái gửi&#xa;• Log ghi nhận" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;fontColor=#2d6a2d;" vertex="1" parent="lane_sys">
+      <mxGeometry x="1310" y="380" width="155" height="100" as="geometry" />
+    </mxCell>
+
+    <!-- ===== LANE 4: HR/ACCOUNTANT ===== -->
+    <mxCell id="lane_hracc" value="HR / Kế Toán" style="swimlane;startSize=30;horizontal=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#7d4a00;" vertex="1" parent="swim_main">
+      <mxGeometry x="0" y="740" width="1560" height="160" as="geometry" />
+    </mxCell>
+
+    <!-- HR/Acc: mở wizard -->
+    <mxCell id="hracc_open" value="&lt;b&gt;Mở màn hình&#xa;Chốt Công Tháng&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#7d4a00;" vertex="1" parent="lane_hracc">
+      <mxGeometry x="270" y="50" width="160" height="70" as="geometry" />
+    </mxCell>
+
+    <!-- HR/Acc: chọn tháng -->
+    <mxCell id="hracc_select" value="&lt;b&gt;Chọn Tháng / Năm&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#7d4a00;" vertex="1" parent="lane_hracc">
+      <mxGeometry x="460" y="50" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <!-- HR/Acc: click chốt công - KEY TRIGGER -->
+    <mxCell id="hracc_trigger" value="&lt;b&gt;Nhấn nút&#xa;&quot;Chốt Công Tháng&quot;&lt;/b&gt;" style="shape=mxgraph.bpmn.shape;perimeter=mxPerimeter.ellipsePerimeter;symbol=terminate;isLooping=0;isSequential=0;isInstantiating=0;whiteSpace=wrap;html=1;fillColor=#FF8000;strokeColor=#AE4132;fontSize=12;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="lane_hracc">
+      <mxGeometry x="640" y="40" width="160" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- Level 2 label -->
+    <mxCell id="lv2_label" value="🟡 MỨC 2 – AUTOMATION TRIGGER&#xa;Chốt Công Tháng → Tự động tạo Bảng Lương" style="text;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;fontColor=#7d4a00;fontStyle=3;" vertex="1" parent="lane_hracc">
+      <mxGeometry x="630" y="120" width="350" height="35" as="geometry" />
+    </mxCell>
+
+    <!-- HR/Acc: xem bảng lương -->
+    <mxCell id="hracc_review" value="&lt;b&gt;Xem &amp; Kiểm tra&#xa;Bảng Lương&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#7d4a00;" vertex="1" parent="lane_hracc">
+      <mxGeometry x="1040" y="50" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <!-- HR/Acc: xác nhận -->
+    <mxCell id="hracc_confirm" value="&lt;b&gt;Xác nhận&#xa;Bảng Lương&lt;/b&gt;&#xa;(Trạng thái: Đã xác nhận)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#7d4a00;" vertex="1" parent="lane_hracc">
+      <mxGeometry x="1220" y="50" width="150" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- ===== LANE 5: TELEGRAM API ===== -->
+    <mxCell id="lane_tg" value="Telegram API&#xa;(External)" style="swimlane;startSize=30;horizontal=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;fontColor=#4a1f6d;" vertex="1" parent="swim_main">
+      <mxGeometry x="0" y="900" width="1560" height="160" as="geometry" />
+    </mxCell>
+
+    <!-- Telegram: nhận request -->
+    <mxCell id="tg_receive" value="&lt;b&gt;Nhận POST Request&lt;/b&gt;&#xa;/bot{TOKEN}/sendMessage&#xa;chat_id + text + parse_mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#4a1f6d;" vertex="1" parent="lane_tg">
+      <mxGeometry x="1130" y="45" width="200" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- Telegram: gửi tin -->
+    <mxCell id="tg_send" value="&lt;b&gt;Gửi tin nhắn đến&#xa;HR / Nhân viên&lt;/b&gt;&#xa;(Telegram Chat)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#4a1f6d;" vertex="1" parent="lane_tg">
+      <mxGeometry x="1370" y="45" width="160" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- Telegram: trả response -->
+    <mxCell id="tg_resp" value="&lt;b&gt;Trả về&#xa;JSON Response&lt;/b&gt;&#xa;{ok: true, result: {...}}" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontColor=#4a1f6d;" vertex="1" parent="lane_tg">
+      <mxGeometry x="1200" y="130" width="160" height="25" as="geometry" />
+    </mxCell>
+
+    <!-- ===================== ARROWS ===================== -->
+
+    <!-- HR → Employee (HRM data flows down) -->
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e4d8c;strokeWidth=2;" edge="1" source="hr_create" target="emp_checkin" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e1_lbl" value="NV từ HRM" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="e1">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+    </mxCell>
+
+    <!-- HR data → level 1 note -->
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e4d8c;strokeWidth=1;dashed=1;" edge="1" source="hr_create" target="hr_data" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Employee checkin → System save -->
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2d6a2d;strokeWidth=2;" edge="1" source="emp_checkin" target="sys_save_cc" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3_lbl" value="Dữ liệu chấm công" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="e3">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+    </mxCell>
+
+    <!-- System save → HR/Acc open -->
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;strokeWidth=1;dashed=1;" edge="1" source="sys_save_cc" target="hracc_open" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- HR/Acc open → select -->
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d6b656;strokeWidth=2;" edge="1" source="hracc_open" target="hracc_select" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- HR/Acc select → trigger -->
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d6b656;strokeWidth=2;" edge="1" source="hracc_select" target="hracc_trigger" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- TRIGGER → aggregate (Level 2 main arrow) -->
+    <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#FF8000;strokeWidth=3;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" source="hracc_trigger" target="sys_aggregate" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e7_lbl" value="🔥 TRIGGER MỨC 2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;fontColor=#FF8000;" vertex="1" connectable="0" parent="e7">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+    </mxCell>
+
+    <!-- TRIGGER → get HRM data -->
+    <mxCell id="e7b" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#FF8000;strokeWidth=2;dashed=1;" edge="1" source="hracc_trigger" target="sys_get_hrm" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- aggregate → create payroll -->
+    <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d79b00;strokeWidth=2;" edge="1" source="sys_aggregate" target="sys_create_bl" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e8_lbl" value="Tổng hợp CC" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="e8">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+    </mxCell>
+
+    <!-- get HRM → create payroll -->
+    <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d79b00;strokeWidth=2;" edge="1" source="sys_get_hrm" target="sys_create_bl" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e9_lbl" value="Data HRM" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="e9">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+    </mxCell>
+
+    <!-- create payroll → calc salary -->
+    <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" source="sys_create_bl" target="sys_calc" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- calc salary → prep telegram -->
+    <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e4d8c;strokeWidth=2;" edge="1" source="sys_calc" target="sys_prep_tg" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e11_lbl" value="Số liệu lương" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="e11">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+    </mxCell>
+
+    <!-- prep telegram → send telegram -->
+    <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e4d8c;strokeWidth=2;" edge="1" source="sys_prep_tg" target="sys_send_tg" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e12_lbl" value="Message HTML" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="e12">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+    </mxCell>
+
+    <!-- send telegram → Telegram API receive -->
+    <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673a6;strokeWidth=3;" edge="1" source="sys_send_tg" target="tg_receive" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e13_lbl" value="POST /sendMessage&#xa;chat_id + text" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontColor=#4a1f6d;fontStyle=1;" vertex="1" connectable="0" parent="e13">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+    </mxCell>
+
+    <!-- Telegram receive → send -->
+    <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673a6;strokeWidth=2;" edge="1" source="tg_receive" target="tg_send" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Telegram receive → response back -->
+    <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673a6;strokeWidth=2;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" source="tg_receive" target="tg_resp" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Telegram response → sys_log -->
+    <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673a6;strokeWidth=2;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" source="tg_resp" target="sys_log" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e16_lbl" value="JSON Response" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="e16">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+    </mxCell>
+
+    <!-- sys_calc → hracc_review -->
+    <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" source="sys_calc" target="hracc_review" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e17_lbl" value="Bảng lương tạo" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="e17">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+    </mxCell>
+
+    <!-- hracc_review → confirm -->
+    <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d6b656;strokeWidth=2;" edge="1" source="hracc_review" target="hracc_confirm" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- send telegram → sys_log (direct log too) -->
+    <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;strokeWidth=1;dashed=1;" edge="1" source="sys_send_tg" target="sys_log" parent="swim_main">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- END event -->
+    <mxCell id="end_event" value="KẾT THÚC" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a1a2e;strokeColor=#1a1a2e;fontSize=11;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="lane_hracc">
+      <mxGeometry x="1420" y="55" width="100" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1a1a2e;strokeWidth=2;" edge="1" source="hracc_confirm" target="end_event" parent="lane_hracc">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- ===================== LEGEND ===================== -->
+    <mxCell id="legend_title" value="LEGEND – CHÚ THÍCH" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="60" y="1140" width="200" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="leg1" value="Module HRM" style="rounded=1;fillColor=#dae8fc;strokeColor=#1e4d8c;fontSize=10;fontColor=#1e4d8c;" vertex="1" parent="1">
+      <mxGeometry x="60" y="1175" width="120" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="leg2" value="Module Chấm Công" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontColor=#2d6a2d;" vertex="1" parent="1">
+      <mxGeometry x="200" y="1175" width="150" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="leg3" value="Module Tính Lương" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontColor=#6d1f1c;" vertex="1" parent="1">
+      <mxGeometry x="365" y="1175" width="150" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="leg4" value="Telegram API (External)" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontColor=#4a1f6d;" vertex="1" parent="1">
+      <mxGeometry x="530" y="1175" width="180" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="leg5" value="🟡 Mức 2: Automation Trigger" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontColor=#7d4a00;" vertex="1" parent="1">
+      <mxGeometry x="725" y="1175" width="210" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="leg6" value="🔵 Mức 3: External API" style="rounded=1;fillColor=#dae8fc;strokeColor=#1e4d8c;fontSize=10;fontColor=#1e4d8c;" vertex="1" parent="1">
+      <mxGeometry x="950" y="1175" width="180" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- ===================== DATA FLOW ANNOTATIONS ===================== -->
+    <mxCell id="df1" value="HRM → Chấm Công:&#xa;NV ID, Tên, Phòng ban, Chức vụ" style="text;html=1;strokeColor=#1e4d8c;fillColor=#dae8fc;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="60" y="1215" width="240" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="df2" value="HRM → Tính Lương:&#xa;NV ID, Phòng ban, Chức vụ, Lương cơ bản" style="text;html=1;strokeColor=#1e4d8c;fillColor=#dae8fc;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="315" y="1215" width="250" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="df3" value="Chấm Công → Tính Lương:&#xa;Ngày công, Giờ TC, Ngày nghỉ, Đi muộn" style="text;html=1;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="580" y="1215" width="250" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="df4" value="Tính Lương → Telegram API:&#xa;Tin nhắn thông báo lương (HTML)" style="text;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="845" y="1215" width="220" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="df5" value="Telegram API → Odoo:&#xa;JSON response, Trạng thái gửi, message_id" style="text;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="1080" y="1215" width="250" height="40" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

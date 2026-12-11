@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Khối cấu hình riêng trong Settings — chỉ Admin (group_system) thấy -->
+        <record id="view_res_config_settings_hr_ai" model="ir.ui.view">
+            <field name="name">res.config.settings.hr.ai.payroll.calendar</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[hasclass('settings')]" position="inside">
+                    <div class="app_settings_block"
+                         data-string="HR AI – Chatbot &amp; Lịch họp"
+                         string="HR AI – Chatbot &amp; Lịch họp"
+                         data-key="hr_ai_payroll_calendar"
+                         groups="base.group_system">
+                        <h2>Groq API (Chatbot nội quy)</h2>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="groq_api_key"/>
+                                    <div class="text-muted">
+                                        Lấy miễn phí tại console.groq.com. Bỏ trống thì chatbot
+                                        trả lời từ dữ liệu nội quy nội bộ (fallback).
+                                    </div>
+                                    <field name="groq_api_key" class="mt4" password="True"
+                                           placeholder="gsk_xxxxxxxxxxxxxxxx"/>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="groq_model"/>
+                                    <div class="text-muted">Mặc định: llama-3.3-70b-versatile</div>
+                                    <field name="groq_model" class="mt4"
+                                           placeholder="llama-3.3-70b-versatile"/>
+                                </div>
+                            </div>
+                        </div>
+                        <h2>Thông báo Email</h2>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="email_notification_enabled"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="email_notification_enabled" string="Bật gửi Email (chung)"/>
+                                    <div class="text-muted">
+                                        Công tắc tổng cho mọi email thông báo. Cần cấu hình
+                                        Outgoing Mail Server (SMTP) trước.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="notification_hr_email" string="Email HR"/>
+                                    <div class="text-muted">Email HR/Admin nhận các cảnh báo hệ thống.</div>
+                                    <field name="notification_hr_email" class="mt4" placeholder="hr@congty.com"/>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="meeting_notification_enabled"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="meeting_notification_enabled"/>
+                                    <div class="text-muted">Gửi email cho người tham dự khi xác nhận lịch họp.</div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="payroll_notification_enabled"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="payroll_notification_enabled"/>
+                                    <div class="text-muted">Gửi email cho nhân viên khi xác nhận bảng lương tháng.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

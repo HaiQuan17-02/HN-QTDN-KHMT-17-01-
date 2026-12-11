@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kế thừa form view bang_luong để hiển thị thông tin gửi email và các nút gửi email -->
+    <record id="view_bang_luong_form_inherit_email" model="ir.ui.view">
+        <field name="name">bang_luong.form.inherit.email</field>
+        <field name="model">bang_luong</field>
+        <field name="inherit_id" ref="cham_cong_tinh_luong.view_bang_luong_form"/>
+        <field name="arch" type="xml">
+            <!-- Thay thế button Gửi Email cũ bằng 2 button mới -->
+            <xpath expr="//button[@name='action_gui_email_phieu_luong']" position="replace">
+                <button name="action_gui_email_phieu_luong" type="object" string="Gửi email phiếu lương"
+                        class="btn-primary"
+                        attrs="{'invisible': ['|', ('state', '=', 'nhap'), ('email_da_gui', '=', True)]}"
+                        groups="cham_cong_tinh_luong.group_cham_cong_ke_toan,cham_cong_tinh_luong.group_cham_cong_quan_tri"/>
+                <button name="action_gui_email_phieu_luong" type="object" string="Gửi lại email phiếu lương"
+                        class="btn-secondary"
+                        context="{'force_resend_payroll_email': True}"
+                        attrs="{'invisible': ['|', ('state', '=', 'nhap'), ('email_da_gui', '=', False)]}"
+                        groups="cham_cong_tinh_luong.group_cham_cong_ke_toan,cham_cong_tinh_luong.group_cham_cong_quan_tri"/>
+            </xpath>
+            <!-- Thêm các field email_da_gui và ngay_gui_email vào nhóm Kỳ lương (đặt sau chuc_vu_id) -->
+            <xpath expr="//field[@name='chuc_vu_id']" position="after">
+                <field name="email_da_gui" readonly="1"/>
+                <field name="ngay_gui_email" readonly="1" attrs="{'invisible': [('email_da_gui', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,1 @@
+FROM --platform=linux/amd64 odoo:20.0

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Rule mẫu — template tạo trên giao diện chưa có XML ID nên để admin
+             tự chọn Mẫu email trong form. Kênh email sẽ được bỏ qua (ghi nhật ký)
+             cho đến khi admin gắn template. -->
+        <record id="rule_attendance_late" model="notification.rule">
+            <field name="name">Gửi cảnh báo khi nhân viên đi muộn</field>
+            <field name="event_code">attendance_late</field>
+            <field name="model_id" ref="cham_cong_tinh_luong.model_cham_cong"/>
+            <field name="email_enabled" eval="True"/>
+            <field name="telegram_enabled" eval="True"/>
+            <field name="recipient_type">hr</field>
+            <field name="note">Chọn Mẫu email "Cảnh báo chấm công muộn" (model cham_cong) cho quy tắc này.</field>
+        </record>
+
+        <record id="rule_attendance_missing" model="notification.rule">
+            <field name="name">Gửi cảnh báo khi nhân viên thiếu công</field>
+            <field name="event_code">attendance_missing</field>
+            <field name="model_id" ref="cham_cong_tinh_luong.model_cham_cong"/>
+            <field name="email_enabled" eval="True"/>
+            <field name="telegram_enabled" eval="True"/>
+            <field name="recipient_type">hr</field>
+            <field name="note">Tạo Mẫu email "Cảnh báo thiếu công" (model cham_cong) rồi gắn vào đây.</field>
+        </record>
+
+        <record id="rule_attendance_early_leave" model="notification.rule">
+            <field name="name">Gửi cảnh báo khi nhân viên về sớm</field>
+            <field name="event_code">attendance_early_leave</field>
+            <field name="model_id" ref="cham_cong_tinh_luong.model_cham_cong"/>
+            <field name="email_enabled" eval="True"/>
+            <field name="telegram_enabled" eval="True"/>
+            <field name="recipient_type">hr</field>
+            <field name="note">Tạo Mẫu email "Cảnh báo về sớm" (model cham_cong) rồi gắn vào đây.</field>
+        </record>
+
+        <record id="rule_salary_computed" model="notification.rule">
+            <field name="name">Thông báo khi bảng lương đã tính</field>
+            <field name="event_code">salary_computed</field>
+            <field name="model_id" ref="cham_cong_tinh_luong.model_bang_luong"/>
+            <field name="email_enabled" eval="True"/>
+            <field name="telegram_enabled" eval="True"/>
+            <field name="recipient_type">both</field>
+            <field name="note">Tạo Mẫu email "Thông báo bảng lương đã tính" (model bang_luong) rồi gắn vào đây.</field>
+        </record>
+    </data>
+</odoo>

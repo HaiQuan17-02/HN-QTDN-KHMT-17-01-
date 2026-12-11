@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_thong_bao_log_tree" model="ir.ui.view">
+            <field name="name">thong_bao_log.tree</field>
+            <field name="model">thong_bao_log</field>
+            <field name="arch" type="xml">
+                <tree string="Nhật ký thông báo"
+                      decoration-success="trang_thai == 'da_gui'"
+                      decoration-danger="trang_thai == 'loi'"
+                      decoration-warning="trang_thai == 'bo_qua'"
+                      decoration-muted="trang_thai == 'chua_gui'">
+                    <field name="ngay_gui" string="Thời gian gửi"/>
+                    <field name="event_code" string="Sự kiện"/>
+                    <field name="rule_id" string="Quy tắc"/>
+                    <field name="record_model" string="Model" optional="hide"/>
+                    <field name="record_res_id" string="ID bản ghi" optional="hide"/>
+                    <field name="nhan_vien_id" string="Nhân viên"/>
+                    <field name="loai_thong_bao" string="Loại"/>
+                    <field name="nguoi_nhan" string="Người nhận"/>
+                    <field name="trang_thai" string="Trạng thái"
+                           decoration-success="trang_thai == 'da_gui'"
+                           decoration-danger="trang_thai == 'loi'"
+                           decoration-warning="trang_thai == 'bo_qua'"
+                           decoration-muted="trang_thai == 'chua_gui'"
+                           widget="badge"/>
+                    <field name="bang_luong_id" string="Phiếu lương"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_thong_bao_log_form" model="ir.ui.view">
+            <field name="name">thong_bao_log.form</field>
+            <field name="model">thong_bao_log</field>
+            <field name="arch" type="xml">
+                <form string="Chi tiết nhật ký thông báo" create="false" edit="false">
+                    <sheet>
+                        <group string="Thông tin gửi">
+                            <group>
+                                <field name="event_code" readonly="1"/>
+                                <field name="rule_id" readonly="1"/>
+                                <field name="record_model" readonly="1"/>
+                                <field name="record_res_id" readonly="1"/>
+                                <field name="bang_luong_id" readonly="1"/>
+                                <field name="nhan_vien_id" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="loai_thong_bao" readonly="1"/>
+                                <field name="nguoi_nhan" readonly="1"/>
+                                <field name="trang_thai" readonly="1" widget="badge"
+                                       decoration-success="trang_thai == 'da_gui'"
+                                       decoration-danger="trang_thai == 'loi'"/>
+                                <field name="ngay_gui" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Nội dung tin nhắn (Input)">
+                            <field name="noi_dung" nolabel="1" readonly="1"
+                                   style="font-family: monospace; white-space: pre-wrap;"/>
+                        </group>
+                        <group string="Phản hồi từ Telegram API (Output)" attrs="{'invisible': [('phan_hoi_api', 'in', [False, ''])]}">
+                            <field name="phan_hoi_api" nolabel="1" readonly="1"
+                                   style="font-family: monospace; white-space: pre-wrap; background:#f8f9fa;"/>
+                        </group>
+                        <group string="Thông tin lỗi" attrs="{'invisible': [('loi', 'in', [False, ''])]}">
+                            <field name="loi" nolabel="1" readonly="1"
+                                   style="color: red; white-space: pre-wrap;"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_thong_bao_log_search" model="ir.ui.view">
+            <field name="name">thong_bao_log.search</field>
+            <field name="model">thong_bao_log</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm nhật ký thông báo">
+                    <field name="nhan_vien_id"/>
+                    <field name="thang"/>
+                    <field name="nam"/>
+                    <filter name="filter_sent" string="Đã gửi" domain="[('trang_thai', '=', 'da_gui')]"/>
+                    <filter name="filter_failed" string="Gửi lỗi" domain="[('trang_thai', '=', 'loi')]"/>
+                    <filter name="filter_telegram" string="Telegram" domain="[('loai_thong_bao', '=', 'telegram')]"/>
+                    <separator/>
+                    <filter name="group_employee" string="Nhân viên" context="{'group_by': 'nhan_vien_id'}"/>
+                    <filter name="group_status" string="Trạng thái" context="{'group_by': 'trang_thai'}"/>
+                    <filter name="group_month" string="Tháng" context="{'group_by': 'thang'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_thong_bao_log" model="ir.actions.act_window">
+            <field name="name">Nhật ký thông báo Telegram</field>
+            <field name="res_model">thong_bao_log</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_thong_bao_log_search"/>
+        </record>
+    </data>
+</odoo>

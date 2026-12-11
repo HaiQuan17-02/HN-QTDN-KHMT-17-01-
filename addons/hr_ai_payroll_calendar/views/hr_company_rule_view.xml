@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_company_rule_tree" model="ir.ui.view">
+            <field name="name">hr.company.rule.tree</field>
+            <field name="model">hr.company.rule</field>
+            <field name="arch" type="xml">
+                <tree decoration-muted="hieu_luc == False">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="nhom_noi_quy"/>
+                    <field name="hieu_luc" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_hr_company_rule_form" model="ir.ui.view">
+            <field name="name">hr.company.rule.form</field>
+            <field name="model">hr.company.rule</field>
+            <field name="arch" type="xml">
+                <form string="Nội quy công ty">
+                    <sheet>
+                        <group col="4">
+                            <field name="name"/>
+                            <field name="nhom_noi_quy"/>
+                            <field name="hieu_luc"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group string="Nội dung quy định">
+                            <field name="noi_dung" nolabel="1"
+                                   placeholder="Nhập nội dung quy định chi tiết. Chatbot sẽ trả lời dựa trên nội dung này."/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_company_rule_search" model="ir.ui.view">
+            <field name="name">hr.company.rule.search</field>
+            <field name="model">hr.company.rule</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="noi_dung"/>
+                    <filter name="filter_hieu_luc" string="Đang hiệu lực" domain="[('hieu_luc', '=', True)]"/>
+                    <separator/>
+                    <filter name="group_nhom" string="Nhóm nội quy" context="{'group_by': 'nhom_noi_quy'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_company_rule" model="ir.actions.act_window">
+            <field name="name">Nội quy công ty</field>
+            <field name="res_model">hr.company.rule</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_filter_hieu_luc': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Tạo nội quy đầu tiên</p>
+                <p>Nội quy được dùng làm dữ liệu trả lời cho Chatbot nội quy.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

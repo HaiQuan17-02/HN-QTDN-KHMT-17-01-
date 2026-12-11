@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ══════════════════════════════════════════════════════
+             Record rules cho Lịch sử hỏi đáp chatbot:
+             - Nhân viên thường chỉ xem lịch sử hỏi đáp CỦA MÌNH
+             - HR / Quản trị xem được toàn bộ
+        ══════════════════════════════════════════════════════ -->
+        <record id="rule_chatbot_history_own" model="ir.rule">
+            <field name="name">Chatbot: nhân viên chỉ xem lịch sử của mình</field>
+            <field name="model_id" ref="model_hr_chatbot_history"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
+        <record id="rule_chatbot_history_hr_all" model="ir.rule">
+            <field name="name">Chatbot: HR/Quản trị xem toàn bộ lịch sử</field>
+            <field name="model_id" ref="model_hr_chatbot_history"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[
+                (4, ref('nhan_su.group_nhan_su_nhan_su')),
+                (4, ref('nhan_su.group_nhan_su_quan_tri')),
+                (4, ref('cham_cong_tinh_luong.group_cham_cong_nhan_su')),
+                (4, ref('cham_cong_tinh_luong.group_cham_cong_quan_tri')),
+            ]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+    </data>
+</odoo>

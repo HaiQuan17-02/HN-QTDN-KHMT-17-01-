@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ══════════════════════════════════════════════════════
+             MENU DƯỚI "QUẢN LÝ NHÂN SỰ" (nhan_su.menu_root — HR/Admin)
+        ══════════════════════════════════════════════════════ -->
+        <menuitem id="menu_hr_ai_chatbot_noi_quy"
+                  name="Chatbot nội quy"
+                  parent="nhan_su.menu_root"
+                  action="action_hr_ai_chatbot_wizard"
+                  sequence="6"/>
+
+        <menuitem id="menu_hr_company_rule"
+                  name="Nội quy công ty"
+                  parent="nhan_su.menu_root"
+                  action="action_hr_company_rule"
+                  sequence="7"/>
+
+        <menuitem id="menu_hr_chatbot_history"
+                  name="Lịch sử hỏi đáp Chatbot"
+                  parent="nhan_su.menu_root"
+                  action="action_hr_chatbot_history"
+                  sequence="8"/>
+
+        <!-- Nhân viên thường không thấy root QLNS nên thêm lối vào
+             Chatbot nội quy dưới menu "Chấm công" (họ luôn thấy) -->
+        <menuitem id="menu_hr_ai_chatbot_noi_quy_nv"
+                  name="Chatbot nội quy"
+                  parent="cham_cong_tinh_luong.menu_cham_cong_root"
+                  action="action_hr_ai_chatbot_wizard"
+                  sequence="12"
+                  groups="cham_cong_tinh_luong.group_cham_cong_self_service"/>
+
+        <!-- ══════════════════════════════════════════════════════
+             MENU DƯỚI "TÍNH LƯƠNG" (cham_cong_tinh_luong.menu_tinh_luong_root)
+        ══════════════════════════════════════════════════════ -->
+        <menuitem id="menu_hr_payroll_month"
+                  name="Bảng lương tháng"
+                  parent="cham_cong_tinh_luong.menu_tinh_luong_root"
+                  action="action_hr_payroll_month"
+                  sequence="10"
+                  groups="cham_cong_tinh_luong.group_cham_cong_nhan_su,cham_cong_tinh_luong.group_cham_cong_ke_toan,cham_cong_tinh_luong.group_cham_cong_quan_tri"/>
+
+        <menuitem id="menu_hr_salary_chatbot"
+                  name="Chatbot tính lương"
+                  parent="cham_cong_tinh_luong.menu_tinh_luong_root"
+                  action="action_hr_salary_chatbot_wizard"
+                  sequence="11"
+                  groups="cham_cong_tinh_luong.group_cham_cong_self_service,cham_cong_tinh_luong.group_cham_cong_nhan_su,cham_cong_tinh_luong.group_cham_cong_ke_toan,cham_cong_tinh_luong.group_cham_cong_quan_tri"/>
+
+        <!-- ══════════════════════════════════════════════════════
+             MENU ROOT "LỊCH" — mọi người dùng nội bộ đều thấy
+        ══════════════════════════════════════════════════════ -->
+        <menuitem id="menu_lich_root"
+                  name="Lịch"
+                  sequence="25"
+                  groups="base.group_user"/>
+
+        <menuitem id="menu_hr_meeting_calendar"
+                  name="Cuộc họp"
+                  parent="menu_lich_root"
+                  action="action_hr_meeting_calendar"
+                  sequence="1"
+                  groups="base.group_user"/>
+    </data>
+</odoo>

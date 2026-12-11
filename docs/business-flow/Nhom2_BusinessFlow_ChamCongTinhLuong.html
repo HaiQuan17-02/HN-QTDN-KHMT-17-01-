@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<title>Business Flow - Chấm công &amp; Tính lương</title>
+<style>
+    @page { size: A4 landscape; margin: 8mm; }
+    body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11px; color: #111827; margin: 0; }
+    h1 { text-align: center; font-size: 18px; margin: 6px 0 2px; }
+    .sub { text-align: center; color: #6b7280; margin: 0 0 10px; font-size: 11px; }
+
+    table.lane { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    table.lane td, table.lane th { border: 1px solid #cbd5e1; vertical-align: top; padding: 6px; }
+    th.actor { background: #1e3a8a; color: #fff; width: 12%; font-size: 12px; text-align: left; }
+    td.cell { height: 52px; }
+
+    .step { border-radius: 8px; padding: 5px 7px; margin: 2px 0; font-size: 10.5px; line-height: 1.35; }
+    .s-hr      { background: #dbeafe; border: 1.5px solid #3b82f6; }
+    .s-nv      { background: #dcfce7; border: 1.5px solid #22c55e; }
+    .s-sys     { background: #f3e8ff; border: 1.5px solid #a855f7; }
+    .s-kt      { background: #fef9c3; border: 1.5px solid #eab308; }
+    .s-ql      { background: #ffe4e6; border: 1.5px solid #f43f5e; }
+    .trigger   { background: #fff7ed; border: 2px dashed #f97316; }
+    .api       { background: #ecfeff; border: 2px solid #06b6d4; }
+    .num { display: inline-block; background: #1e3a8a; color: #fff; border-radius: 50%;
+           width: 15px; height: 15px; text-align: center; line-height: 15px; font-size: 9.5px; margin-right: 3px; }
+    .tag { font-size: 9px; font-weight: bold; color: #b45309; }
+    .arrow { color: #6b7280; text-align: center; font-size: 14px; }
+
+    h2 { font-size: 13px; margin: 12px 0 4px; color: #1e3a8a; }
+    table.api-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    table.api-table th, table.api-table td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; }
+    table.api-table th { background: #0e7490; color: #fff; }
+    .legend { margin-top: 8px; font-size: 10px; color: #374151; }
+    .legend span { display: inline-block; padding: 2px 8px; border-radius: 6px; margin-right: 8px; }
+</style>
+</head>
+<body>
+    <h1>SƠ ĐỒ BUSINESS FLOW — QUẢN LÝ NHÂN SỰ, CHẤM CÔNG &amp; TÍNH LƯƠNG (ODOO 15)</h1>
+    <p class="sub">Luồng end-to-end từ tạo nhân viên đến nhận phiếu lương · Trigger tự động (Mức 2) · Điểm tích hợp AI/API (Mức 3)</p>
+
+    <table class="lane">
+        <tr>
+            <th class="actor">HR / Nhân sự</th>
+            <td class="cell"><div class="step s-hr"><span class="num">1</span>Tạo hồ sơ <b>nhân viên</b>, phòng ban, chức vụ <i>(module nhan_su)</i></div></td>
+            <td class="cell"><div class="step s-hr"><span class="num">2</span>Tạo <b>Cấu hình lương</b>: lương cơ bản, phụ cấp, bảo hiểm</div></td>
+            <td class="cell"></td>
+            <td class="cell"><div class="step s-hr trigger"><span class="num">5</span><span class="tag">[TRIGGER MỨC 2]</span> Bấm <b>“Chốt công &amp; Tính lương”</b> cuối tháng</div></td>
+            <td class="cell"><div class="step s-hr"><span class="num">7</span><b>Xác nhận bảng lương</b> (duyệt từng phiếu hoặc cả đợt)</div></td>
+            <td class="cell"></td>
+        </tr>
+        <tr>
+            <th class="actor">Nhân viên</th>
+            <td class="cell"></td>
+            <td class="cell"><div class="step s-nv"><span class="num">3</span><b>Chấm công</b>: chọn ngày, nhập giờ vào / giờ ra (08:15, 17:30)</div></td>
+            <td class="cell"><div class="step s-nv">Xem “Chấm công của tôi”, “Bảng lương của tôi”; hỏi <b>Chatbot AI</b> về nội quy / lương</div></td>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell"><div class="step s-nv"><span class="num">9</span><b>Nhận phiếu lương</b> qua Email (HTML + PDF) và thông báo Telegram</div></td>
+        </tr>
+        <tr>
+            <th class="actor">Hệ thống Odoo</th>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell"><div class="step s-sys"><span class="num">4</span><b>Ghi nhận dữ liệu công</b>: tự tính trạng thái (Đúng giờ / Đi muộn / Về sớm / Thiếu công), số giờ làm, tăng ca. <span class="tag">[TRIGGER]</span> Đi muộn → tự gửi cảnh báo</div></td>
+            <td class="cell"><div class="step s-sys trigger"><span class="num">6</span><span class="tag">[TRIGGER MỨC 2]</span> <b>Tự động sinh bảng lương</b> cho toàn bộ nhân viên từ dữ liệu chấm công + cấu hình lương + thưởng/kỷ luật</div></td>
+            <td class="cell"><div class="step s-sys trigger"><span class="num">8</span><span class="tag">[TRIGGER MỨC 2]</span> <b>Tự động gửi thông báo</b> theo Quy tắc thông báo (notification.rule): Email template HTML + Telegram</div></td>
+            <td class="cell"><div class="step s-sys">Ghi <b>Nhật ký thông báo</b> (thành công / lỗi / bỏ qua); cron quét cảnh báo 17:30 hàng ngày</div></td>
+        </tr>
+        <tr>
+            <th class="actor">Quản lý</th>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell"><div class="step s-ql">Theo dõi <b>Dashboard chấm công</b>, nhận cảnh báo đi muộn / thiếu công qua Email + Telegram</div></td>
+            <td class="cell"></td>
+            <td class="cell"><div class="step s-ql">Xem <b>Dashboard tính lương</b>: quỹ lương, trạng thái xác nhận / thanh toán</div></td>
+            <td class="cell"></td>
+        </tr>
+        <tr>
+            <th class="actor">Kế toán</th>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell"><div class="step s-kt">Kiểm tra bảng lương “Đã tính”, tính lại nếu cần</div></td>
+            <td class="cell"><div class="step s-kt">Chuyển trạng thái <b>“Đã thanh toán”</b>, in PDF danh sách bảng lương, xuất Excel</div></td>
+            <td class="cell"></td>
+        </tr>
+    </table>
+
+    <h2>ĐIỂM TÍCH HỢP AI / API (MỨC 3)</h2>
+    <table class="api-table">
+        <tr><th style="width:16%">Điểm tích hợp</th><th style="width:26%">Input</th><th style="width:32%">Xử lý</th><th>Output</th></tr>
+        <tr>
+            <td><b>Chatbot AI — Groq API</b><br/><i>(hr_ai_payroll_calendar, cham_cong_ai_chatbot)</i></td>
+            <td>Câu hỏi tiếng Việt của nhân viên (nội quy, cách tính lương, lương tháng này, phạt đi muộn...)</td>
+            <td>Ghép câu hỏi + dữ liệu nội quy công ty làm ngữ cảnh → gọi <b>Groq API</b> (chat completions, key lưu ir.config_parameter). Câu hỏi về số liệu lương trả lời từ dữ liệu thật trong DB, phân quyền: nhân viên chỉ hỏi được lương của mình. Lỗi API → fallback tìm nội quy theo từ khóa.</td>
+            <td>Câu trả lời tiếng Việt hiển thị trên wizard; lưu <b>Lịch sử hỏi đáp</b> (người hỏi, câu hỏi, nguồn trả lời)</td>
+        </tr>
+        <tr>
+            <td><b>Telegram Bot API</b><br/><i>(cham_cong_tinh_luong)</i></td>
+            <td>Sự kiện nghiệp vụ: đi muộn / thiếu công / về sớm / bảng lương đã tính - xác nhận - thanh toán</td>
+            <td>Quy tắc thông báo (notification.rule) xác định sự kiện nào gửi kênh nào → POST <b>api.telegram.org/bot{token}/sendMessage</b> (token + chat_id lưu ir.config_parameter, không hard-code). Lỗi gửi không làm crash, chỉ ghi log.</td>
+            <td>Tin nhắn cảnh báo/thông báo realtime đến HR/Admin; trạng thái ghi vào <b>Nhật ký thông báo</b></td>
+        </tr>
+        <tr>
+            <td><b>Email SMTP (Gmail)</b><br/><i>(cham_cong_tinh_luong, hr_ai_payroll_calendar)</i></td>
+            <td>Bản ghi chấm công bất thường hoặc bảng lương của nhân viên</td>
+            <td>Render <b>mail.template QWeb HTML</b> (cảnh báo đi muộn màu xanh, phiếu lương 15 dòng + PDF đính kèm) → gửi qua Outgoing Mail Server smtp.gmail.com:587 STARTTLS + App Password. Chống gửi trùng bằng cờ email_da_gui.</td>
+            <td>Email HTML tới hộp thư nhân viên/HR; trạng thái sent/exception tra được trong Settings → Emails</td>
+        </tr>
+    </table>
+
+    <div class="legend">
+        <b>Chú giải:</b>
+        <span style="background:#dbeafe;border:1px solid #3b82f6;">HR</span>
+        <span style="background:#dcfce7;border:1px solid #22c55e;">Nhân viên</span>
+        <span style="background:#f3e8ff;border:1px solid #a855f7;">Hệ thống Odoo</span>
+        <span style="background:#ffe4e6;border:1px solid #f43f5e;">Quản lý</span>
+        <span style="background:#fef9c3;border:1px solid #eab308;">Kế toán</span>
+        <span style="background:#fff7ed;border:2px dashed #f97316;">Trigger tự động (Mức 2)</span>
+        <span style="background:#ecfeff;border:2px solid #06b6d4;">AI/API (Mức 3)</span>
+        · Số ①→⑨ thể hiện thứ tự luồng end-to-end.
+    </div>
+</body>
+</html>

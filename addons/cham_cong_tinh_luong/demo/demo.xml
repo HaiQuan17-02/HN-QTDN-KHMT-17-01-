@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dữ liệu DEMO module Chấm công & Tính lương.
+     Chỉ nạp khi tạo database mới có chọn "Load demonstration data".
+     Ngày chấm công tính ĐỘNG theo ngày cài đặt (các ngày gần nhất) để
+     giảng viên cài lúc nào cũng có "dữ liệu tháng gần nhất".
+     Gồm: 5 cấu hình lương, chấm công (đúng giờ / đi muộn / thiếu công),
+     2 bảng lương mẫu tự tính từ dữ liệu chấm công. -->
+<odoo>
+    <data>
+        <!-- ═════════════ CẤU HÌNH LƯƠNG (cho 5 nhân viên demo của nhan_su) ═════════════ -->
+        <record id="demo_cau_hinh_luong_1" model="cau_hinh_luong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_1"/>
+            <field name="luong_co_ban">15000000</field>
+            <field name="phu_cap_an_trua">500000</field>
+            <field name="phu_cap_xang_xe">300000</field>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_cau_hinh_luong_2" model="cau_hinh_luong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_2"/>
+            <field name="luong_co_ban">10000000</field>
+            <field name="phu_cap_an_trua">500000</field>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_cau_hinh_luong_3" model="cau_hinh_luong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_3"/>
+            <field name="luong_co_ban">12000000</field>
+            <field name="phu_cap_an_trua">500000</field>
+            <field name="phu_cap_xang_xe">200000</field>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_cau_hinh_luong_4" model="cau_hinh_luong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_4"/>
+            <field name="luong_co_ban">14000000</field>
+            <field name="phu_cap_trach_nhiem">1000000</field>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_cau_hinh_luong_5" model="cau_hinh_luong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_5"/>
+            <field name="luong_co_ban">9000000</field>
+            <field name="phu_cap_an_trua">500000</field>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+
+        <!-- ═════════════ CHẤM CÔNG (ngày động: hôm qua & hôm kia) ═════════════
+             Giờ lưu UTC = giờ Việt Nam - 7:
+               01:00 UTC = 08:00 VN (đúng giờ) | 01:45 = 08:45 (đi muộn)
+               09:00 UTC = 16:00 VN            | 10:00 = 17:00 VN          -->
+
+        <!-- NV1: 2 ngày đúng giờ -->
+        <record id="demo_cham_cong_1a" model="cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_1"/>
+            <field name="ngay_cham_cong" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d 01:00:00')"/>
+            <field name="gio_ra" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d 10:00:00')"/>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cham_cong_1b" model="cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_1"/>
+            <field name="ngay_cham_cong" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d')"/>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d 01:00:00')"/>
+            <field name="gio_ra" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d 10:00:00')"/>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+
+        <!-- NV2: 1 ngày ĐI MUỘN (demo cảnh báo) + 1 ngày đúng giờ -->
+        <record id="demo_cham_cong_2a" model="cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_2"/>
+            <field name="ngay_cham_cong" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d 01:45:00')"/>
+            <field name="gio_ra" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d 10:00:00')"/>
+            <field name="trang_thai">di_muon</field>
+            <field name="ly_do_di_muon">Tắc đường (dữ liệu demo)</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cham_cong_2b" model="cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_2"/>
+            <field name="ngay_cham_cong" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d')"/>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d 01:00:00')"/>
+            <field name="gio_ra" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d 10:00:00')"/>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+
+        <!-- NV3: 1 ngày THIẾU CÔNG (có giờ vào, không giờ ra) -->
+        <record id="demo_cham_cong_3a" model="cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_3"/>
+            <field name="ngay_cham_cong" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d')"/>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d 01:00:00')"/>
+            <field name="trang_thai">thieu_cong</field>
+            <field name="state">xac_nhan</field>
+        </record>
+
+        <!-- NV4 + NV5: mỗi người 1 ngày đúng giờ -->
+        <record id="demo_cham_cong_4a" model="cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_4"/>
+            <field name="ngay_cham_cong" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d')"/>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d 01:00:00')"/>
+            <field name="gio_ra" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d 10:00:00')"/>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cham_cong_5a" model="cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_5"/>
+            <field name="ngay_cham_cong" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d')"/>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d 01:00:00')"/>
+            <field name="gio_ra" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d 10:00:00')"/>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+
+        <!-- ═════════════ 2 BẢNG LƯƠNG MẪU (tháng hiện tại, tự tính từ chấm công) ═════════════ -->
+        <record id="demo_bang_luong_1" model="bang_luong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_1"/>
+            <field name="thang" eval="str(DateTime.today().month)"/>
+            <field name="nam" eval="DateTime.today().year"/>
+        </record>
+        <record id="demo_bang_luong_2" model="bang_luong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_2"/>
+            <field name="thang" eval="str(DateTime.today().month)"/>
+            <field name="nam" eval="DateTime.today().year"/>
+        </record>
+        <!-- Lưu ý: các cột số của bảng lương là compute store nên TỰ TÍNH ngay khi
+             tạo record demo — không cần gọi nút "Tính lương" (nút đó yêu cầu quyền
+             Kế toán/Quản trị, còn dữ liệu demo được nạp bằng user hệ thống). -->
+
+        <!-- ═════════════ 1 CẢNH BÁO CHẤM CÔNG MẪU ═════════════ -->
+        <record id="demo_canh_bao_1" model="canh_bao_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.demo_nhan_vien_2"/>
+            <field name="thang" eval="str(DateTime.today().month)"/>
+            <field name="nam" eval="DateTime.today().year"/>
+            <field name="loai_canh_bao">di_muon</field>
+            <field name="muc_do">trung_binh</field>
+            <field name="noi_dung">Nhân viên đi muộn 45 phút (dữ liệu demo).</field>
+            <field name="goi_y_xu_ly">Nhắc nhở nhân viên và kiểm tra lý do đi muộn.</field>
+        </record>
+    </data>
+</odoo>

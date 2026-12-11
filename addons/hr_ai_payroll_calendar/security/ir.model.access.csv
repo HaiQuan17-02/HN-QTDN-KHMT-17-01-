@@ -1,0 +1,19 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_company_rule_user,hr.company.rule user,model_hr_company_rule,base.group_user,1,0,0,0
+access_hr_company_rule_hr,hr.company.rule hr,model_hr_company_rule,nhan_su.group_nhan_su_nhan_su,1,1,1,0
+access_hr_company_rule_admin,hr.company.rule admin,model_hr_company_rule,nhan_su.group_nhan_su_quan_tri,1,1,1,1
+access_hr_chatbot_history_user,hr.chatbot.history user,model_hr_chatbot_history,base.group_user,1,0,1,0
+access_hr_chatbot_history_hr,hr.chatbot.history hr,model_hr_chatbot_history,nhan_su.group_nhan_su_nhan_su,1,1,1,0
+access_hr_chatbot_history_admin,hr.chatbot.history admin,model_hr_chatbot_history,nhan_su.group_nhan_su_quan_tri,1,1,1,1
+access_hr_payroll_month_nhan_su,hr.payroll.month nhan su,model_hr_payroll_month,cham_cong_tinh_luong.group_cham_cong_nhan_su,1,1,1,0
+access_hr_payroll_month_ke_toan,hr.payroll.month ke toan,model_hr_payroll_month,cham_cong_tinh_luong.group_cham_cong_ke_toan,1,1,1,0
+access_hr_payroll_month_quan_tri,hr.payroll.month quan tri,model_hr_payroll_month,cham_cong_tinh_luong.group_cham_cong_quan_tri,1,1,1,1
+access_hr_payroll_line_nhan_su,hr.payroll.line nhan su,model_hr_payroll_line,cham_cong_tinh_luong.group_cham_cong_nhan_su,1,1,1,0
+access_hr_payroll_line_ke_toan,hr.payroll.line ke toan,model_hr_payroll_line,cham_cong_tinh_luong.group_cham_cong_ke_toan,1,1,1,0
+access_hr_payroll_line_quan_tri,hr.payroll.line quan tri,model_hr_payroll_line,cham_cong_tinh_luong.group_cham_cong_quan_tri,1,1,1,1
+access_hr_meeting_calendar_user,hr.meeting.calendar user,model_hr_meeting_calendar,base.group_user,1,0,0,0
+access_hr_meeting_calendar_hr,hr.meeting.calendar hr,model_hr_meeting_calendar,nhan_su.group_nhan_su_nhan_su,1,1,1,1
+access_hr_meeting_calendar_cc_hr,hr.meeting.calendar cc hr,model_hr_meeting_calendar,cham_cong_tinh_luong.group_cham_cong_nhan_su,1,1,1,1
+access_hr_meeting_calendar_admin,hr.meeting.calendar admin,model_hr_meeting_calendar,nhan_su.group_nhan_su_quan_tri,1,1,1,1
+access_hr_ai_chatbot_wizard,hr.ai.chatbot.wizard,model_hr_ai_chatbot_wizard,base.group_user,1,1,1,1
+access_hr_salary_chatbot_wizard,hr.salary.chatbot.wizard,model_hr_salary_chatbot_wizard,base.group_user,1,1,1,1

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="email_template_payroll_slip" model="mail.template">
+            <field name="name">Phiếu lương nhân viên (AI Calendar)</field>
+            <field name="model_id" ref="cham_cong_tinh_luong.model_bang_luong"/>
+            <field name="subject">[Phiếu lương] Tháng {{ object.thang or '' }}/{{ object.nam or '' }}</field>
+            <field name="email_to">{{ object._get_email_nhan_luong() }}</field>
+            <field name="body_html" type="html">
+                <div style="font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 14px; color: #1a1a1a; padding: 20px;">
+                    <p>Kính gửi anh/chị <strong><t t-out="object.nhan_vien_id.ho_va_ten or ''"/></strong>,</p>
+                    <p>Phòng Nhân sự xin gửi thông tin phiếu lương của anh/chị trong kỳ lương
+                       <strong>Tháng <t t-out="object.thang or ''"/>/<t t-out="object.nam or ''"/></strong> như sau:</p>
+                
+                    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                        <tr style="background-color: #f3f4f6; font-weight: bold; border-bottom: 2px solid #e5e7eb;">
+                            <th style="text-align: left; padding: 8px;">Khoản mục</th>
+                            <th style="text-align: right; padding: 8px;">Giá trị</th>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Kỳ lương</td>
+                            <td style="text-align: right; padding: 8px;">Tháng <t t-out="object.thang or ''"/>/<t t-out="object.nam or ''"/></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Lương cơ bản</td>
+                            <td style="text-align: right; padding: 8px; font-weight: bold;"><t t-out="'{:,.0f}'.format(object.luong_co_ban or 0).replace(',', '.')"/> VNĐ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Ngày công chuẩn</td>
+                            <td style="text-align: right; padding: 8px;"><t t-out="'%g' % (object.so_ngay_cong_chuan or 26)"/> ngày</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Số ngày đi làm thực tế</td>
+                            <td style="text-align: right; padding: 8px; font-weight: bold;"><t t-out="'%g' % (object.so_ngay_di_lam or 0)"/> ngày</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Tổng giờ làm</td>
+                            <td style="text-align: right; padding: 8px;"><t t-out="'%.1f' % (object.tong_gio_lam or 0)"/> giờ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Giờ tăng ca</td>
+                            <td style="text-align: right; padding: 8px;"><t t-out="'%.1f' % (object.tong_gio_tang_ca or 0)"/> giờ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Lương theo ngày công</td>
+                            <td style="text-align: right; padding: 8px;"><t t-out="'{:,.0f}'.format(object.luong_theo_cong or 0).replace(',', '.')"/> VNĐ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Tiền tăng ca</td>
+                            <td style="text-align: right; padding: 8px;">+ <t t-out="'{:,.0f}'.format(object.tien_tang_ca or 0).replace(',', '.')"/> VNĐ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Tổng phụ cấp</td>
+                            <td style="text-align: right; padding: 8px;">+ <t t-out="'{:,.0f}'.format(object.tong_phu_cap or 0).replace(',', '.')"/> VNĐ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Khen thưởng</td>
+                            <td style="text-align: right; padding: 8px;">+ <t t-out="'{:,.0f}'.format(object.tong_khen_thuong or 0).replace(',', '.')"/> VNĐ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Kỷ luật / phạt đi muộn</td>
+                            <td style="text-align: right; padding: 8px; color: #ef4444;">- <t t-out="'{:,.0f}'.format(object.tong_ky_luat or 0).replace(',', '.')"/> VNĐ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Bảo hiểm (BHXH, BHYT...)</td>
+                            <td style="text-align: right; padding: 8px; color: #ef4444;">- <t t-out="'{:,.0f}'.format(object.tien_bao_hiem or 0).replace(',', '.')"/> VNĐ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Thuế TNCN</td>
+                            <td style="text-align: right; padding: 8px; color: #ef4444;">- <t t-out="'{:,.0f}'.format(object.thue_tncn or 0).replace(',', '.')"/> VNĐ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 8px; color: #4b5563;">Tổng khấu trừ</td>
+                            <td style="text-align: right; padding: 8px; color: #ef4444;">- <t t-out="'{:,.0f}'.format(object.tong_khau_tru or 0).replace(',', '.')"/> VNĐ</td>
+                        </tr>
+                        <tr style="background-color: #eff6ff; font-weight: bold; border-top: 2px solid #3b82f6;">
+                            <td style="padding: 10px; color: #1e3a8a;">TỔNG LƯƠNG THỰC NHẬN</td>
+                            <td style="text-align: right; padding: 10px; color: #1d4ed8; font-size: 16px;"><t t-out="'{:,.0f}'.format(object.thuc_linh or 0).replace(',', '.')"/> VNĐ</td>
+                        </tr>
+                    </table>
+                
+                    <t t-if="not object.so_ngay_di_lam">
+                        <p style="color: #b45309; background: #fffbeb; padding: 10px; border-left: 4px solid #f59e0b;">
+                            Lưu ý: Kỳ lương này chưa ghi nhận ngày công nào (chưa có dữ liệu chấm công được xác nhận).
+                            Các khoản hiển thị nếu có là phụ cấp/khen thưởng được cấu hình riêng.
+                        </p>
+                    </t>
+                
+                    <p>Chi tiết các khoản thu nhập, phụ cấp và khấu trừ được đính kèm trong file PDF gửi kèm thư này.</p>
+                    <p>Mọi thắc mắc về số liệu vui lòng phản hồi lại với bộ phận Nhân sự / Kế toán để được giải đáp sớm nhất.</p>
+                    <br/>
+                    <p>Trân trọng,</p>
+                    <p><strong>Bộ phận Nhân sự &amp; Kế toán</strong></p>
+                </div>
+            </field>
+            <field name="report_template" ref="cham_cong_tinh_luong.action_report_bang_luong"/>
+            <field name="report_name">Phieu_luong_thang_{{ object.thang or '' }}_{{ object.nam or '' }}</field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    </data>
+</odoo>

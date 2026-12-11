@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Panel sidebar phải màn hình Lịch:
+         (1) Chấm công của NGÀY được click trên lịch
+         (2) Tổng quan THÁNG đang xem -->
+    <t t-name="hr_ai_payroll_calendar.AttendanceSummaryPanel">
+        <div class="o_attsum_panel">
+
+            <!-- ═══════ PHẦN 1: CHẤM CÔNG THEO NGÀY ═══════ -->
+            <div class="o_attsum_header">
+                <i class="fa fa-calendar-check-o me-1" role="img" aria-label="Chấm công"/>
+                Chấm công theo ngày
+                <div class="o_attsum_sub">Ngày <t t-esc="data.day.date_display"/></div>
+            </div>
+
+            <!-- Summary chips của ngày -->
+            <div class="o_attday_chips">
+                <span class="o_attday_chip o_attday_chip_total">Tổng <b t-esc="data.day.summary.total"/></span>
+                <span class="o_attday_chip o_attday_chip_green">Đúng giờ <b t-esc="data.day.summary.on_time"/></span>
+                <span class="o_attday_chip o_attday_chip_red">Muộn <b t-esc="data.day.summary.late"/></span>
+                <span class="o_attday_chip o_attday_chip_yellow">Về sớm <b t-esc="data.day.summary.early_leave"/></span>
+            </div>
+
+            <!-- Danh sách nhân viên chấm công trong ngày -->
+            <t t-if="data.day.records.length">
+                <div class="o_attday_list">
+                    <div t-foreach="data.day.records" t-as="rec"
+                         t-attf-class="o_attday_record o_attday_c_#{rec.color} #{data.day.can_manage ? 'o_attday_clickable' : ''}"
+                         t-att-data-res-id="data.day.can_manage ? rec.id : undefined"
+                         t-att-title="data.day.can_manage ? 'Bấm để mở bản ghi chấm công' : undefined">
+                        <span class="o_attday_avatar">
+                            <i class="fa fa-user" role="img" aria-label="Nhân viên"/>
+                        </span>
+                        <span class="o_attday_info">
+                            <span class="o_attday_name" t-esc="rec.employee_name"/>
+                            <span class="o_attday_dept" t-esc="rec.department"/>
+                            <span class="o_attday_time">
+                                <i class="fa fa-clock-o" role="img" aria-label="Giờ"/>
+                                <t t-esc="rec.check_in"/> → <t t-esc="rec.check_out"/>
+                            </span>
+                            <span t-if="rec.note" class="o_attday_note">
+                                Lý do: <t t-esc="rec.note"/>
+                            </span>
+                        </span>
+                        <span class="o_attday_badge" t-esc="rec.status_label"/>
+                    </div>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="o_attday_empty">
+                    <i class="fa fa-inbox" role="img" aria-label="Trống"/>
+                    Không có dữ liệu chấm công trong ngày này.
+                    <div class="o_attday_empty_hint">Chọn một ngày khác trên lịch để xem thông tin chấm công.</div>
+                </div>
+            </t>
+
+            <!-- ═══════ PHẦN 2: TỔNG QUAN THÁNG ═══════ -->
+            <div class="o_attsum_month_title">
+                Tổng quan tháng <t t-esc="data.month.thang"/>/<t t-esc="data.month.nam"/>
+            </div>
+
+            <div t-attf-class="o_attsum_card o_attsum_late #{data.month.can_manage ? 'o_attsum_clickable' : ''}"
+                 t-att-data-kind="data.month.can_manage ? 'late' : undefined">
+                <div class="o_attsum_icon"><i class="fa fa-clock-o" role="img" aria-label="Đi muộn"/></div>
+                <div class="o_attsum_body">
+                    <div class="o_attsum_label">Đi muộn</div>
+                    <div class="o_attsum_value"><t t-esc="data.month.late"/> lượt</div>
+                </div>
+            </div>
+
+            <div t-attf-class="o_attsum_card o_attsum_early #{data.month.can_manage ? 'o_attsum_clickable' : ''}"
+                 t-att-data-kind="data.month.can_manage ? 'early' : undefined">
+                <div class="o_attsum_icon"><i class="fa fa-sign-out" role="img" aria-label="Về sớm"/></div>
+                <div class="o_attsum_body">
+                    <div class="o_attsum_label">Về sớm</div>
+                    <div class="o_attsum_value"><t t-esc="data.month.early"/> lượt</div>
+                </div>
+            </div>
+
+            <div t-attf-class="o_attsum_card o_attsum_payday #{data.month.can_manage ? 'o_attsum_clickable' : ''}"
+                 t-att-data-kind="data.month.can_manage ? 'payday' : undefined">
+                <div class="o_attsum_icon"><i class="fa fa-money" role="img" aria-label="Ngày tính lương"/></div>
+                <div class="o_attsum_body">
+                    <div class="o_attsum_label">Ngày tính lương</div>
+                    <div class="o_attsum_value"><t t-esc="data.month.payday.date_str"/></div>
+                    <div class="o_attsum_note"><t t-esc="data.month.payday.source"/></div>
+                </div>
+            </div>
+
+            <div t-attf-class="o_attsum_card o_attsum_total #{data.month.can_manage ? 'o_attsum_clickable' : ''}"
+                 t-att-data-kind="data.month.can_manage ? 'warnings' : undefined">
+                <div class="o_attsum_icon"><i class="fa fa-exclamation-triangle" role="img" aria-label="Tổng cảnh báo"/></div>
+                <div class="o_attsum_body">
+                    <div class="o_attsum_label">Tổng cảnh báo</div>
+                    <div class="o_attsum_value"><t t-esc="data.month.total_warnings"/></div>
+                    <div class="o_attsum_note">
+                        Vắng không phép: <t t-esc="data.month.absent"/> · Thiếu công: <t t-esc="data.month.missing"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

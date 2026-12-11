@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- ══════════════════════════════════════════════════════
+             1. PHÒNG BAN + CHỨC VỤ MẪU
+        ══════════════════════════════════════════════════════ -->
+        <record id="demo_don_vi_kt" model="don_vi">
+            <field name="ma_don_vi">PB-KT</field>
+            <field name="ten_don_vi">Phòng Kỹ thuật</field>
+        </record>
+        <record id="demo_don_vi_ns" model="don_vi">
+            <field name="ma_don_vi">PB-HCNS</field>
+            <field name="ten_don_vi">Phòng Hành chính - Nhân sự</field>
+        </record>
+        <record id="demo_chuc_vu_nv" model="chuc_vu">
+            <field name="ma_chuc_vu">CV-NV</field>
+            <field name="ten_chuc_vu">Nhân viên</field>
+        </record>
+        <record id="demo_chuc_vu_tp" model="chuc_vu">
+            <field name="ma_chuc_vu">CV-TP</field>
+            <field name="ten_chuc_vu">Trưởng phòng</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════
+             2. NHÂN VIÊN MẪU (5 người) + QUÁ TRÌNH CÔNG TÁC
+        ══════════════════════════════════════════════════════ -->
+        <record id="demo_nv_1" model="nhan_vien">
+            <field name="ma_dinh_danh">DEMO01</field>
+            <field name="ho_ten_dem">Nguyễn Văn</field>
+            <field name="ten">An</field>
+            <field name="ngay_sinh">1995-03-12</field>
+            <field name="gioi_tinh">nam</field>
+            <field name="email">an.demo@congty.com</field>
+            <field name="so_dien_thoai">0901000001</field>
+        </record>
+        <record id="demo_nv_2" model="nhan_vien">
+            <field name="ma_dinh_danh">DEMO02</field>
+            <field name="ho_ten_dem">Trần Thị</field>
+            <field name="ten">Bích</field>
+            <field name="ngay_sinh">1996-07-25</field>
+            <field name="gioi_tinh">nu</field>
+            <field name="email">bich.demo@congty.com</field>
+            <field name="so_dien_thoai">0901000002</field>
+        </record>
+        <record id="demo_nv_3" model="nhan_vien">
+            <field name="ma_dinh_danh">DEMO03</field>
+            <field name="ho_ten_dem">Lê Văn</field>
+            <field name="ten">Cường</field>
+            <field name="ngay_sinh">1993-11-02</field>
+            <field name="gioi_tinh">nam</field>
+            <field name="email">cuong.demo@congty.com</field>
+            <field name="so_dien_thoai">0901000003</field>
+        </record>
+        <record id="demo_nv_4" model="nhan_vien">
+            <field name="ma_dinh_danh">DEMO04</field>
+            <field name="ho_ten_dem">Phạm Thị</field>
+            <field name="ten">Dung</field>
+            <field name="ngay_sinh">1997-01-18</field>
+            <field name="gioi_tinh">nu</field>
+            <field name="email">dung.demo@congty.com</field>
+            <field name="so_dien_thoai">0901000004</field>
+        </record>
+        <record id="demo_nv_5" model="nhan_vien">
+            <field name="ma_dinh_danh">DEMO05</field>
+            <field name="ho_ten_dem">Hoàng Văn</field>
+            <field name="ten">Em</field>
+            <field name="ngay_sinh">1994-09-09</field>
+            <field name="gioi_tinh">nam</field>
+            <field name="email">em.demo@congty.com</field>
+            <field name="so_dien_thoai">0901000005</field>
+        </record>
+
+        <!-- Quá trình công tác → xác định Phòng ban / Chức vụ hiện tại -->
+        <record id="demo_lscc_1" model="lich_su_cong_tac">
+            <field name="nhan_vien_id" ref="demo_nv_1"/>
+            <field name="don_vi_id" ref="demo_don_vi_kt"/>
+            <field name="chuc_vu_id" ref="demo_chuc_vu_tp"/>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_lscc_2" model="lich_su_cong_tac">
+            <field name="nhan_vien_id" ref="demo_nv_2"/>
+            <field name="don_vi_id" ref="demo_don_vi_kt"/>
+            <field name="chuc_vu_id" ref="demo_chuc_vu_nv"/>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_lscc_3" model="lich_su_cong_tac">
+            <field name="nhan_vien_id" ref="demo_nv_3"/>
+            <field name="don_vi_id" ref="demo_don_vi_kt"/>
+            <field name="chuc_vu_id" ref="demo_chuc_vu_nv"/>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_lscc_4" model="lich_su_cong_tac">
+            <field name="nhan_vien_id" ref="demo_nv_4"/>
+            <field name="don_vi_id" ref="demo_don_vi_ns"/>
+            <field name="chuc_vu_id" ref="demo_chuc_vu_tp"/>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_lscc_5" model="lich_su_cong_tac">
+            <field name="nhan_vien_id" ref="demo_nv_5"/>
+            <field name="don_vi_id" ref="demo_don_vi_ns"/>
+            <field name="chuc_vu_id" ref="demo_chuc_vu_nv"/>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════
+             3. CẤU HÌNH LƯƠNG MẪU (để tính được bảng lương)
+        ══════════════════════════════════════════════════════ -->
+        <record id="demo_chl_1" model="cau_hinh_luong">
+            <field name="nhan_vien_id" ref="demo_nv_1"/>
+            <field name="luong_co_ban">15000000</field>
+            <field name="phu_cap_an_trua">500000</field>
+            <field name="phu_cap_xang_xe">300000</field>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_chl_2" model="cau_hinh_luong">
+            <field name="nhan_vien_id" ref="demo_nv_2"/>
+            <field name="luong_co_ban">10000000</field>
+            <field name="phu_cap_an_trua">500000</field>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_chl_3" model="cau_hinh_luong">
+            <field name="nhan_vien_id" ref="demo_nv_3"/>
+            <field name="luong_co_ban">12000000</field>
+            <field name="phu_cap_an_trua">500000</field>
+            <field name="phu_cap_xang_xe">200000</field>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_chl_4" model="cau_hinh_luong">
+            <field name="nhan_vien_id" ref="demo_nv_4"/>
+            <field name="luong_co_ban">14000000</field>
+            <field name="phu_cap_trach_nhiem">1000000</field>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+        <record id="demo_chl_5" model="cau_hinh_luong">
+            <field name="nhan_vien_id" ref="demo_nv_5"/>
+            <field name="luong_co_ban">9000000</field>
+            <field name="phu_cap_an_trua">500000</field>
+            <field name="ngay_bat_dau">2026-01-01</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════
+             4. CHẤM CÔNG MẪU THÁNG 7/2026
+                (giờ lưu UTC: 01:00 UTC = 08:00 VN, 09:00 UTC = 16:00 VN)
+        ══════════════════════════════════════════════════════ -->
+        <record id="demo_cc_1a" model="cham_cong">
+            <field name="nhan_vien_id" ref="demo_nv_1"/>
+            <field name="ngay_cham_cong">2026-07-01</field>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao">2026-07-01 01:00:00</field>
+            <field name="gio_ra">2026-07-01 09:00:00</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cc_1b" model="cham_cong">
+            <field name="nhan_vien_id" ref="demo_nv_1"/>
+            <field name="ngay_cham_cong">2026-07-02</field>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao">2026-07-02 01:00:00</field>
+            <field name="gio_ra">2026-07-02 09:00:00</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cc_2a" model="cham_cong">
+            <field name="nhan_vien_id" ref="demo_nv_2"/>
+            <field name="ngay_cham_cong">2026-07-01</field>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao">2026-07-01 01:30:00</field>
+            <field name="gio_ra">2026-07-01 09:00:00</field>
+            <field name="trang_thai">di_muon</field>
+            <field name="ly_do_di_muon">Tắc đường (dữ liệu demo)</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cc_2b" model="cham_cong">
+            <field name="nhan_vien_id" ref="demo_nv_2"/>
+            <field name="ngay_cham_cong">2026-07-02</field>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao">2026-07-02 01:00:00</field>
+            <field name="gio_ra">2026-07-02 09:00:00</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cc_3a" model="cham_cong">
+            <field name="nhan_vien_id" ref="demo_nv_3"/>
+            <field name="ngay_cham_cong">2026-07-01</field>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao">2026-07-01 01:00:00</field>
+            <field name="gio_ra">2026-07-01 09:00:00</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cc_3b" model="cham_cong">
+            <field name="nhan_vien_id" ref="demo_nv_3"/>
+            <field name="ngay_cham_cong">2026-07-02</field>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="trang_thai">nghi_co_phep</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cc_4a" model="cham_cong">
+            <field name="nhan_vien_id" ref="demo_nv_4"/>
+            <field name="ngay_cham_cong">2026-07-01</field>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao">2026-07-01 01:00:00</field>
+            <field name="gio_ra">2026-07-01 09:00:00</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cc_4b" model="cham_cong">
+            <field name="nhan_vien_id" ref="demo_nv_4"/>
+            <field name="ngay_cham_cong">2026-07-02</field>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao">2026-07-02 02:00:00</field>
+            <field name="gio_ra">2026-07-02 09:00:00</field>
+            <field name="trang_thai">di_muon</field>
+            <field name="ly_do_di_muon">Con ốm phải đưa đi khám (dữ liệu demo)</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cc_5a" model="cham_cong">
+            <field name="nhan_vien_id" ref="demo_nv_5"/>
+            <field name="ngay_cham_cong">2026-07-01</field>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao">2026-07-01 01:00:00</field>
+            <field name="gio_ra">2026-07-01 09:00:00</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_cc_5b" model="cham_cong">
+            <field name="nhan_vien_id" ref="demo_nv_5"/>
+            <field name="ngay_cham_cong">2026-07-02</field>
+            <field name="ca_lam_viec">hanh_chinh</field>
+            <field name="gio_vao">2026-07-02 01:00:00</field>
+            <field name="gio_ra">2026-07-02 09:00:00</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="state">xac_nhan</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════
+             5. NỘI QUY CÔNG TY MẪU (dữ liệu cho Chatbot nội quy)
+        ══════════════════════════════════════════════════════ -->
+        <record id="demo_rule_luong" model="hr.company.rule">
+            <field name="name">Cách tính lương</field>
+            <field name="nhom_noi_quy">luong</field>
+            <field name="noi_dung">Lương nhân viên được tính theo công thức: Lương theo ngày = Lương cơ bản / 26 ngày công chuẩn. Tổng lương = Lương theo ngày x Số ngày đi làm thực tế. Thực lãnh = Tổng lương + Tổng phụ cấp - Tiền phạt đi muộn. Lương được thanh toán vào ngày 05 hàng tháng qua tài khoản ngân hàng.</field>
+        </record>
+        <record id="demo_rule_di_muon" model="hr.company.rule">
+            <field name="name">Quy định đi muộn</field>
+            <field name="nhom_noi_quy">ky_luat</field>
+            <field name="noi_dung">Giờ làm việc bắt đầu lúc 08:00. Nhân viên đến sau 08:00 được tính là đi muộn và phải nhập lý do. Mỗi ngày đi muộn bị phạt 100.000 VNĐ, trừ trực tiếp vào lương tháng. Đi muộn quá 5 lần trong tháng sẽ bị nhắc nhở bằng văn bản.</field>
+        </record>
+        <record id="demo_rule_nghi_phep" model="hr.company.rule">
+            <field name="name">Quy định nghỉ phép</field>
+            <field name="nhom_noi_quy">nghi_phep</field>
+            <field name="noi_dung">Nhân viên có 12 ngày phép năm, mỗi tháng được nghỉ tối đa 1 ngày phép có hưởng lương. Nghỉ phép phải xin trước ít nhất 1 ngày và được quản lý trực tiếp phê duyệt. Nghỉ không phép sẽ không được tính lương ngày đó và bị nhắc nhở.</field>
+        </record>
+        <record id="demo_rule_phu_cap" model="hr.company.rule">
+            <field name="name">Quy định phụ cấp</field>
+            <field name="nhom_noi_quy">phu_cap</field>
+            <field name="noi_dung">Nhân viên được hưởng các khoản phụ cấp: ăn trưa 500.000 VNĐ/tháng, xăng xe 200.000-300.000 VNĐ/tháng tùy vị trí, phụ cấp trách nhiệm 1.000.000 VNĐ/tháng cho cấp trưởng phòng. Phụ cấp được cộng trực tiếp vào lương tháng.</field>
+        </record>
+        <record id="demo_rule_cham_cong" model="hr.company.rule">
+            <field name="name">Quy định chấm công</field>
+            <field name="nhom_noi_quy">cham_cong</field>
+            <field name="noi_dung">Nhân viên chấm công 2 lần mỗi ngày: giờ vào khi đến công ty và giờ ra khi kết thúc ca làm việc. Ca hành chính từ 08:00 đến 17:00 (nghỉ trưa 1 giờ). Dữ liệu chấm công được chốt vào ngày cuối cùng của tháng để tính lương. Quên chấm công phải báo HR trong ngày.</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════
+             6. LỊCH HỌP MẪU (tháng 7/2026, giờ lưu UTC = giờ VN - 7)
+        ══════════════════════════════════════════════════════ -->
+        <record id="demo_meeting_dau_nam" model="hr.meeting.calendar">
+            <field name="name">Họp đầu năm</field>
+            <field name="loai_lich">hop</field>
+            <field name="thoi_gian_bat_dau">2026-07-06 02:00:00</field>
+            <field name="thoi_gian_ket_thuc">2026-07-06 04:00:00</field>
+            <field name="nhan_vien_phu_trach_id" ref="demo_nv_4"/>
+            <field name="phong_ban_id" ref="demo_don_vi_ns"/>
+            <field name="nguoi_tham_du_ids" eval="[(6, 0, [ref('demo_nv_1'), ref('demo_nv_2'), ref('demo_nv_3'), ref('demo_nv_4'), ref('demo_nv_5')])]"/>
+            <field name="dia_diem">Phòng họp lớn - Tầng 3</field>
+            <field name="noi_dung">Tổng kết 6 tháng đầu năm và kế hoạch 6 tháng cuối năm.</field>
+            <field name="state">xac_nhan</field>
+        </record>
+        <record id="demo_meeting_ky_hop_dong" model="hr.meeting.calendar">
+            <field name="name">Ký hợp đồng</field>
+            <field name="loai_lich">cong_viec</field>
+            <field name="thoi_gian_bat_dau">2026-07-08 03:00:00</field>
+            <field name="thoi_gian_ket_thuc">2026-07-08 04:00:00</field>
+            <field name="nhan_vien_phu_trach_id" ref="demo_nv_1"/>
+            <field name="phong_ban_id" ref="demo_don_vi_kt"/>
+            <field name="nguoi_tham_du_ids" eval="[(6, 0, [ref('demo_nv_1'), ref('demo_nv_2')])]"/>
+            <field name="dia_diem">Văn phòng khách hàng ABC</field>
+            <field name="noi_dung">Ký hợp đồng triển khai phần mềm với khách hàng ABC.</field>
+        </record>
+        <record id="demo_meeting_an_trua" model="hr.meeting.calendar">
+            <field name="name">Ăn trưa với khách hàng</field>
+            <field name="loai_lich">khac</field>
+            <field name="thoi_gian_bat_dau">2026-07-10 04:30:00</field>
+            <field name="thoi_gian_ket_thuc">2026-07-10 06:30:00</field>
+            <field name="nhan_vien_phu_trach_id" ref="demo_nv_1"/>
+            <field name="nguoi_tham_du_ids" eval="[(6, 0, [ref('demo_nv_1'), ref('demo_nv_4')])]"/>
+            <field name="dia_diem">Nhà hàng Sen Tây Hồ</field>
+            <field name="noi_dung">Gặp gỡ, trao đổi hợp tác với khách hàng chiến lược.</field>
+        </record>
+        <record id="demo_meeting_chot_cong" model="hr.meeting.calendar">
+            <field name="name">Chốt công</field>
+            <field name="loai_lich">chot_cong</field>
+            <field name="thoi_gian_bat_dau">2026-07-31 02:00:00</field>
+            <field name="thoi_gian_ket_thuc">2026-07-31 04:00:00</field>
+            <field name="nhan_vien_phu_trach_id" ref="demo_nv_4"/>
+            <field name="phong_ban_id" ref="demo_don_vi_ns"/>
+            <field name="nguoi_tham_du_ids" eval="[(6, 0, [ref('demo_nv_4'), ref('demo_nv_5')])]"/>
+            <field name="dia_diem">Phòng HCNS</field>
+            <field name="noi_dung">Chốt dữ liệu chấm công tháng 7/2026 để tính lương.</field>
+        </record>
+        <record id="demo_meeting_thanh_toan_luong" model="hr.meeting.calendar">
+            <field name="name">Thanh toán lương</field>
+            <field name="loai_lich">thanh_toan_luong</field>
+            <field name="thoi_gian_bat_dau">2026-07-05 02:00:00</field>
+            <field name="thoi_gian_ket_thuc">2026-07-05 03:00:00</field>
+            <field name="nhan_vien_phu_trach_id" ref="demo_nv_4"/>
+            <field name="phong_ban_id" ref="demo_don_vi_ns"/>
+            <field name="nguoi_tham_du_ids" eval="[(6, 0, [ref('demo_nv_4')])]"/>
+            <field name="dia_diem">Phòng HCNS</field>
+            <field name="noi_dung">Thanh toán lương tháng 6/2026 cho toàn bộ nhân viên.</field>
+        </record>
+        <record id="demo_meeting_hop_phong_ban" model="hr.meeting.calendar">
+            <field name="name">Họp phòng ban</field>
+            <field name="loai_lich">su_kien_phong_ban</field>
+            <field name="thoi_gian_bat_dau">2026-07-13 07:00:00</field>
+            <field name="thoi_gian_ket_thuc">2026-07-13 08:30:00</field>
+            <field name="nhan_vien_phu_trach_id" ref="demo_nv_1"/>
+            <field name="phong_ban_id" ref="demo_don_vi_kt"/>
+            <field name="nguoi_tham_du_ids" eval="[(6, 0, [ref('demo_nv_1'), ref('demo_nv_2'), ref('demo_nv_3')])]"/>
+            <field name="dia_diem">Phòng họp nhỏ - Tầng 2</field>
+            <field name="noi_dung">Họp giao ban tuần Phòng Kỹ thuật.</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════
+             7. ĐỢT TÍNH LƯƠNG MẪU THÁNG 7/2026 + tự tính lương 1 lần khi cài đặt
+        ══════════════════════════════════════════════════════ -->
+        <record id="demo_payroll_month_7_2026" model="hr.payroll.month">
+            <field name="thang">7</field>
+            <field name="nam">2026</field>
+        </record>
+        <!-- <function> trong khối noupdate chỉ chạy khi CÀI ĐẶT module,
+             không chạy lại khi upgrade → không ghi đè dữ liệu người dùng -->
+        <function model="hr.payroll.month" name="action_tinh_luong"
+                  eval="[[ref('demo_payroll_month_7_2026')]]"/>
+    </data>
+</odoo>

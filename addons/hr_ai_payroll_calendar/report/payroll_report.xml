@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Action report: bind vào hr.payroll.line để in được từ list view (menu Print)
+             và gọi được từ nút "In bảng lương" / "In danh sách bảng lương" -->
+        <record id="action_report_payroll_list" model="ir.actions.report">
+            <field name="name">Danh sách bảng lương</field>
+            <field name="model">hr.payroll.line</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_ai_payroll_calendar.report_payroll_list</field>
+            <field name="report_file">hr_ai_payroll_calendar.report_payroll_list</field>
+            <field name="print_report_name">'Danh sach bang luong'</field>
+            <field name="binding_model_id" ref="model_hr_payroll_line"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Template PDF: Danh sách bảng lương -->
+        <template id="report_payroll_list">
+            <t t-call="web.html_container">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="font-family: Arial, sans-serif;">
+                        <!-- Tiêu đề: tên công ty + kỳ lương -->
+                        <div class="text-center">
+                            <h4 style="margin-bottom:0;"><span t-esc="docs.env.company.name"/></h4>
+                            <h3 style="margin-top:8px;">DANH SÁCH BẢNG LƯƠNG</h3>
+                            <p>
+                                Tháng <span t-esc="docs[0].thang"/> năm <span t-esc="docs[0].nam"/>
+                                — Phòng ban:
+                                <t t-if="docs[0].payroll_month_id and docs[0].payroll_month_id.phong_ban_id">
+                                    <span t-esc="docs[0].payroll_month_id.phong_ban_id.ten_don_vi"/>
+                                </t>
+                                <t t-else="">Toàn công ty</t>
+                            </p>
+                        </div>
+
+                        <!-- Bảng dữ liệu lương -->
+                        <table class="table table-sm table-bordered" style="width:100%; font-size:12px;">
+                            <thead>
+                                <tr style="background-color:#f0f0f0;">
+                                    <th class="text-center">STT</th>
+                                    <th class="text-center">Mã NV</th>
+                                    <th>Tên nhân viên</th>
+                                    <th class="text-right">Lương cơ bản</th>
+                                    <th class="text-center">Ngày công</th>
+                                    <th class="text-right">Phụ cấp</th>
+                                    <th class="text-right">Phạt đi muộn</th>
+                                    <th class="text-right">Thực lãnh</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="stt" t-value="0"/>
+                                <t t-foreach="docs" t-as="doc">
+                                    <t t-set="stt" t-value="stt + 1"/>
+                                    <tr>
+                                        <td class="text-center"><span t-esc="stt"/></td>
+                                        <td class="text-center"><span t-esc="doc.ma_nhan_vien"/></td>
+                                        <td><span t-esc="doc.nhan_vien_id.ho_va_ten"/></td>
+                                        <td class="text-right"><span t-esc="doc.fmt_vnd(doc.luong_co_ban)"/></td>
+                                        <td class="text-center"><span t-esc="'%.2f' % doc.so_ngay_di_lam"/></td>
+                                        <td class="text-right"><span t-esc="doc.fmt_vnd(doc.tong_phu_cap)"/></td>
+                                        <td class="text-right"><span t-esc="doc.fmt_vnd(doc.tien_phat_di_muon)"/></td>
+                                        <td class="text-right"><strong t-esc="doc.fmt_vnd(doc.thuc_linh)"/></td>
+                                    </tr>
+                                </t>
+                                <!-- Dòng tổng cộng -->
+                                <tr style="background-color:#f0f0f0;">
+                                    <td colspan="7" class="text-right"><strong>TỔNG CỘNG</strong></td>
+                                    <td class="text-right">
+                                        <strong t-esc="docs[0].fmt_vnd(sum(docs.mapped('thuc_linh')))"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Khu vực chữ ký -->
+                        <table style="width:100%; margin-top:40px; font-size:13px;">
+                            <tr class="text-center">
+                                <td style="width:50%;">
+                                    <strong>Người lập biểu</strong><br/>
+                                    <i>(Ký, họ tên)</i>
+                                    <br/><br/><br/><br/>
+                                </td>
+                                <td style="width:50%;">
+                                    <strong>Trưởng phòng Nhân sự</strong><br/>
+                                    <i>(Ký, họ tên)</i>
+                                    <br/><br/><br/><br/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

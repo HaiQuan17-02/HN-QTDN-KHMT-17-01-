@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Calendar view: xem theo ngày / tuần / tháng / năm, màu theo loại lịch -->
+        <record id="view_hr_meeting_calendar_calendar" model="ir.ui.view">
+            <field name="name">hr.meeting.calendar.calendar</field>
+            <field name="model">hr.meeting.calendar</field>
+            <field name="arch" type="xml">
+                <calendar string="Lịch cuộc họp"
+                          js_class="attendance_summary_calendar"
+                          date_start="thoi_gian_bat_dau"
+                          date_stop="thoi_gian_ket_thuc"
+                          all_day="ca_ngay"
+                          color="mau_sac"
+                          mode="month"
+                          event_open_popup="true"
+                          quick_add="false">
+                    <field name="name"/>
+                    <field name="loai_lich"/>
+                    <field name="dia_diem"/>
+                    <field name="nhan_vien_phu_trach_id"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record id="view_hr_meeting_calendar_tree" model="ir.ui.view">
+            <field name="name">hr.meeting.calendar.tree</field>
+            <field name="model">hr.meeting.calendar</field>
+            <field name="arch" type="xml">
+                <tree decoration-muted="state == 'huy'" decoration-success="state == 'hoan_thanh'"
+                      decoration-info="state == 'xac_nhan'">
+                    <field name="name"/>
+                    <field name="loai_lich"/>
+                    <field name="thoi_gian_bat_dau"/>
+                    <field name="thoi_gian_ket_thuc"/>
+                    <field name="phong_ban_id"/>
+                    <field name="nhan_vien_phu_trach_id"/>
+                    <field name="dia_diem"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_hr_meeting_calendar_form" model="ir.ui.view">
+            <field name="name">hr.meeting.calendar.form</field>
+            <field name="model">hr.meeting.calendar</field>
+            <field name="arch" type="xml">
+                <form string="Cuộc họp">
+                    <header>
+                        <button name="action_xac_nhan" type="object" string="Xác nhận"
+                                class="btn-primary" attrs="{'invisible': [('state', '!=', 'du_kien')]}"
+                                confirm="Xác nhận lịch họp? Hệ thống sẽ gửi email cho người tham dự nếu tính năng đang bật."/>
+                        <button name="action_hoan_thanh" type="object" string="Hoàn thành"
+                                attrs="{'invisible': [('state', '!=', 'xac_nhan')]}"/>
+                        <button name="action_dat_ve_du_kien" type="object" string="Đặt về dự kiến"
+                                attrs="{'invisible': [('state', '=', 'du_kien')]}"/>
+                        <button name="action_huy" type="object" string="Hủy"
+                                attrs="{'invisible': [('state', 'in', ['huy', 'hoan_thanh'])]}"/>
+                        <!-- Liên kết module chấm công / tính lương theo loại lịch -->
+                        <button name="action_mo_cham_cong" type="object" string="Xem dữ liệu chấm công"
+                                class="btn-secondary" attrs="{'invisible': [('loai_lich', '!=', 'chot_cong')]}"/>
+                        <button name="action_mo_bang_luong" type="object" string="Xem bảng lương tháng"
+                                class="btn-secondary" attrs="{'invisible': [('loai_lich', '!=', 'thanh_toan_luong')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="du_kien,xac_nhan,hoan_thanh"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Tiêu đề cuộc họp..."/></h1>
+                        </div>
+                        <group col="4">
+                            <field name="loai_lich"/>
+                            <field name="ca_ngay"/>
+                            <field name="thoi_gian_bat_dau"/>
+                            <field name="thoi_gian_ket_thuc"/>
+                            <field name="nhan_vien_phu_trach_id"/>
+                            <field name="phong_ban_id"/>
+                            <field name="dia_diem"/>
+                            <field name="email_trang_thai"/>
+                        </group>
+                        <group string="Người tham dự">
+                            <field name="nguoi_tham_du_ids" nolabel="1" widget="many2many_tags"/>
+                        </group>
+                        <notebook>
+                            <page string="Nội dung">
+                                <field name="noi_dung" placeholder="Nội dung cuộc họp..."/>
+                            </page>
+                            <page string="Ghi chú">
+                                <field name="ghi_chu"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_meeting_calendar_search" model="ir.ui.view">
+            <field name="name">hr.meeting.calendar.search</field>
+            <field name="model">hr.meeting.calendar</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="nhan_vien_phu_trach_id"/>
+                    <field name="nguoi_tham_du_ids"/>
+                    <field name="phong_ban_id"/>
+                    <filter name="filter_hop" string="Họp" domain="[('loai_lich', '=', 'hop')]"/>
+                    <filter name="filter_chot_cong" string="Chốt công" domain="[('loai_lich', '=', 'chot_cong')]"/>
+                    <filter name="filter_thanh_toan" string="Thanh toán lương" domain="[('loai_lich', '=', 'thanh_toan_luong')]"/>
+                    <filter name="filter_xac_nhan" string="Đã xác nhận" domain="[('state', '=', 'xac_nhan')]"/>
+                    <separator/>
+                    <filter name="group_loai" string="Loại lịch" context="{'group_by': 'loai_lich'}"/>
+                    <filter name="group_phong_ban" string="Phòng ban" context="{'group_by': 'phong_ban_id'}"/>
+                    <filter name="group_phu_trach" string="Nhân viên phụ trách" context="{'group_by': 'nhan_vien_phu_trach_id'}"/>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by': 'state'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_meeting_calendar" model="ir.actions.act_window">
+            <field name="name">Cuộc họp</field>
+            <field name="res_model">hr.meeting.calendar</field>
+            <field name="view_mode">calendar,tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Tạo cuộc họp đầu tiên</p>
+                <p>Quản lý lịch họp, chốt công, thanh toán lương và sự kiện phòng ban trên cùng một Calendar.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

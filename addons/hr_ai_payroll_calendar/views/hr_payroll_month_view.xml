@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ══════════════════════════════════════════════════════
+             Đợt tính lương tháng (hr.payroll.month)
+        ══════════════════════════════════════════════════════ -->
+        <record id="view_hr_payroll_month_tree" model="ir.ui.view">
+            <field name="name">hr.payroll.month.tree</field>
+            <field name="model">hr.payroll.month</field>
+            <field name="arch" type="xml">
+                <tree decoration-muted="state == 'nhap'" decoration-info="state == 'da_tinh'"
+                      decoration-success="state == 'xac_nhan'" decoration-danger="state == 'huy'">
+                    <field name="name"/>
+                    <field name="thang"/>
+                    <field name="nam"/>
+                    <field name="phong_ban_id"/>
+                    <field name="so_bang_luong"/>
+                    <field name="tong_thuc_linh" sum="Tổng" widget="monetary"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_hr_payroll_month_form" model="ir.ui.view">
+            <field name="name">hr.payroll.month.form</field>
+            <field name="model">hr.payroll.month</field>
+            <field name="arch" type="xml">
+                <form string="Bảng lương tháng">
+                    <header>
+                        <button name="action_tinh_luong" type="object" string="Tính lương"
+                                class="btn-primary" attrs="{'invisible': [('state', 'in', ['xac_nhan', 'huy'])]}"/>
+                        <button name="action_xac_nhan" type="object" string="Xác nhận bảng lương"
+                                attrs="{'invisible': [('state', '!=', 'da_tinh')]}"
+                                confirm="Xác nhận toàn bộ bảng lương? Hệ thống sẽ gửi email thông báo cho nhân viên nếu tính năng đang bật."/>
+                        <button name="action_dat_ve_nhap" type="object" string="Đặt về nháp"
+                                attrs="{'invisible': [('state', '=', 'nhap')]}"/>
+                        <button name="action_huy" type="object" string="Hủy"
+                                attrs="{'invisible': [('state', '=', 'huy')]}"/>
+                        <button name="action_in_danh_sach" type="object" string="In danh sách bảng lương"
+                                class="btn-secondary" attrs="{'invisible': [('state', '=', 'nhap')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="nhap,da_tinh,xac_nhan"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" readonly="1"/></h1>
+                        </div>
+                        <group col="4">
+                            <field name="thang" attrs="{'readonly': [('state', '!=', 'nhap')]}"/>
+                            <field name="nam" attrs="{'readonly': [('state', '!=', 'nhap')]}"/>
+                            <field name="phong_ban_id" attrs="{'readonly': [('state', '!=', 'nhap')]}"
+                                   options="{'no_create': True}"/>
+                            <field name="so_bang_luong"/>
+                            <field name="tong_thuc_linh" widget="monetary"/>
+                        </group>
+                        <notebook>
+                            <page string="Bảng lương nhân viên">
+                                <field name="line_ids" readonly="1">
+                                    <tree decoration-success="state == 'xac_nhan'" decoration-danger="state == 'huy'">
+                                        <field name="ma_bang_luong"/>
+                                        <field name="nhan_vien_id"/>
+                                        <field name="phong_ban_id"/>
+                                        <field name="luong_co_ban" widget="monetary"/>
+                                        <field name="so_ngay_di_lam"/>
+                                        <field name="tong_phu_cap" widget="monetary"/>
+                                        <field name="so_ngay_di_muon"/>
+                                        <field name="tien_phat_di_muon" widget="monetary"/>
+                                        <field name="thuc_linh" sum="Tổng" widget="monetary"/>
+                                        <field name="state"/>
+                                        <field name="email_trang_thai"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Ghi chú">
+                                <field name="ghi_chu" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_payroll_month_search" model="ir.ui.view">
+            <field name="name">hr.payroll.month.search</field>
+            <field name="model">hr.payroll.month</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="phong_ban_id"/>
+                    <filter name="filter_da_tinh" string="Đã tính" domain="[('state', '=', 'da_tinh')]"/>
+                    <filter name="filter_xac_nhan" string="Đã xác nhận" domain="[('state', '=', 'xac_nhan')]"/>
+                    <separator/>
+                    <filter name="group_phong_ban" string="Phòng ban" context="{'group_by': 'phong_ban_id'}"/>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by': 'state'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_payroll_month" model="ir.actions.act_window">
+            <field name="name">Bảng lương tháng</field>
+            <field name="res_model">hr.payroll.month</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Tạo đợt tính lương đầu tiên</p>
+                <p>Chọn Tháng / Năm / Phòng ban rồi bấm "Tính lương" để hệ thống
+                tự động tạo bảng lương cho từng nhân viên từ dữ liệu chấm công.</p>
+            </field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════
+             Bảng lương từng nhân viên (hr.payroll.line)
+        ══════════════════════════════════════════════════════ -->
+        <record id="view_hr_payroll_line_tree" model="ir.ui.view">
+            <field name="name">hr.payroll.line.tree</field>
+            <field name="model">hr.payroll.line</field>
+            <field name="arch" type="xml">
+                <tree decoration-muted="state == 'nhap'" decoration-info="state == 'da_tinh'"
+                      decoration-success="state == 'xac_nhan'" decoration-danger="state == 'huy'">
+                    <field name="ma_bang_luong"/>
+                    <field name="nhan_vien_id"/>
+                    <field name="phong_ban_id"/>
+                    <field name="thang"/>
+                    <field name="nam"/>
+                    <field name="luong_co_ban" widget="monetary"/>
+                    <field name="so_ngay_di_lam"/>
+                    <field name="tong_phu_cap" widget="monetary"/>
+                    <field name="tien_phat_di_muon" widget="monetary"/>
+                    <field name="thuc_linh" sum="Tổng" widget="monetary"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_hr_payroll_line_form" model="ir.ui.view">
+            <field name="name">hr.payroll.line.form</field>
+            <field name="model">hr.payroll.line</field>
+            <field name="arch" type="xml">
+                <form string="Bảng lương nhân viên">
+                    <header>
+                        <button name="action_tinh_luong" type="object" string="Tính lương"
+                                class="btn-primary" attrs="{'invisible': [('state', 'in', ['xac_nhan', 'huy'])]}"/>
+                        <button name="action_xac_nhan" type="object" string="Xác nhận bảng lương"
+                                attrs="{'invisible': [('state', '!=', 'da_tinh')]}"/>
+                        <button name="action_dat_ve_nhap" type="object" string="Đặt về nháp"
+                                attrs="{'invisible': [('state', '=', 'nhap')]}"/>
+                        <button name="action_huy" type="object" string="Hủy"
+                                attrs="{'invisible': [('state', '=', 'huy')]}"/>
+                        <button name="action_in_bang_luong" type="object" string="In bảng lương"
+                                class="btn-secondary" attrs="{'invisible': [('state', '=', 'nhap')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="nhap,da_tinh,xac_nhan"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="ma_bang_luong" readonly="1"/></h1>
+                        </div>
+                        <group col="4" string="Thông tin chung">
+                            <field name="nhan_vien_id" attrs="{'readonly': [('state', '!=', 'nhap')]}"/>
+                            <field name="ma_nhan_vien"/>
+                            <field name="phong_ban_id"/>
+                            <field name="thang" attrs="{'readonly': [('state', '!=', 'nhap')]}"/>
+                            <field name="nam" attrs="{'readonly': [('state', '!=', 'nhap')]}"/>
+                            <field name="payroll_month_id" readonly="1"/>
+                        </group>
+                        <group col="4" string="Dữ liệu công (tự tính)">
+                            <field name="so_ngay_cong_chuan" readonly="1"/>
+                            <field name="so_ngay_di_lam" readonly="1"/>
+                            <field name="so_ngay_di_muon" readonly="1"/>
+                        </group>
+                        <group col="4" string="Tiền lương (tự tính)">
+                            <field name="luong_co_ban" readonly="1" widget="monetary"/>
+                            <field name="luong_theo_ngay" readonly="1" widget="monetary"/>
+                            <field name="tong_luong" readonly="1" widget="monetary"/>
+                            <field name="tong_phu_cap" readonly="1" widget="monetary"/>
+                            <field name="tien_phat_di_muon" readonly="1" widget="monetary"/>
+                            <field name="thuc_linh" readonly="1" widget="monetary" class="oe_subtotal_footer_separator"/>
+                            <field name="email_trang_thai"/>
+                        </group>
+                        <group string="Ghi chú">
+                            <field name="ghi_chu" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_payroll_line_search" model="ir.ui.view">
+            <field name="name">hr.payroll.line.search</field>
+            <field name="model">hr.payroll.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="nhan_vien_id"/>
+                    <field name="ma_bang_luong"/>
+                    <field name="phong_ban_id"/>
+                    <filter name="filter_xac_nhan" string="Đã xác nhận" domain="[('state', '=', 'xac_nhan')]"/>
+                    <separator/>
+                    <filter name="group_phong_ban" string="Phòng ban" context="{'group_by': 'phong_ban_id'}"/>
+                    <filter name="group_thang" string="Tháng" context="{'group_by': 'thang'}"/>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by': 'state'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_payroll_line" model="ir.actions.act_window">
+            <field name="name">Bảng lương nhân viên</field>
+            <field name="res_model">hr.payroll.line</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

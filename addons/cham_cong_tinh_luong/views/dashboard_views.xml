@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="dashboard_cham_cong_form_cham_cong_view" model="ir.ui.view">
+            <field name="name">dashboard.cham.cong.form</field>
+            <field name="model">dashboard_cham_cong_luong</field>
+            <field name="arch" type="xml">
+                <form string="Dashboard chấm công" class="o_cctl_form">
+                    <header>
+                        <button name="action_refresh_dashboard" type="object" string="Cập nhật" class="btn-primary"/>
+                        <button name="action_create_cham_cong" type="object" string="Tạo chấm công"/>
+                        <button name="action_open_import_cham_cong" type="object" string="Import chấm công"/>
+                        <button name="action_open_cham_cong" type="object" string="Xem dữ liệu chấm công"/>
+                        <button name="action_open_canh_bao" type="object" string="Xem cảnh báo"/>
+                        <button name="action_open_phan_tich_canh_bao" type="object" string="Phân tích cảnh báo"/>
+                        <button name="action_chot_cong_va_tinh_luong" type="object" string="Chốt công &amp; Tính lương" class="btn-danger" confirm="Bạn có chắc chắn muốn chốt công toàn bộ nhân viên và tự động sinh bảng lương cho tháng này không?"/>
+                    </header>
+                    <sheet>
+                        <div class="o_cctl_dashboard">
+                            <div class="o_cctl_dashboard_hero">
+                                <div class="o_cctl_form_hero_title">Dashboard chấm công</div>
+                                <div class="o_cctl_form_hero_subtitle">
+                                    Theo dõi nhanh bản ghi chấm công, giờ làm, tăng ca và cảnh báo theo tháng.
+                                </div>
+                            </div>
+                            <group col="2" class="o_cctl_section o_cctl_section_box o_cctl_section_box_primary" string="Kỳ">
+                                <field name="thang"/>
+                                <field name="nam"/>
+                            </group>
+                            <div class="row g-3 o_cctl_stats_grid">
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--info">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-users" title="Tổng nhân viên"/></div>
+                                        <div class="o_cctl_stat_value"><field name="tong_nhan_vien" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Tổng nhân viên</div>
+                                        <div class="text-muted small">Tổng số nhân sự có trong hệ thống.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--success">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-check-square-o" title="Đã chấm công hôm nay"/></div>
+                                        <div class="o_cctl_stat_value"><field name="so_nhan_vien_da_cham_cong_hom_nay" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Đã chấm công hôm nay</div>
+                                        <div class="text-muted small">Nhân viên đã ghi nhận giờ vào hôm nay.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--warning">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-minus-square-o" title="Chưa chấm công hôm nay"/></div>
+                                        <div class="o_cctl_stat_value"><field name="so_nhan_vien_chua_cham_cong_hom_nay" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Chưa chấm công hôm nay</div>
+                                        <div class="text-muted small">Nhân viên chưa chấm công trong ngày.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--info">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-calendar" title="Tổng ngày công tháng này"/></div>
+                                        <div class="o_cctl_stat_value"><field name="tong_ngay_cong" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Tổng ngày công tháng này</div>
+                                        <div class="text-muted small">Tổng số ngày đi làm thực tế trong tháng.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--success">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-clock-o" title="Tổng giờ làm"/></div>
+                                        <div class="o_cctl_stat_value"><field name="tong_gio_lam" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Tổng giờ làm</div>
+                                        <div class="text-muted small">Tổng số giờ làm việc tích lũy trong tháng.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--success">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-plus-circle" title="Tổng giờ tăng ca"/></div>
+                                        <div class="o_cctl_stat_value"><field name="tong_gio_tang_ca" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Tổng giờ tăng ca</div>
+                                        <div class="text-muted small">Tổng số giờ làm thêm ngoài ca chuẩn.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--success">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-money" title="Tổng quỹ lương tháng"/></div>
+                                        <div class="o_cctl_stat_value"><field name="tong_quy_luong" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Tổng quỹ lương tháng</div>
+                                        <div class="text-muted small">Tổng quỹ lương thực lĩnh dự kiến của tháng.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--danger">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-bell" title="Cảnh báo chấm công"/></div>
+                                        <div class="o_cctl_stat_value"><field name="tong_canh_bao" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Cảnh báo chấm công</div>
+                                        <div class="text-muted small">Các vi phạm chấm công thông minh trong tháng.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_cctl_dashboard_summary">
+                                <div class="o_cctl_badge_info">Đã chấm công <field name="so_nhan_vien_da_cham_cong" nolabel="1" readonly="1"/></div>
+                                <div class="o_cctl_badge_info">Bản ghi <field name="tong_cham_cong" nolabel="1" readonly="1"/></div>
+                                <div class="o_cctl_badge_warning">Đi muộn <field name="so_luot_di_muon" nolabel="1" readonly="1"/></div>
+                                <div class="o_cctl_badge_danger">Ngày nghỉ <field name="so_ngay_nghi" nolabel="1" readonly="1"/></div>
+                                <div class="o_cctl_badge_info">Tăng ca <field name="tong_tang_ca" nolabel="1" readonly="1"/></div>
+                                <div class="o_cctl_badge_danger">Cảnh báo cao <field name="so_canh_bao_cao" nolabel="1" readonly="1"/></div>
+                            </div>
+                            <div class="o_cctl_section mt-3">
+                                <div class="fw-bold mb-2">Thao tác nhanh</div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <button type="object" name="action_create_cham_cong" class="btn btn-outline-primary btn-sm">Tạo chấm công</button>
+                                    <button type="object" name="action_open_import_cham_cong" class="btn btn-outline-secondary btn-sm">Import chấm công</button>
+                                    <button type="object" name="action_open_cham_cong" class="btn btn-outline-primary btn-sm">Dữ liệu chấm công</button>
+                                    <button type="object" name="action_open_canh_bao" class="btn btn-outline-warning btn-sm">Xem cảnh báo</button>
+                                    <button type="object" name="action_open_phan_tich_canh_bao" class="btn btn-outline-danger btn-sm">Phân tích cảnh báo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="dashboard_tinh_luong_form_view" model="ir.ui.view">
+            <field name="name">dashboard.tinh.luong.form</field>
+            <field name="model">dashboard_cham_cong_luong</field>
+            <field name="arch" type="xml">
+                <!-- edit phải được phép để người dùng đổi Kỳ (tháng/năm) xem dữ liệu kỳ khác -->
+                <form string="Dashboard tính lương" class="o_cctl_form" create="false" delete="false">
+                    <header>
+                        <button name="action_refresh_dashboard" type="object" string="Cập nhật" class="btn-primary"/>
+                        <button name="action_open_bang_luong_list" type="object" string="Xem bảng lương"/>
+                        <button name="action_open_in_phieu_luong_pdf" type="object" string="In phiếu lương PDF"/>
+                        <button name="action_open_cau_hinh_luong" type="object" string="Cấu hình lương"/>
+                        <button name="action_open_sinh_bang_luong" type="object" string="Sinh bảng lương"/>
+                        <button name="action_open_xuat_bang_luong" type="object" string="Xuất Excel"/>
+                        <button name="action_open_thong_ke_luong" type="object" string="Báo cáo lương"/>
+                        <button name="action_chot_cong_va_tinh_luong" type="object" string="Chốt công &amp; Tính lương" class="btn-danger" confirm="Bạn có chắc chắn muốn chốt công toàn bộ nhân viên và tự động sinh bảng lương cho tháng này không?"/>
+                    </header>
+                    <sheet>
+                        <div class="o_cctl_dashboard">
+                            <div class="o_cctl_dashboard_hero">
+                                <div class="o_cctl_form_hero_title">Dashboard tính lương</div>
+                                <div class="o_cctl_form_hero_subtitle">
+                                    Theo dõi số bảng lương, quỹ lương và trạng thái xác nhận theo tháng.
+                                </div>
+                            </div>
+                            <group col="2" class="o_cctl_section o_cctl_section_box o_cctl_section_box_primary" string="Kỳ">
+                                <field name="thang"/>
+                                <field name="nam"/>
+                            </group>
+                            <div class="row g-3 o_cctl_stats_grid">
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <button type="object" name="action_open_bang_luong_list" class="btn o_cctl_card_button">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--info">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-file-text-o" title="Bảng lương trong tháng"/></div>
+                                        <div class="o_cctl_stat_value"><field name="so_bang_luong_thang" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Số bảng lương trong tháng</div>
+                                        <div class="text-muted small">Tổng số bảng lương phát sinh trong kỳ.</div>
+                                    </div>
+                                    </button>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <button type="object" name="action_open_tong_quy_luong" class="btn o_cctl_card_button">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--success">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-money" title="Tổng quỹ lương"/></div>
+                                        <div class="o_cctl_stat_value"><field name="tong_quy_luong" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Tổng quỹ lương</div>
+                                        <div class="text-muted small">Tổng chi lương dự kiến của kỳ.</div>
+                                    </div>
+                                    </button>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <button type="object" name="action_open_tong_phu_cap" class="btn o_cctl_card_button">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--info">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-gift" title="Tổng phụ cấp"/></div>
+                                        <div class="o_cctl_stat_value"><field name="tong_phu_cap" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Tổng phụ cấp</div>
+                                        <div class="text-muted small">Tổng giá trị các khoản phụ cấp.</div>
+                                    </div>
+                                    </button>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <button type="object" name="action_open_tong_bao_hiem" class="btn o_cctl_card_button">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--info">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-shield" title="Tổng bảo hiểm"/></div>
+                                        <div class="o_cctl_stat_value"><field name="tong_bao_hiem" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Tổng bảo hiểm</div>
+                                        <div class="text-muted small">Tổng chi phí bảo hiểm theo kỳ.</div>
+                                    </div>
+                                    </button>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <button type="object" name="action_open_bang_luong_chua_xac_nhan" class="btn o_cctl_card_button">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--warning">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-hourglass-half" title="Chưa xác nhận"/></div>
+                                        <div class="o_cctl_stat_value"><field name="bang_luong_chua_xac_nhan" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Bảng lương chưa xác nhận</div>
+                                        <div class="text-muted small">Số bảng lương chưa được chốt.</div>
+                                    </div>
+                                    </button>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <button type="object" name="action_open_bang_luong_da_xac_nhan" class="btn o_cctl_card_button">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--success">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-check-circle" title="Đã xác nhận"/></div>
+                                        <div class="o_cctl_stat_value"><field name="bang_luong_xac_nhan" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Bảng lương đã xác nhận</div>
+                                        <div class="text-muted small">Số bảng lương đã chốt xong.</div>
+                                    </div>
+                                    </button>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <button type="object" name="action_open_bang_luong_da_thanh_toan" class="btn o_cctl_card_button">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--success">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-credit-card" title="Đã thanh toán"/></div>
+                                        <div class="o_cctl_stat_value"><field name="bang_luong_da_thanh_toan" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Bảng lương đã thanh toán</div>
+                                        <div class="text-muted small">Số bảng lương đã chi trả.</div>
+                                    </div>
+                                    </button>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <button type="object" name="action_open_bang_luong_da_tinh" class="btn o_cctl_card_button">
+                                    <div class="o_cctl_stat_card o_cctl_stat_card--danger">
+                                        <div class="o_cctl_stat_icon"><i class="fa fa-exclamation-triangle" title="Đã tính"/></div>
+                                        <div class="o_cctl_stat_value"><field name="bang_luong_da_tinh" nolabel="1" readonly="1"/></div>
+                                        <div class="o_cctl_stat_label">Đã tính</div>
+                                        <div class="text-muted small">Bảng lương đã tính nhưng chưa chốt.</div>
+                                    </div>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="o_cctl_dashboard_summary">
+                                <button type="object" name="action_open_bang_luong_list" class="o_cctl_badge_info o_cctl_dashboard_badge_button">Bảng lương <field name="so_bang_luong_thang" nolabel="1" readonly="1"/></button>
+                                <button type="object" name="action_open_bang_luong_da_xac_nhan" class="o_cctl_badge_success o_cctl_dashboard_badge_button">Xác nhận <field name="bang_luong_xac_nhan" nolabel="1" readonly="1"/></button>
+                                <button type="object" name="action_open_bang_luong_chua_xac_nhan" class="o_cctl_badge_warning o_cctl_dashboard_badge_button">Chưa xác nhận <field name="bang_luong_chua_xac_nhan" nolabel="1" readonly="1"/></button>
+                                <button type="object" name="action_open_bang_luong_da_thanh_toan" class="o_cctl_badge_success o_cctl_dashboard_badge_button">Thanh toán <field name="bang_luong_da_thanh_toan" nolabel="1" readonly="1"/></button>
+                            </div>
+                            <div class="o_cctl_section mt-3">
+                                <div class="fw-bold mb-2">Thao tác nhanh</div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <button type="object" name="action_open_bang_luong_list" class="btn btn-outline-primary btn-sm">Xem bảng lương</button>
+                                    <button type="object" name="action_open_sinh_bang_luong" class="btn btn-outline-success btn-sm">Sinh bảng lương</button>
+                                    <button type="object" name="action_open_in_phieu_luong_pdf" class="btn btn-outline-secondary btn-sm">In phiếu lương PDF</button>
+                                    <button type="object" name="action_open_cau_hinh_luong" class="btn btn-outline-secondary btn-sm">Cấu hình lương</button>
+                                    <button type="object" name="action_open_xuat_bang_luong" class="btn btn-outline-secondary btn-sm">Xuất Excel</button>
+                                    <button type="object" name="action_open_thong_ke_luong" class="btn btn-outline-warning btn-sm">Báo cáo lương</button>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-12 col-lg-8">
+                                    <div class="card p-3 shadow-sm border-0">
+                                        <div class="fw-bold mb-2 text-primary" style="font-size: 15px;"><i class="fa fa-bar-chart mr-1"></i>Thống kê Quỹ lương 6 tháng qua</div>
+                                        <field name="chart_payroll_history" widget="dashboard_chart_widget" nolabel="1" readonly="1"/>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-4">
+                                    <div class="card p-3 shadow-sm border-0">
+                                        <div class="fw-bold mb-2 text-warning" style="font-size: 15px;"><i class="fa fa-pie-chart mr-1"></i>Phân bổ cảnh báo chấm công</div>
+                                        <field name="chart_warning_distribution" widget="dashboard_chart_widget" nolabel="1" readonly="1"/>
+                                        <!-- Mở danh sách CÙNG DOMAIN với biểu đồ -> số liệu luôn khớp -->
+                                        <button type="object" name="action_open_cham_cong_bat_thuong"
+                                                class="btn btn-outline-warning btn-sm mt-2">
+                                            Xem danh sách chấm công bất thường tháng này
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <data noupdate="1">
+            <record id="dashboard_tinh_luong_record" model="dashboard_cham_cong_luong">
+                <field name="name">Dashboard tính lương</field>
+            </record>
+        </data>
+
+        <record id="action_dashboard_cham_cong_server" model="ir.actions.server">
+            <field name="name">Dashboard chấm công</field>
+            <field name="model_id" ref="model_dashboard_cham_cong_luong"/>
+            <field name="state">code</field>
+            <field name="code">action = model.open_dashboard_cham_cong()</field>
+        </record>
+
+        <record id="action_dashboard_cham_cong_luong" model="ir.actions.act_window">
+            <field name="name">Dashboard tính lương</field>
+            <field name="res_model">dashboard_cham_cong_luong</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="dashboard_tinh_luong_form_view"/>
+            <field name="res_id" ref="dashboard_tinh_luong_record"/>
+            <field name="context">{'create': False, 'delete': False}</field>
+        </record>
+
+        <record id="action_dashboard_cua_toi" model="ir.actions.act_window">
+            <field name="name">Dashboard của tôi</field>
+            <field name="res_model">dashboard_cham_cong_luong</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="dashboard_tinh_luong_form_view"/>
+            <field name="res_id" ref="dashboard_tinh_luong_record"/>
+            <field name="context">{'dashboard_scope': 'mine'}</field>
+        </record>
+
+        <record id="view_cham_cong_graph" model="ir.ui.view">
+            <field name="name">cham_cong.graph</field>
+            <field name="model">cham_cong</field>
+            <field name="arch" type="xml">
+                <graph string="Thống kê chấm công" type="bar">
+                    <field name="nhan_vien_id" type="row"/>
+                    <field name="trang_thai" type="row"/>
+                    <field name="ngay_cham_cong" type="col" interval="month"/>
+                    <field name="so_gio_lam" type="measure"/>
+                    <field name="so_gio_tang_ca" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_cham_cong_pivot" model="ir.ui.view">
+            <field name="name">cham_cong.pivot</field>
+            <field name="model">cham_cong</field>
+            <field name="arch" type="xml">
+                <pivot string="Thống kê chấm công">
+                    <field name="nhan_vien_id" type="row"/>
+                    <field name="trang_thai" type="row"/>
+                    <field name="ngay_cham_cong" type="col" interval="month"/>
+                    <field name="so_gio_lam" type="measure"/>
+                    <field name="so_gio_tang_ca" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_thong_ke_cham_cong" model="ir.actions.act_window">
+            <field name="name">Thống kê Chấm công</field>
+            <field name="res_model">cham_cong</field>
+            <field name="view_mode">tree,graph,pivot</field>
+            <field name="search_view_id" ref="view_cham_cong_search"/>
+            <field name="context">{'search_default_filter_confirmed': 1}</field>
+        </record>
+
+        <record id="view_bang_luong_graph" model="ir.ui.view">
+            <field name="name">bang_luong.graph</field>
+            <field name="model">bang_luong</field>
+            <field name="arch" type="xml">
+                <graph string="Thống kê bảng lương" type="bar">
+                    <field name="thang" type="col"/>
+                    <field name="nhan_vien_id" type="row"/>
+                    <field name="state" type="row"/>
+                    <field name="tong_luong" type="measure"/>
+                    <field name="tong_phu_cap" type="measure"/>
+                    <field name="tien_bao_hiem" type="measure"/>
+                    <field name="tong_ngay_cong" type="measure"/>
+                    <field name="tong_gio_lam" type="measure"/>
+                    <field name="tong_gio_tang_ca" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_bang_luong_pivot" model="ir.ui.view">
+            <field name="name">bang_luong.pivot</field>
+            <field name="model">bang_luong</field>
+            <field name="arch" type="xml">
+                <pivot string="Phân tích bảng lương">
+                    <field name="nhan_vien_id" type="row"/>
+                    <field name="state" type="row"/>
+                    <field name="thang" type="col"/>
+                    <field name="nam" type="col"/>
+                    <field name="tong_luong" type="measure"/>
+                    <field name="tien_bao_hiem" type="measure"/>
+                    <field name="tong_phu_cap" type="measure"/>
+                    <field name="tong_ngay_cong" type="measure"/>
+                    <field name="tong_gio_lam" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_thong_ke_bang_luong" model="ir.actions.act_window">
+            <field name="name">Thống kê Bảng lương</field>
+            <field name="res_model">bang_luong</field>
+            <field name="view_mode">tree,graph,pivot</field>
+            <field name="search_view_id" ref="view_bang_luong_search"/>
+            <field name="view_ids" eval="[
+                (5, 0, 0),
+                (0, 0, {'sequence': 1, 'view_mode': 'tree', 'view_id': ref('view_bang_luong_tree')}),
+                (0, 0, {'sequence': 2, 'view_mode': 'graph', 'view_id': ref('view_bang_luong_graph')}),
+                (0, 0, {'sequence': 3, 'view_mode': 'pivot', 'view_id': ref('view_bang_luong_pivot')}),
+            ]"/>
+        </record>
+
+    </data>
+</odoo>

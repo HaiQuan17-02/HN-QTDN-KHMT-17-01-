@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dữ liệu DEMO module Quản lý Nhân sự.
+     Chỉ nạp khi tạo database mới có chọn "Load demonstration data".
+     Gồm: 2 phòng ban, 3 chức vụ, 5 nhân viên + quá trình công tác. -->
+<odoo>
+    <data>
+        <!-- ═════════════ PHÒNG BAN ═════════════ -->
+        <record id="demo_don_vi_ky_thuat" model="don_vi">
+            <field name="ma_don_vi">PB-KT</field>
+            <field name="ten_don_vi">Phòng Kỹ thuật</field>
+        </record>
+        <record id="demo_don_vi_nhan_su" model="don_vi">
+            <field name="ma_don_vi">PB-NS</field>
+            <field name="ten_don_vi">Phòng Hành chính - Nhân sự</field>
+        </record>
+
+        <!-- ═════════════ CHỨC VỤ ═════════════ -->
+        <record id="demo_chuc_vu_nhan_vien" model="chuc_vu">
+            <field name="ma_chuc_vu">CV-NV</field>
+            <field name="ten_chuc_vu">Nhân viên</field>
+        </record>
+        <record id="demo_chuc_vu_truong_phong" model="chuc_vu">
+            <field name="ma_chuc_vu">CV-TP</field>
+            <field name="ten_chuc_vu">Trưởng phòng</field>
+        </record>
+        <record id="demo_chuc_vu_ke_toan" model="chuc_vu">
+            <field name="ma_chuc_vu">CV-KT</field>
+            <field name="ten_chuc_vu">Kế toán</field>
+        </record>
+
+        <!-- ═════════════ 5 NHÂN VIÊN ═════════════ -->
+        <record id="demo_nhan_vien_1" model="nhan_vien">
+            <field name="ma_dinh_danh">NS-DEMO-01</field>
+            <field name="ho_ten_dem">Nguyễn Văn</field>
+            <field name="ten">An</field>
+            <field name="ngay_sinh">1995-03-12</field>
+            <field name="gioi_tinh">nam</field>
+            <field name="email">an.demo@example.com</field>
+            <field name="so_dien_thoai">0901000001</field>
+            <field name="ngay_vao_lam">2026-01-05</field>
+        </record>
+        <record id="demo_nhan_vien_2" model="nhan_vien">
+            <field name="ma_dinh_danh">NS-DEMO-02</field>
+            <field name="ho_ten_dem">Trần Thị</field>
+            <field name="ten">Bích</field>
+            <field name="ngay_sinh">1996-07-25</field>
+            <field name="gioi_tinh">nu</field>
+            <field name="email">bich.demo@example.com</field>
+            <field name="so_dien_thoai">0901000002</field>
+            <field name="ngay_vao_lam">2026-01-05</field>
+        </record>
+        <record id="demo_nhan_vien_3" model="nhan_vien">
+            <field name="ma_dinh_danh">NS-DEMO-03</field>
+            <field name="ho_ten_dem">Lê Văn</field>
+            <field name="ten">Cường</field>
+            <field name="ngay_sinh">1993-11-02</field>
+            <field name="gioi_tinh">nam</field>
+            <field name="email">cuong.demo@example.com</field>
+            <field name="so_dien_thoai">0901000003</field>
+            <field name="ngay_vao_lam">2026-02-01</field>
+        </record>
+        <record id="demo_nhan_vien_4" model="nhan_vien">
+            <field name="ma_dinh_danh">NS-DEMO-04</field>
+            <field name="ho_ten_dem">Phạm Thị</field>
+            <field name="ten">Dung</field>
+            <field name="ngay_sinh">1997-01-18</field>
+            <field name="gioi_tinh">nu</field>
+            <field name="email">dung.demo@example.com</field>
+            <field name="so_dien_thoai">0901000004</field>
+            <field name="ngay_vao_lam">2026-01-05</field>
+        </record>
+        <record id="demo_nhan_vien_5" model="nhan_vien">
+            <field name="ma_dinh_danh">NS-DEMO-05</field>
+            <field name="ho_ten_dem">Hoàng Văn</field>
+            <field name="ten">Em</field>
+            <field name="ngay_sinh">1994-09-09</field>
+            <field name="gioi_tinh">nam</field>
+            <field name="email">em.demo@example.com</field>
+            <field name="so_dien_thoai">0901000005</field>
+            <field name="ngay_vao_lam">2026-03-01</field>
+        </record>
+
+        <!-- ═════════════ QUÁ TRÌNH CÔNG TÁC (xác định phòng ban/chức vụ) ═════════════ -->
+        <record id="demo_lscc_1" model="lich_su_cong_tac">
+            <field name="nhan_vien_id" ref="demo_nhan_vien_1"/>
+            <field name="don_vi_id" ref="demo_don_vi_ky_thuat"/>
+            <field name="chuc_vu_id" ref="demo_chuc_vu_truong_phong"/>
+            <field name="ngay_bat_dau">2026-01-05</field>
+        </record>
+        <record id="demo_lscc_2" model="lich_su_cong_tac">
+            <field name="nhan_vien_id" ref="demo_nhan_vien_2"/>
+            <field name="don_vi_id" ref="demo_don_vi_ky_thuat"/>
+            <field name="chuc_vu_id" ref="demo_chuc_vu_nhan_vien"/>
+            <field name="ngay_bat_dau">2026-01-05</field>
+        </record>
+        <record id="demo_lscc_3" model="lich_su_cong_tac">
+            <field name="nhan_vien_id" ref="demo_nhan_vien_3"/>
+            <field name="don_vi_id" ref="demo_don_vi_ky_thuat"/>
+            <field name="chuc_vu_id" ref="demo_chuc_vu_nhan_vien"/>
+            <field name="ngay_bat_dau">2026-02-01</field>
+        </record>
+        <record id="demo_lscc_4" model="lich_su_cong_tac">
+            <field name="nhan_vien_id" ref="demo_nhan_vien_4"/>
+            <field name="don_vi_id" ref="demo_don_vi_nhan_su"/>
+            <field name="chuc_vu_id" ref="demo_chuc_vu_truong_phong"/>
+            <field name="ngay_bat_dau">2026-01-05</field>
+        </record>
+        <record id="demo_lscc_5" model="lich_su_cong_tac">
+            <field name="nhan_vien_id" ref="demo_nhan_vien_5"/>
+            <field name="don_vi_id" ref="demo_don_vi_nhan_su"/>
+            <field name="chuc_vu_id" ref="demo_chuc_vu_ke_toan"/>
+            <field name="ngay_bat_dau">2026-03-01</field>
+        </record>
+    </data>
+</odoo>

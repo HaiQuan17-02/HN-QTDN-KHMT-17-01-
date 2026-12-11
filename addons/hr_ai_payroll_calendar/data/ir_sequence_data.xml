@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence sinh mã bảng lương tự động: BL/2026/0001 -->
+        <record id="seq_hr_payroll_line" model="ir.sequence">
+            <field name="name">Mã bảng lương tháng</field>
+            <field name="code">hr.payroll.line</field>
+            <field name="prefix">BL/%(range_year)s/</field>
+            <field name="padding">4</field>
+            <field name="use_date_range" eval="True"/>
+        </record>
+    </data>
+</odoo>

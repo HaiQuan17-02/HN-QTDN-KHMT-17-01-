@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_chot_cong_thang_wizard_form" model="ir.ui.view">
+            <field name="name">chot_cong_thang_wizard.form</field>
+            <field name="model">chot_cong_thang_wizard</field>
+            <field name="arch" type="xml">
+                <form string="Chốt công tháng – Tự động tạo bảng lương">
+                    <sheet>
+                        <div class="oe_title">
+                            <h2>Chốt công tháng</h2>
+                            <p class="text-muted">
+                                Hệ thống sẽ tự động: (1) Chốt toàn bộ chấm công đã xác nhận → trạng thái
+                                <b>Đã chốt công</b>, và (2) Tự động tạo bảng lương từ dữ liệu
+                                <b>HRM</b> + <b>Chấm công</b>.
+                            </p>
+                        </div>
+                        <group string="Kỳ chấm công cần chốt">
+                            <group>
+                                <field name="thang" required="1"/>
+                                <field name="nam" required="1"/>
+                            </group>
+                            <group>
+                                <field name="phong_ban_id"/>
+                            </group>
+                        </group>
+                        <group string="Lọc nhân viên (để trống = tất cả nhân viên)">
+                            <field name="nhan_vien_ids" widget="many2many_tags" nolabel="1"/>
+                        </group>
+                        <div attrs="{'invisible': [('ket_qua', 'in', [False, ''])]}">
+                            <separator string="Kết quả thực thi"/>
+                            <field name="ket_qua" nolabel="1" readonly="1"
+                                   style="white-space:pre-wrap; background:#f0fff0; padding:12px; border-radius:6px; border:1px solid #c3e6cb; color:#155724;"/>
+                        </div>
+                    </sheet>
+                    <footer>
+                        <button
+                            name="action_chot_cong_thang"
+                            type="object"
+                            string="Chốt công tháng"
+                            class="btn-primary"
+                            attrs="{'invisible': [('ket_qua', '!=', False), ('ket_qua', '!=', '')]}"
+                        />
+                        <button
+                            name="action_xem_bang_luong"
+                            type="object"
+                            string="Xem bảng lương"
+                            class="btn-success"
+                            attrs="{'invisible': [('ket_qua', 'in', [False, ''])]}"
+                        />
+                        <button string="Đóng" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_chot_cong_thang_wizard" model="ir.actions.act_window">
+            <field name="name">Chốt công tháng</field>
+            <field name="res_model">chot_cong_thang_wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

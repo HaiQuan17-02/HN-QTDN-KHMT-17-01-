@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_res_config_settings_cham_cong" model="ir.ui.view">
+            <field name="name">res.config.settings.cham_cong.notification</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[hasclass('settings')]" position="inside">
+                    <div class="app_settings_block"
+                         data-string="Chấm công &amp; Lương – Thông báo"
+                         string="Chấm công &amp; Lương – Thông báo"
+                         data-key="cham_cong_tinh_luong"
+                         groups="base.group_system">
+                        <h2>Thông báo Telegram</h2>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="telegram_enabled"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="telegram_enabled"/>
+                                    <div class="text-muted">
+                                        Tự động gửi cảnh báo chấm công và thông báo bảng lương qua Telegram Bot.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="telegram_bot_token"/>
+                                    <div class="text-muted">
+                                        Token lấy từ @BotFather trên Telegram.
+                                    </div>
+                                    <field name="telegram_bot_token" class="mt4"
+                                           placeholder="Ví dụ: 12345678:AAHxxxxxxxx"/>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="telegram_chat_id"/>
+                                    <div class="text-muted">
+                                        Chat ID của HR/Admin nhận thông báo. Lấy từ @userinfobot.
+                                    </div>
+                                    <field name="telegram_chat_id" class="mt4"
+                                           placeholder="Ví dụ: -100xxxxxxxxx"/>
+                                </div>
+                            </div>
+                        </div>
+                        <h2>Thông báo Email</h2>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="email_notification_enabled"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="email_notification_enabled"/>
+                                    <div class="text-muted">
+                                        Tự động gửi cảnh báo và thông báo bảng lương qua Email.
+                                        Cần cấu hình Outgoing Mail Server (Gmail SMTP) tại
+                                        Settings → Technical → Email → Outgoing Mail Servers.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="notification_hr_email"/>
+                                    <div class="text-muted">
+                                        Email HR/Admin nhận cảnh báo chấm công.
+                                    </div>
+                                    <field name="notification_hr_email" class="mt4"
+                                           placeholder="hr@congty.com"/>
+                                </div>
+                            </div>
+                        </div>
+                        <h2>Chấm công</h2>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="attendance_late_grace_minutes"/>
+                                    <div class="text-muted">
+                                        Vào muộn hơn giờ bắt đầu ca cộng số phút này sẽ tự động
+                                        bị tính là "Đi muộn" và gửi cảnh báo theo Quy tắc thông báo.
+                                    </div>
+                                    <field name="attendance_late_grace_minutes" class="mt4"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
