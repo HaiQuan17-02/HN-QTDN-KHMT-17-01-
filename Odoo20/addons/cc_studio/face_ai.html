@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FBI · Chấm công khuôn mặt AI</title>
+<style>
+:root{--ink:#15303c;--muted:#647989;--green:#006e60;--line:#dce4ea;--bg:#f2f6f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+button,select,input{font:inherit}button,a,select{touch-action:manipulation}
+header{background:#102f39;color:white;padding:16px 5vw;display:flex;align-items:center;justify-content:space-between;gap:15px}
+header a{color:#b7e8dd;text-decoration:none;font-weight:600}
+header strong{font-size:23px}
+main{max-width:1100px;margin:28px auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:30px;margin:0 0 5px;line-height:1.2}h2{font-size:18px;margin:0 0 9px}
+p{margin:0 0 12px;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px;min-width:0}
+.camera{position:relative;background:#102f39;border-radius:14px;overflow:hidden;min-height:220px;aspect-ratio:4/3;display:grid;place-items:center}
+.camera video,.camera img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.camera video{transform:scaleX(-1)}
+.camera .hint{color:#c5dedc;text-align:center;max-width:240px;padding:15px}
+.frame{position:absolute;inset:13% 22%;border:2px dashed #9aefcf;border-radius:40%;pointer-events:none}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row button{flex:1}
+button{border:1px solid #d9e4e7;background:white;color:var(--ink);padding:11px 14px;border-radius:9px;cursor:pointer;font-weight:600}
+button.primary{color:#fff;border-color:var(--green);background:var(--green)}button.danger{color:#a52d36}
+button:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:9px;margin-bottom:18px;flex-wrap:wrap}.tabs .active{background:#d6efe8;color:#075b50;border-color:#afd9cc}
+select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;color:var(--ink);margin:6px 0 16px}
+label{font-weight:600}.check{display:block;font-weight:400;margin:6px 0 15px}
+.check input{margin-right:7px}
+.notice{padding:13px 14px;border-radius:10px;background:#f1f7f5;border:1px solid #c9e3d9;color:#195b4f;margin-bottom:14px;overflow-wrap:anywhere}
+.notice.error{background:#fff1f0;border-color:#f1c9c3;color:#962b2b}
+.notice.ok{background:#e5f6ed;border-color:#b6e5cb;color:#146347}
+.small{font-size:13px;color:var(--muted);margin:12px 0 0} [hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:25px}main{padding:0 12px;margin:18px auto}.card{padding:15px}header{padding:13px 16px}}
+
+body.embedded header{display:none}
+body.embedded main{margin:12px auto;padding:0 12px}
+body.embedded .top{margin-bottom:10px}
+body.embedded h1{font-size:23px}
+
+.self-code-input{width:100%;padding:12px;border-radius:9px;border:1px solid #dce4ea;font:inherit;margin:7px 0 16px;text-transform:uppercase}
+
+.employee-search{width:100%;background:#fff;border:1px solid #b9d4cf;border-radius:9px;padding:11px;margin:6px 0 10px;color:#15303c}
+#employee-note{color:#91511e;margin:0 0 12px}
+#employee-count{margin:0 0 9px}
+</style>
+</head>
+<body>
+<header><strong>FBI <span class="fbi-ai-title">Chấm công AI</span></strong><a href="/cham-cong">← Quay lại chấm công</a></header>
+<main>
+  <div class="top"><div><h1>Chấm công khuôn mặt</h1><p id="who"></p></div><span id="account-status"></span></div>
+  <div class="tabs">
+    <button id="verify-tab" class="active" type="button">Chấm công AI</button>
+    <button id="register-tab" type="button" hidden>Đăng ký khuôn mặt</button>
+  </div>
+  <div class="grid">
+    <section class="card">
+      <h2>Camera xác minh</h2>
+      <div class="camera">
+        <div class="hint" id="camera-hint">Bật camera và đưa khuôn mặt vào giữa khung hình.</div>
+        <video id="video" autoplay playsinline muted hidden></video>
+        <img id="preview" alt="Ảnh vừa chụp" hidden>
+        <div id="frame" class="frame" hidden></div>
+      </div>
+      <canvas id="canvas" hidden></canvas>
+      <div class="row" style="margin-top:14px">
+        <button id="start" type="button">Bật camera / Chụp lại</button>
+        <button id="capture" type="button" class="primary" disabled>Chụp khuôn mặt</button>
+      </div>
+      <p class="small">Đứng nơi đủ sáng, chỉ có một người trong khung hình. Không dùng ảnh hoặc video của người khác.</p>
+    </section>
+    <section class="card">
+      <div class="notice" role="status" aria-live="polite" id="status">Chưa chụp khuôn mặt.</div>
+      <div id="verify-panel">
+        <!-- NHIP_SELF_ENROLL_V1 -->
+        <button id="self-register" type="button" class="primary" style="width:100%;margin:0 0 14px" hidden>Đăng ký khuôn mặt</button>
+        <h2>Ghi nhận chấm công</h2>
+        <label for="shift">Ca làm việc</label>
+        <select id="shift">
+          <option value="hanh_chinh">Hành chính</option>
+          <option value="sang">Ca sáng</option>
+          <option value="chieu">Ca chiều</option>
+          <option value="toi">Ca tối</option>
+        </select>
+        <div class="row">
+          <button type="button" id="checkin" class="primary" disabled>Vào ca bằng AI</button>
+          <button type="button" id="checkout" disabled>Ra ca bằng AI</button>
+        </div>
+        <p class="small">Giờ chấm công lấy từ máy chủ, kiểm tra theo lịch phân ca hiện tại.</p>
+        <button type="button" id="remove-own" class="danger" style="margin-top:18px" hidden>Xóa mẫu khuôn mặt của tôi</button>
+      </div>
+      <div id="self-enroll-panel" hidden>
+        <h2>Đăng ký khuôn mặt của tôi</h2>
+        <p>Nhập mã một lần do Quản trị hoặc Nhân sự cấp sau khi xác minh danh tính.</p>
+        <label for="self-code">Mã đăng ký</label>
+        <input id="self-code" class="self-code-input" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Nhập mã 12 ký tự">
+        <label class="check"><input type="checkbox" id="self-consent">Tôi đồng ý lưu mẫu khuôn mặt mã hóa để xác minh chấm công của tài khoản này.</label>
+        <div class="row">
+          <button type="button" id="self-enroll" class="primary" disabled>Lưu khuôn mặt</button>
+          <button type="button" id="self-back">Quay lại</button>
+        </div>
+        <p class="small">Mã có hiệu lực 10 phút và chỉ dùng một lần. Hãy chụp khuôn mặt của chính bạn.</p>
+      </div>
+      <div id="register-panel" hidden>
+        <h2>Đăng ký mẫu nhân viên</h2>
+        <!-- NHIP_FACE_SEARCH_V1 -->
+        <label for="employee-search">Tìm nhân viên</label>
+        <input id="employee-search" type="search" autocomplete="off" placeholder="Nhập tên, mã hoặc phòng ban..." class="employee-search">
+        <label class="check"><input type="checkbox" id="employee-linked">Chỉ hiện nhân viên có tài khoản hoạt động</label>
+        <p class="small" id="employee-count"></p>
+        <label for="employee">Nhân viên</label>
+        <select id="employee"><option value="">Chọn nhân viên</option></select><p id="employee-note" class="small" hidden></p>
+        <label class="check"><input type="checkbox" id="consent">Tôi đã xác minh danh tính và ghi nhận sự đồng ý của nhân viên đang có mặt.</label>
+        <div class="row">
+          <button type="button" id="issue-code" disabled>Cấp mã đăng ký</button>
+          <button type="button" id="enroll" class="primary" disabled>Lưu mẫu khuôn mặt</button>
+          <button type="button" id="remove-admin" class="danger" disabled>Xóa mẫu</button>
+        </div>
+        <p class="small">Chỉ Quản trị hoặc Nhân sự. Nếu đã có mẫu, việc lưu sẽ thay thế mẫu cũ sau khi xác nhận.</p>
+      </div>
+      <p class="small" style="margin-top:20px">AI chạy trên máy chủ FBI; ảnh chụp không được lưu trong hồ sơ. Phiên bản thử nghiệm chưa có chống ảnh/video giả mạo. Nếu không xác minh được, hãy gửi đơn bổ sung công.</p>
+    </section>
+  </div>
+</main>
+<script>
+const DATA = NHIP_FACE_CONTEXT_HERE;
+const PARAM = new URLSearchParams(location.search);
+const EMBED = PARAM.get('embed') === '1';
+const ACTION = PARAM.get('action');
+if(EMBED)document.body.classList.add('embedded');
+
+const $ = id => document.getElementById(id);
+let stream = null, photo = '', busy = false, mode = 'verify', cameraVersion = 0;
+let registered = DATA.registered;
+function message(text, type='') {
+  $('status').textContent = text;
+  $('status').className = 'notice' + (type ? ' ' + type : '');
+}
+function selectedEmployee(){
+  return (DATA.employees || []).find(e=>String(e.id)===$('employee').value);
+}
+function employeeReady(){
+  const e=selectedEmployee();
+  return !!(e && e.account_active);
+}
+function normalizeSearch(value){
+  return String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
+}
+function renderEmployeeOptions(){
+  const selected=$('employee').value;
+  const q=normalizeSearch($('employee-search').value);
+  const all=DATA.employees||[];
+  const results=all.filter(e=>{
+    if($('employee-linked').checked&&!e.account_active)return false;
+    const text=normalizeSearch([e.name,e.code,e.department].join(' '));
+    return q.split(/\s+/).every(word=>text.includes(word));
+  });
+  $('employee').replaceChildren(new Option('Chọn nhân viên',''));
+  for(const e of results){
+    const state=e.account_active?'':e.has_account?' — Tài khoản bị khóa':' — Chưa có tài khoản';
+    const text=e.name+(e.department?' — '+e.department:'')+state;
+    $('employee').add(new Option(text,e.id));
+  }
+  if(results.some(e=>String(e.id)===selected))$('employee').value=selected;
+  $('employee-count').textContent=results.length+'/'+all.length+' nhân viên · '+all.filter(e=>e.account_active).length+' có tài khoản hoạt động';
+  return selected!==$('employee').value;
+}
+function refresh() {
+  $('employee').disabled=busy;
+  $('employee-search').disabled=busy;
+  $('employee-linked').disabled=busy;
+  const selected=selectedEmployee();
+  const note=$('employee-note');
+  note.hidden=!selected||selected.account_active;
+  if(selected&&!selected.account_active){
+    note.textContent=selected.has_account
+       ? 'Tài khoản đã bị khóa. Cần mở lại tài khoản trước khi đăng ký.'
+       : 'Nhân viên chưa có tài khoản. Hãy tạo và liên kết tài khoản ở trang Nhân sự trước.';
+  }
+  $('self-register').hidden = !DATA.self || registered;
+  $('self-register').disabled = busy;
+  $('self-enroll').disabled = busy || !photo || !$('self-consent').checked || !/^[0-9A-Fa-f]{12}$/.test($('self-code').value.trim());
+  $('self-back').disabled = busy;
+  $('issue-code').disabled = busy || !employeeReady();
+  $('account-status').textContent = registered ? 'Đã đăng ký khuôn mặt' : 'Chưa đăng ký khuôn mặt';
+  $('capture').disabled = busy || !stream || !$('video').videoWidth;
+  $('start').disabled = busy;
+  $('checkin').disabled = busy || !photo || !registered || !DATA.self;
+  $('checkout').disabled = $('checkin').disabled;
+  $('enroll').disabled = busy || !photo || !employeeReady() || !$('consent').checked;
+  $('remove-admin').disabled = busy || !$('employee').value;
+  $('remove-own').hidden = !DATA.self || !registered;
+  $('remove-own').disabled = busy;
+  $('verify-tab').disabled = busy;
+  $('register-tab').disabled = busy;
+}
+function stop() {
+  cameraVersion++;
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  $('video').srcObject = null;
+  refresh();
+}
+function clearPhoto() {
+  photo = '';
+  $('preview').hidden = true;
+  $('preview').removeAttribute('src');
+  $('video').hidden = true;
+  $('frame').hidden = true;
+  $('camera-hint').hidden = false;
+  refresh();
+}
+async function start() {
+  stop();
+  clearPhoto();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    message('Camera cần localhost hoặc HTTPS và trình duyệt hỗ trợ.', 'error');
+    return;
+  }
+  const version = cameraVersion;
+  $('start').disabled = true;
+  try {
+    const acquired = await navigator.mediaDevices.getUserMedia({
+      video: {facingMode:'user', width:{ideal:640}, height:{ideal:480}}, audio:false
+    });
+    if (version !== cameraVersion) { acquired.getTracks().forEach(t=>t.stop()); return; }
+    stream = acquired;
+    $('video').srcObject = stream;
+    $('video').hidden = false;
+    $('frame').hidden = false;
+    $('camera-hint').hidden = true;
+    await $('video').play();
+    if (version === cameraVersion) message('Camera đã sẵn sàng. Bấm chụp khuôn mặt.');
+  } catch (e) {
+    if (version === cameraVersion) {
+      stop(); clearPhoto();
+      message('Không mở được camera. Hãy kiểm tra quyền camera của trình duyệt.', 'error');
+    }
+  }
+  refresh();
+}
+function capture() {
+  const v = $('video');
+  if (!v.videoWidth || !v.videoHeight || !stream) return;
+  const scale = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight));
+  const c = $('canvas');
+  c.width = Math.round(v.videoWidth * scale);
+  c.height = Math.round(v.videoHeight * scale);
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  const dataURL = c.toDataURL('image/jpeg', 0.85);
+  photo = dataURL.split(',')[1];
+  $('preview').src = dataURL;
+  $('preview').hidden = false;
+  v.hidden = true;
+  $('frame').hidden = true;
+  stop();
+  c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  message('Đã chụp. Kiểm tra ảnh rồi xác nhận.');
+  refresh();
+}
+function setMode(next) {
+  if (busy || (next === 'register' && !DATA.admin)) return;
+  mode = next; $('self-enroll-panel').hidden = true; stop(); clearPhoto();
+  $('consent').checked = false;
+  $('verify-panel').hidden = mode !== 'verify';
+  $('register-panel').hidden = mode !== 'register';
+  $('verify-tab').classList.toggle('active', mode === 'verify');
+  $('register-tab').classList.toggle('active', mode === 'register');
+  message(mode === 'verify' ? 'Hãy bật camera và chụp khuôn mặt của bạn.' : 'Chọn nhân viên, ghi nhận đồng ý và chụp ảnh đăng ký.');
+  refresh();
+}
+async function call(op, extra) {
+  if (busy) return;
+  busy = true;
+  const body = new URLSearchParams({csrf_token:DATA.csrf, op, ...extra});
+  message('Đang xử lý...');
+  refresh();
+  try {
+    const res = await fetch('/cham-cong/face/api', {method:'POST',body,credentials:'same-origin'});
+    if (!res.ok) throw new Error('Phiên đăng nhập hoặc yêu cầu không hợp lệ. Hãy tải lại trang.');
+    const out = await res.json();
+    if (out.error) throw new Error(out.error);
+    if (!out.ok) throw new Error('Không nhận được kết quả hợp lệ.');
+    clearPhoto();
+    if (op === 'remove_self') registered = false;
+    if (op === 'enroll_self') {
+      registered = true;
+      mode = 'verify';
+      $('self-enroll-panel').hidden = true;
+      $('verify-panel').hidden = false;
+      $('self-code').value = '';
+      $('self-consent').checked = false;
+    }
+    if (Number(extra.employee) === DATA.self_id && op === 'enroll') registered = true;
+    if (Number(extra.employee) === DATA.self_id && op === 'remove_admin') registered = false;
+    if (op === 'enroll' || op === 'remove_admin') $('consent').checked = false;
+    message(out.message, 'ok');
+    if(op==='verify' && EMBED && window.parent!==window){
+      setTimeout(()=>window.parent.postMessage({nhipFace:'done'},location.origin),650)
+    }
+
+  } catch (e) {
+    message(e.message || 'Không kết nối được máy chủ.', 'error');
+  } finally {
+    busy = false; refresh();
+  }
+}
+$('who').textContent = DATA.name + ' · ' + DATA.today;
+$('shift').value = DATA.shift;
+if (DATA.admin) {
+  $('register-tab').hidden = false;
+  renderEmployeeOptions();
+}
+$('video').addEventListener('loadedmetadata', refresh);
+$('start').onclick = start;
+$('capture').onclick = capture;
+$('verify-tab').onclick = () => setMode('verify');
+$('register-tab').onclick = () => setMode('register');
+$('employee').onchange = () => {stop();clearPhoto();$('consent').checked=false;refresh();};
+function filterPeople(){
+  if(renderEmployeeOptions()){
+    stop();clearPhoto();$('consent').checked=false;
+  }
+  refresh();
+}
+$('employee-search').oninput=filterPeople;
+$('employee-linked').onchange=filterPeople;
+$('consent').onchange = refresh;
+$('self-register').onclick = () => {
+  if(busy || !DATA.self || registered)return;
+  stop();clearPhoto();
+  mode='self';
+  $('verify-panel').hidden=true;
+  $('register-panel').hidden=true;
+  $('self-enroll-panel').hidden=false;
+  $('self-code').value='';
+  $('self-consent').checked=false;
+  message('Nhập mã đăng ký, đồng ý và chụp khuôn mặt của bạn.');
+  refresh();
+};
+$('self-code').oninput=refresh;
+$('self-consent').onchange=refresh;
+$('self-back').onclick=()=>setMode('verify');
+$('self-enroll').onclick=()=>call('enroll_self',{
+  code:$('self-code').value.trim().toUpperCase(),
+  consent:$('self-consent').checked?'1':'0',
+  photo
+});
+$('issue-code').onclick=()=>{
+  if(!window.confirm('Bạn đã xác minh trực tiếp danh tính của nhân viên đã chọn và sẵn sàng cấp mã một lần?'))return;
+  call('issue_code',{employee:$('employee').value});
+};
+$('checkin').onclick = () => call('verify',{action:'in',shift:$('shift').value,photo});
+$('checkout').onclick = () => call('verify',{action:'out',shift:$('shift').value,photo});
+$('enroll').onclick = () => {
+  if (!window.confirm('Đăng ký mẫu này cho nhân viên đã chọn? Nếu có mẫu cũ, mẫu cũ sẽ được thay thế.')) return;
+  call('enroll',{employee:$('employee').value,photo,consent:$('consent').checked?'1':'0',replace:'1'});
+};
+$('remove-admin').onclick = () => {
+  if(window.confirm('Xóa mẫu khuôn mặt của nhân viên đã chọn?')) call('remove_admin',{employee:$('employee').value});
+};
+$('remove-own').onclick = () => {
+  if(window.confirm('Xóa mẫu khuôn mặt của bạn? Bạn có thể gửi đơn bổ sung công khi cần.')) call('remove_self',{});
+};
+window.addEventListener('pagehide', () => {stop();clearPhoto();$('preview').removeAttribute('src');});
+refresh();
+
+if (EMBED || ACTION === 'in' || ACTION === 'out' || ACTION === 'enroll') {
+  if(ACTION==='enroll' && DATA.admin){
+    setMode('register');
+    document.querySelector('.tabs').hidden=true;
+  }else if(ACTION==='in'||ACTION==='out'){
+    $('checkin').hidden=ACTION==='out';
+    $('checkout').hidden=ACTION==='in';
+    document.querySelector('.tabs').hidden=true;
+  }
+}
+
+const helpV3=document.createElement('p');
+helpV3.id='nhipFaceHelpV3';helpV3.className='small';
+helpV3.style.color='#92521b';
+$('verify-panel').prepend(helpV3);
+function setHelpV3(){
+  helpV3.textContent=!DATA.self
+     ? 'T\u00e0i kho\u1ea3n ch\u01b0a li\u00ean k\u1ebft h\u1ed3 s\u01a1 nh\u00e2n vi\u00ean.'
+     : !registered ? 'C\u1ea7n \u0111\u0103ng k\u00fd khu\u00f4n m\u1eb7t tr\u01b0\u1edbc khi ch\u1ea5m c\u00f4ng.' : '';
+  helpV3.hidden=!helpV3.textContent;
+}
+setHelpV3();
+new MutationObserver(setHelpV3).observe($('account-status'),{childList:true,subtree:true,characterData:true});
+</script>
+<!-- FBI_UI_MODERN_2026_V1 -->
+<style>
+:root{--ink:#17243b;--muted:#60718a;--green:#315bd7;--line:#e1e7f0;--bg:#f3f6fb;color-scheme:light}
+body{background:#f3f6fb;font:14px/1.55 "Segoe UI",system-ui,Arial,sans-serif}
+body:not(.embedded)>header{background:linear-gradient(120deg,#111c35,#254a94);padding:16px clamp(16px,4vw,48px);box-shadow:0 3px 10px #172c501c}
+header strong{font-size:26px;font-weight:850;letter-spacing:2px;display:flex;align-items:center;gap:16px}
+.fbi-ai-title{font-size:13px;font-weight:550;letter-spacing:0;color:#c6d6fb;border-left:1px solid #ffffff40;padding-left:16px}
+header a{color:#d8e6fe;font-size:13px}
+main{max-width:1160px;margin:30px auto;padding:0 22px}
+.top{margin-bottom:22px;align-items:center}
+.top h1{font-size:clamp(25px,3vw,33px);letter-spacing:-.85px;font-weight:750;color:#18263e}
+.top p{margin-bottom:0}
+#account-status{font-weight:600;color:#35579c;background:#e6edff;border:1px solid #cfddfa;border-radius:20px;padding:7px 12px;font-size:12px}
+.tabs{gap:7px;margin-bottom:18px;padding:5px;background:#e7edf8;border:1px solid #dce5f3;border-radius:13px;width:fit-content;max-width:100%}
+.tabs button{border-color:transparent;background:transparent;box-shadow:none;font-size:13px}
+.tabs .active{background:white;color:#315bd7;border-color:#dbe4f4;box-shadow:0 2px 7px #1d3a7010}
+.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:19px;align-items:start}
+.card{border-color:#dfe6f0;border-radius:18px;padding:23px;box-shadow:0 4px 14px #172c500e}
+.card h2{color:#233651;font-size:17px;font-weight:700;margin-bottom:12px}
+.camera{background:radial-gradient(ellipse at 50% 40%,#1c3866,#132542 75%);border:1px solid #1e3862;border-radius:13px}
+.camera .hint{color:#d8e5fc}
+.frame{border-color:#9ebfff;box-shadow:0 0 0 1px #ffffff15}
+button,select,input{font:inherit}
+button{min-height:43px;border:1px solid #d9e3f1;border-radius:10px;font-weight:650;background:#fff;color:#263b60;transition:background-color .16s,border-color .16s}
+button:not(:disabled):hover{background:#eff4ff;border-color:#b7c9f1;color:#244eb6}
+button.primary{background:#315bd7;color:#fff;border-color:#315bd7;box-shadow:0 3px 8px #315bd71a}
+button.primary:not(:disabled):hover{background:#254abf;color:#fff}
+button.danger{color:#aa3444}
+button:disabled{opacity:.5;box-shadow:none}
+select,input[type=text],input[type=search]{border:1px solid #dbe3ee!important;background:#fff;color:#253751;border-radius:10px!important}
+select:focus,input:focus{outline:none;border-color:#7699f3!important;box-shadow:0 0 0 3px #4778e91a}
+input[type=checkbox]{accent-color:#315bd7}
+:focus-visible{outline:3px solid #9cb9ff;outline-offset:2px}
+.notice{background:#edf3ff;color:#355a9f;border:1px solid #d2dffc;border-radius:11px}
+.notice.ok{background:#e7f7ee;color:#126a4d;border-color:#b9e5cd}
+.notice.error{background:#fff0f0;color:#9d263b;border-color:#f3c9cd}
+.small{font-size:12px;line-height:1.65;color:#64748c}
+#employee-search,#self-code{padding:12px;background:white}
+body.embedded main{margin:15px auto;padding:0 16px}
+body.embedded .top{margin-bottom:14px}
+body.embedded h1{font-size:25px}
+body.embedded .card{padding:20px}
+@media(max-width:760px){
+ main,body.embedded main{padding:0 12px;margin:16px auto}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .card,body.embedded .card{padding:15px;border-radius:14px}
+ .top{gap:9px;margin-bottom:14px}.top h1,body.embedded h1{font-size:24px}
+ #account-status{font-size:11px;padding:5px 9px}
+ .camera{aspect-ratio:4/3;min-height:210px}
+ header strong{font-size:21px;gap:8px}.fbi-ai-title{font-size:11px;padding-left:8px}
+ header a{font-size:12px}
+ .row{gap:7px}.row button{padding:10px 8px;font-size:13px}
+ .tabs{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+
+</body>
+</html>

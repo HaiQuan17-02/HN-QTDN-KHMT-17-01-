@@ -1,0 +1,16 @@
+id,name,model_id,group_id/id,operation,domain
+access_ai_chat_session_employee,ai.chat.session employee,ai.chat.session,cham_cong_ai_chatbot.group_ai_chatbot_employee_user,cru,"[('user_id', '=', user.id)]"
+access_ai_chat_session_manager,ai.chat.session manager,ai.chat.session,cham_cong_ai_chatbot.group_ai_chatbot_manager,crud,
+access_ai_chat_session_admin,ai.chat.session admin,ai.chat.session,cham_cong_ai_chatbot.group_ai_chatbot_admin,crud,
+access_ai_chat_session_nhan_su,ai.chat.session nhan su,ai.chat.session,cham_cong_tinh_luong.group_cham_cong_nhan_su,crud,
+access_ai_chat_session_quan_tri,ai.chat.session quan tri,ai.chat.session,cham_cong_tinh_luong.group_cham_cong_quan_tri,crud,
+access_ai_chat_message_employee,ai.chat.message employee,ai.chat.message,cham_cong_ai_chatbot.group_ai_chatbot_employee_user,cr,"[('session_id.user_id', '=', user.id)]"
+access_ai_chat_message_manager,ai.chat.message manager,ai.chat.message,cham_cong_ai_chatbot.group_ai_chatbot_manager,crud,
+access_ai_chat_message_admin,ai.chat.message admin,ai.chat.message,cham_cong_ai_chatbot.group_ai_chatbot_admin,crud,
+access_ai_chat_message_nhan_su,ai.chat.message nhan su,ai.chat.message,cham_cong_tinh_luong.group_cham_cong_nhan_su,crud,
+access_ai_chat_message_quan_tri,ai.chat.message quan tri,ai.chat.message,cham_cong_tinh_luong.group_cham_cong_quan_tri,crud,
+access_ai_chat_action_log_employee,ai.chat.action.log employee,ai.chat.action.log,cham_cong_ai_chatbot.group_ai_chatbot_employee_user,cru,"[('user_id', '=', user.id)]"
+access_ai_chat_action_log_manager,ai.chat.action.log manager,ai.chat.action.log,cham_cong_ai_chatbot.group_ai_chatbot_manager,crud,
+access_ai_chat_action_log_admin,ai.chat.action.log admin,ai.chat.action.log,cham_cong_ai_chatbot.group_ai_chatbot_admin,crud,
+access_ai_chat_action_log_nhan_su,ai.chat.action.log nhan su,ai.chat.action.log,cham_cong_tinh_luong.group_cham_cong_nhan_su,crud,
+access_ai_chat_action_log_quan_tri,ai.chat.action.log quan tri,ai.chat.action.log,cham_cong_tinh_luong.group_cham_cong_quan_tri,crud,

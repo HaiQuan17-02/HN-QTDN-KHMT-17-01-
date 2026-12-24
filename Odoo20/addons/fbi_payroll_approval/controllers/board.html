@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="FBI_BOARD_CSRF"><title>FBI · Bảng lương doanh nghiệp</title>
+<style>
+:root{--navy:#14233d;--blue:#315bd7;--bg:#f2f5fa;--line:#dce4ef;--dim:#65758b;--text:#162b46;--surface:#fff;--soft:#edf2fe;--warn:#a7650e;--ok:#087b65;--err:#b33c31}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}h1,h2,h3,p{margin:0}a{color:var(--blue);text-decoration:none}small,.muted{color:var(--dim);font-size:12px}small{display:block;margin-top:4px}.outer{max-width:1600px;margin:auto;padding:24px 18px}.standalone{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:var(--navy);color:white}.standalone a{color:white}.brand{font-size:25px;font-weight:900;letter-spacing:2px}.embedded .standalone{display:none}.embedded .outer{padding:9px 2px 24px}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px;flex-wrap:wrap}h1{font-size:28px;font-weight:750;letter-spacing:-.6px}.heading p{margin-top:4px;color:var(--dim)}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{display:flex;gap:4px;flex-direction:column;color:var(--dim);font-size:12px}input,select{color:var(--text);padding:9px 11px;background:white;border:1px solid var(--line);border-radius:9px;min-width:0}.btn{border:1px solid var(--line);padding:9px 12px;border-radius:9px;background:white;color:var(--text);font-weight:650;white-space:nowrap}.btn.primary{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 3px 8px #315bd720}.btn.secondary{color:var(--blue);background:var(--soft);border-color:#d4e0ff}.btn.danger{color:var(--err);border-color:#f2d0cc}.btn.small{font-size:12px;padding:6px 9px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 10px #182f4a06;min-height:108px}.card .label{color:var(--dim);font-size:12px}.card strong{display:block;margin-top:11px;font-size:25px;line-height:1.2;overflow-wrap:anywhere}.card.warn strong{color:var(--warn)}.card.ok strong{color:var(--ok)}.flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:13px}.flow span{color:#284b9a;background:#e8eefb;padding:7px 10px;border-radius:8px;font-weight:600;font-size:12px}.flow b{color:var(--dim);font-weight:500}.notice{padding:11px 13px;border:1px solid #cedcf9;border-radius:11px;background:#edf3ff;color:#234682;white-space:pre-wrap;margin-bottom:16px}.notice.error{border-color:#f2bcb7;background:#fff1f0;color:var(--err)}.notice.success{border-color:#c4e6d8;background:#e9f8f1;color:var(--ok)}.panel{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 10px #182f4a05}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px}.panel-head h2{font-size:16px}.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:13px 11px;text-align:left;border-bottom:1px solid #e5ebf3;vertical-align:top}th{background:#f4f7fb;color:var(--dim);font-size:12px;font-weight:650}td{font-size:13px}.num{text-align:right;font-variant-numeric:tabular-nums}tbody tr:hover{background:#f9fbff}.pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:650;background:#edf0f4;color:#55657b}.pill.blue{background:#eaf0ff;color:#2b58c3}.pill.warn{background:#fff0d9;color:#9a5b08}.pill.ok{background:#dcf4ea;color:#08735d}.pill.err{background:#ffe7e4;color:#b3362a}.foot{color:var(--dim);font-size:12px;padding:12px 16px}.empty{text-align:center;color:var(--dim);padding:28px}.details{max-width:min(1000px,96vw);width:100%;max-height:90vh;border:1px solid var(--line);border-radius:16px;padding:0;color:var(--text);background:white;box-shadow:0 18px 70px #14233d33}.details::backdrop{background:#12263e73}.detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:white;padding:16px 20px;position:sticky;top:0;z-index:2}.detail-head small{color:#d4def3}.detail-body{padding:18px}.detail-body h3{font-size:15px;margin:17px 0 9px}.detail-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mini{padding:10px;border:1px solid var(--line);border-radius:10px;background:#f6f8fc}.mini b{display:block;font-size:18px;margin-top:2px}.breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.breakdown>div{border:1px solid var(--line);padding:9px;border-radius:9px}.breakdown b{display:block;margin-top:3px}.warnings{margin-top:12px;padding:10px;background:#fff3df;color:#95600e;border-radius:9px;font-size:12px;white-space:pre-wrap}.history{color:var(--dim);line-height:1.8;margin-top:8px;font-size:12px}.detail-table{max-height:350px;overflow:auto;border:1px solid var(--line);border-radius:10px}.detail-table th{position:sticky;top:0}.detail-table td{white-space:normal}.switch{display:flex;justify-content:space-between;align-items:center;gap:12px}.flag{background:#fffaf1}.actions-ref{max-width:100%;min-width:130px}.legend{margin-top:8px;font-size:12px;color:var(--dim)}[hidden]{display:none!important}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.heading{align-items:flex-start}.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.breakdown{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.outer{padding:12px 8px}.embedded .outer{padding:8px 1px}h1{font-size:23px}.cards{gap:8px}.card{min-height:90px;padding:12px}.card strong{font-size:22px}.heading{margin-bottom:12px}.tools{width:100%}.tools input{max-width:100%;flex:1}.panel-head{padding:12px}.panel-head .tools input{width:100%}.detail-body{padding:12px}.detail-head{padding:12px}.detail-head h2{font-size:16px}.details{max-height:95vh}.flow{gap:4px}.flow span{font-size:11px;padding:5px}}
+
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0 14px}.dayhead{text-align:center;font-size:11px;color:var(--dim);font-weight:650;padding:3px}.calendar button{min-width:0;text-align:left;padding:8px 6px;border:1px solid var(--line);border-radius:9px;min-height:62px;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--text)}.calendar b{font-size:17px}.calendar button span{font-size:10px;overflow-wrap:anywhere}.day-green{background:#dcf5e7!important;border-color:#b2e3ca!important;color:#10673f!important}.day-yellow{background:#fff1cd!important;border-color:#efd194!important;color:#855100!important}.day-red{background:#ffe5e4!important;border-color:#efb8b3!important;color:#a62d25!important}.day-off{background:#eff2f6!important;color:#66768b!important}.calendar .selected{outline:2px solid #315bd7;outline-offset:1px}.daylegend{display:flex;gap:8px;flex-wrap:wrap}.daylegend span{padding:4px 7px;border-radius:6px;font-size:11px}.events{background:#f4f7fb;border-radius:10px;padding:10px;max-height:260px;overflow:auto}.event{padding:9px 5px;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.event:last-child{border:0}.event small{margin:0 0 4px}.detail-actions textarea{width:100%;font:inherit;border:1px solid var(--line);padding:10px;border-radius:9px;min-height:75px;color:var(--text)}@media(max-width:560px){.calendar{gap:3px}.calendar button{min-height:56px;padding:5px 3px}.calendar button span{font-size:9px}.calendar b{font-size:13px}.dayhead{font-size:10px}}@media print{body{background:white}.details{position:static;max-height:none;width:100%;max-width:none;box-shadow:none;border:0}.details::backdrop{display:none}body:has(dialog[open]) .outer,body:has(dialog[open]) .standalone,.detail-actions,#close,#detailNotice,.switch label{display:none!important}.detail-table{max-height:none;overflow:visible}.events{max-height:none}.calendar{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body data-embedded="FBI_BOARD_EMBED">
+<header class="standalone"><div><span class="brand">FBI</span>　QUẢN TRỊ NHÂN SỰ</div><a href="/cham-cong">Về trang chấm công</a></header>
+<main class="outer">
+<section class="heading"><div><h1>Bảng lương doanh nghiệp</h1><p id="period">Đối soát công và bảng lương</p></div><div class="tools">
+<label class="field">Kỳ lương<input id="month" type="month" aria-label="Kỳ lương"></label>
+<button class="btn" id="reload">Làm mới</button><button class="btn" id="approveAll" style="background:#16805d;color:white;border:0" hidden>Ký duyệt tất cả</button><button class="btn primary" id="bulk" hidden>Sinh / tính lương hàng loạt</button><button class="btn secondary" id="submitAll" hidden>Trình tất cả phiếu hợp lệ</button><button class="btn secondary" id="publishAll" hidden>Gửi phiếu đã ký</button></div></section>
+<div class="cards">
+<div class="card"><div class="label">Đã lập / Nhân viên kỳ lương</div><strong id="count">—</strong></div>
+<div class="card warn"><div class="label">Cần đối soát công</div><strong id="review">—</strong></div>
+<div class="card"><div class="label">Chờ Giám đốc duyệt</div><strong id="waiting">—</strong></div>
+<div class="card ok"><div class="label">Tổng thực lĩnh đã duyệt / đã trả</div><strong id="total">—</strong></div>
+</div>
+<div class="flow"><span>1. Đối soát công</span><b>→</b><span>2. Kế toán tính và trình</span><b>→</b><span>3. Giám đốc ký</span><b>→</b><span>4. Gửi nhân viên</span><b>→</b><span>5. Nhân viên đối chiếu</span><b>→</b><span>6. Ghi nhận chuyển khoản</span></div>
+<div class="notice" id="notice" role="status" aria-live="polite">Đang tải dữ liệu nghiệp vụ…</div>
+<section class="panel"><div class="panel-head"><h2 id="listTitle">Danh sách nhân viên</h2><div class="tools"><input id="search" placeholder="Tên, mã, phòng ban…" aria-label="Tìm kiếm nhân viên"><select id="filter" aria-label="Lọc trạng thái"><option value="">Tất cả</option><option value="review">Cần đối soát</option><option value="draft">Nháp</option><option value="waiting">Chờ Giám đốc</option><option value="approved">Đã ký · Chưa gửi</option><option value="published">Chờ nhân viên</option><option value="disputed">Có thắc mắc</option><option value="acknowledged">Đã xác nhận đúng</option><option value="paid">Đã phát lương</option><option value="none">Chưa lập</option></select><button class="btn" id="csv">Xuất CSV</button></div></div>
+<div class="scroll"><table><thead><tr><th>Nhân viên</th><th class="num">Công xác nhận / chuẩn</th><th class="num">Lương cơ bản</th><th class="num">Thu nhập đủ công</th><th class="num">Khấu trừ tạm tính</th><th class="num">Thực lĩnh</th><th>Trạng thái / Đối soát</th><th>Thao tác</th></tr></thead><tbody id="rows"><tr><td class="empty" colspan="8">Đang tải…</td></tr></tbody></table></div>
+<div class="foot">Mức đủ công là cấu hình hiện có. Thực lĩnh nháp chỉ tính từ công đã xác nhận; không được xem là đã phát lương.</div>
+</section>
+</main>
+<dialog class="details" id="detail"><div class="detail-head"><div><h2 id="name">Nhân viên</h2><small id="meta"></small></div><button class="btn" id="close">Đóng ×</button></div><div class="detail-body">
+<div class="mini-grid" id="mini"></div><div id="warn"></div><h3 id="breakTitle">Chi tiết lương</h3><div class="breakdown" id="breakdown"></div><div class="history" id="history"></div>
+<div id="feedback"></div><div class="detail-actions" id="actions"></div><button class="btn small" id="printSlip">In / lưu phiếu PDF</button><div class="notice" id="detailNotice" hidden role="status"></div>
+<div class="switch"><h3>Đối soát công từng ngày</h3><label><input id="only" type="checkbox"> Chỉ ngày cần kiểm tra</label></div>
+<div class="daylegend"><span class="day-green">Đủ công</span><span class="day-yellow">Thiếu / chưa xác nhận</span><span class="day-red">Không có công / vắng</span><span class="day-off">Nghỉ / chưa đến ngày / không lịch</span></div><div class="calendar" id="calendar"></div><div class="detail-table"><table><thead><tr><th>Ngày</th><th>Lịch ca</th><th>Giờ vào / ra</th><th>Trạng thái bản ghi</th><th class="num">Công xác nhận</th><th>Đối soát</th></tr></thead><tbody id="days"></tbody></table></div>
+</div></dialog>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), token=document.querySelector('meta[name=csrf-token]').content;
+if(document.body.dataset.embedded==='1')document.body.classList.add('embedded');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v)=>v==null?'—':Number(v).toLocaleString('vi-VN',{maximumFractionDigits:2});
+const cash=v=>v==null?'—':Number(v).toLocaleString('vi-VN',{maximumFractionDigits:0});
+const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d');
+const stageLabel={draft:'Nháp',waiting:'Chờ Giám đốc',approved:'Đã ký · Chưa gửi',published:'Chờ nhân viên',disputed:'Có thắc mắc',acknowledged:'Nhân viên đã xác nhận',paid:'Đã phát lương',cancelled:'Đã hủy',legacy:'Phiếu cũ',none:'Chưa lập'};
+const colors={draft:'warn',waiting:'blue',approved:'ok',published:'blue',disputed:'err',acknowledged:'ok',paid:'ok',cancelled:'err',legacy:'',none:''};
+const pill=(s,color='')=>'<span class="pill '+color+'">'+esc(s)+'</span>';
+const stage=r=>r.stored?.stage||'none';
+let data=null,current=null,busy=false;
+function say(msg,type='',target=$('notice')){target.hidden=false;target.className='notice '+type;target.textContent=msg}
+function lock(value){busy=value;['reload','month','bulk','submitAll','publishAll','approveAll'].forEach(id=>$(id).disabled=value);$('actions').querySelectorAll('button').forEach(b=>b.disabled=value||b.dataset.blocked==='1')}
+async function approveAll(){
+    if(busy || !data || data.role!=='director')return;
+
+    const rows=data.rows.filter(r=>
+        stage(r)==='waiting' && r.stored && !r.review
+    );
+
+    if(!rows.length){
+        say('Không có phiếu đủ điều kiện ký.','error');
+        return;
+    }
+
+    if(!confirm('Xác nhận ký duyệt '+rows.length+
+        ' phiếu lương đủ điều kiện?'))return;
+
+    lock(true);
+    let ok=0,failed=[];
+
+    try{
+        for(const r of rows){
+            say('Đang ký duyệt '+(ok+failed.length+1)+
+                '/'+rows.length+' phiếu...');
+
+            try{
+                const res=await fetch('/fbi/quy-trinh-luong/do',{
+                    method:'POST',
+                    credentials:'same-origin',
+                    headers:{
+                        'Content-Type':'application/x-www-form-urlencoded'
+                    },
+                    body:new URLSearchParams({
+                        csrf_token:token,
+                        op:'approve',
+                        month:data.month,
+                        employee_id:r.id,
+                        payroll_id:r.stored.id
+                    })
+                });
+
+                const v=await res.json();
+
+                if(!res.ok || v.error || !v.ok){
+                    throw Error(v.error || 'Không ký được');
+                }
+
+                ok++;
+            }catch(e){
+                failed.push(r.name+': '+e.message);
+            }
+        }
+    }finally{
+        lock(false);
+    }
+
+    await load(
+        'Đã ký '+ok+' phiếu. Chưa ký '+failed.length+
+        ' phiếu trong danh sách xử lý. '+
+        failed.slice(0,8).join(' | '),
+        failed.length?'error':'success'
+    );
+}
+
+$('approveAll').onclick=approveAll;
+
+function choose(){if(!data)return[];const q=fold($('search').value),f=$('filter').value;return data.rows.filter(r=>fold([r.name,r.code,r.department].join(' ')).includes(q)&&(!f||(f==='review'?r.review:stage(r)===f)))}
+function amounts(r){return ['approved','paid','waiting','published','disputed','acknowledged'].includes(stage(r))?r.stored:r.preview}
+function render(){
+if(!data)return;
+const all=data.rows,visible=choose();
+$("approveAll").hidden=data.role!=="director" || !all.some(r=>stage(r)==="waiting");
+$('count').textContent=all.filter(r=>r.stored).length+' / '+all.length;
+$('review').textContent=all.filter(r=>r.review).length;$('waiting').textContent=all.filter(r=>stage(r)==='waiting').length;
+$('total').textContent=cash(all.filter(r=>['approved','paid','published','disputed','acknowledged'].includes(stage(r))).reduce((s,r)=>s+(r.stored.thuc_linh||0),0))+' đ';
+$('bulk').hidden=data.role!=='accountant';$('submitAll').hidden=data.role!=='accountant'||!data.period_closed;$('publishAll').hidden=data.role!=='accountant'||!data.period_closed;$('listTitle').textContent='Danh sách · '+visible.length+' / '+all.length;
+$('rows').innerHTML=visible.map(r=>{
+  const p=amounts(r),gross=r.configured_base==null||r.configured_allowance==null?null:r.configured_base+r.configured_allowance;
+  const note=r.warnings[0]||(r.review?'Cần kiểm tra lịch và giờ công':'');
+  return '<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.code+' · '+r.department)+'</small></td><td class="num">'+fmt(r.actual)+' / '+fmt(r.standard)+'</td><td class="num">'+cash(r.configured_base)+'</td><td class="num">'+cash(gross)+'<small>Đủ công · dự kiến</small></td><td class="num">'+cash(p?.tong_khau_tru)+'</td><td class="num"><b>'+cash(p?.thuc_linh)+'</b><small>'+(['paid','approved','waiting','published','disputed','acknowledged'].includes(stage(r))?'Phiếu đã lưu':p?'Tạm tính':'')+'</small></td><td>'+pill(stageLabel[stage(r)]||stage(r),colors[stage(r)])+(note?'<small>'+esc(note.slice(0,110))+'</small>':'')+'</td><td><button class="btn small" data-person="'+Number(r.id)+'">Chi tiết</button></td></tr>'
+}).join('')||'<tr><td colspan="8" class="empty">Không có nhân viên phù hợp.</td></tr>';
+}
+async function load(message='',type=''){
+if(busy)return;lock(true);
+try{
+  const q=new URLSearchParams({month:$('month').value}),r=await fetch('/fbi/quy-trinh-luong/data?'+q,{credentials:'same-origin',cache:'no-store'});
+  const v=await r.json();if(!r.ok||v.error)throw new Error(v.error||'Không tải được dữ liệu.');
+  data=v;$('month').value=v.month;$('month').max=v.today.slice(0,7);
+  $('period').textContent='Tháng '+v.month.slice(5)+'/'+v.month.slice(0,4)+' · '+(v.coursework_cutoff?'Đối soát đến '+v.coursework_cutoff:v.period_closed?'Kỳ đã kết thúc':'Kỳ đang diễn ra, chỉ tạm tính');
+  say(message|| (v.coursework_cutoff?'Dữ liệu mô phỏng đến 23/12/2026, không thanh toán thực tế.':v.period_closed?'Đối soát công trước khi trình Giám đốc.':'Kỳ chưa kết thúc. Kế toán có thể lập và tính phiếu nháp; chưa trình duyệt hoặc phát lương.'),type);
+  if(!current&&data.role==='director'&&!$('filter').dataset.initial){$('filter').value='waiting';$('filter').dataset.initial='1'}
+  render();
+  if(current&&$('detail').open){current=data.rows.find(x=>x.id===current.id)||null;if(current)detail();else $('detail').close()}
+}catch(e){data=null;current=null;['bulk','submitAll','publishAll','approveAll'].forEach(id=>$(id).hidden=true);$('rows').innerHTML='<tr><td colspan="8" class="empty">Không tải được dữ liệu.</td></tr>';['count','review','waiting','total'].forEach(id=>$(id).textContent='—');say(e.message,'error');if($('detail').open)$('detail').close()}
+finally{lock(false)}
+}
+function button(op,label,style='primary',blocked=false){return '<button class="btn '+style+'" data-op="'+op+'" data-blocked="'+(blocked?'1':'0')+'"'+(blocked||busy?' disabled':'')+'>'+esc(label)+'</button>'}
+function detail(){
+if(!current||!data)return;const r=current,p=amounts(r),s=stage(r);$('name').textContent=r.name;$('meta').textContent=r.code+' · '+r.department+' · '+r.position+' · '+data.month+(data.coursework_cutoff?' · Đối soát đến '+data.coursework_cutoff:'');
+$('mini').innerHTML=[['Ca đã phân',fmt(r.planned)],['Công xác nhận',fmt(r.actual)],['Công chuẩn',fmt(r.standard)],['Phiếu',stageLabel[s]||s]].map(([l,v])=>'<div class="mini"><small>'+esc(l)+'</small><b>'+esc(v)+'</b></div>').join('');
+$('warn').innerHTML=(data.coursework_cutoff||r.warnings.length)?'<div class="warnings">'+esc((data.coursework_cutoff?['PHIẾU LƯƠNG TẠM TÍNH – dữ liệu đến '+data.coursework_cutoff+'; không thanh toán thật.']:[]).concat(r.warnings).join('\n'))+'</div>':'';
+$('breakTitle').textContent=['approved','paid','waiting','published','disputed','acknowledged'].includes(s)?'Chi tiết phiếu đã lưu':'Chi tiết lương tạm tính';
+const f=[['Lương cơ bản','luong_co_ban'],['Lương theo công','luong_theo_cong'],['Phụ cấp','tong_phu_cap'],['Tăng ca','tien_tang_ca'],['Thưởng','tong_khen_thuong'],['Bảo hiểm','tien_bao_hiem'],['Thuế TNCN','thue_tncn'],['Khấu trừ','tong_khau_tru'],['Thực lĩnh','thuc_linh']];
+$('breakdown').innerHTML=p?f.map(([l,k])=>'<div><small>'+esc(l)+'</small><b>'+cash(p[k])+' đ</b></div>').join(''):'<p class="muted">Chưa đủ công xác nhận hoặc cấu hình lương để tính.</p>';
+const old=r.stored;$('history').innerHTML=old?['Kế toán trình: '+(old.submitted||'—'),'Giám đốc xác nhận: '+(old.approved||'—'),'Gửi nhân viên: '+(old.published_at||'—'),'Phản hồi: '+(old.employee_at||'—'),'Kế toán phát lương: '+(old.paid||'—'),'Chứng từ: '+(old.payment_ref||'—')].map(esc).join('　·　'):'Chưa có phiếu lưu.';
+$('feedback').innerHTML=old?.feedback?.length?'<h3>Lịch sử duyệt & trao đổi</h3><div class="events">'+old.feedback.map(h=>'<div class="event"><small>'+esc(h.user)+' · '+esc(h.at)+' · Vòng '+esc(h.round)+'</small>'+esc(h.text)+'</div>').join('')+'</div>':'';
+let a='';
+if(data.role==='accountant'){
+ if(s==='none'||s==='draft')a+=button('calculate_one',s==='none'?'Lập phiếu nháp':'Tính lại phiếu nháp');
+ if(s==='draft')a+=button('submit',data.coursework_cutoff?'Trình Giám đốc (đồ án)':'Lưu & trình Giám đốc','primary',!data.period_closed||!r.preview);
+ if(s==='legacy'&&old?.state==='da_tinh'||s==='cancelled')a+=button('reopen','Đưa về nháp','secondary');
+ if(s==='approved')a+=button('publish','Gửi phiếu đã ký cho nhân viên');
+ if(s==='disputed')a+='<textarea id="replyMessage" maxlength="2000" placeholder="Nhập nội dung trả lời nhân viên"></textarea>'+button('reply','Gửi trả lời');
+ if(s==='published')a+='<small>Chờ nhân viên đối chiếu phiếu.</small>';
+ if(s==='acknowledged')a+='<input class="actions-ref" id="paymentRef" maxlength="200" placeholder="'+(data.coursework_cutoff?'Mã mô phỏng DOAN-001':'Mã chứng từ đã thanh toán')+'" value="'+esc(old.payment_ref||'')+'">'+button('paid',data.coursework_cutoff?'Ghi nhận chuyển khoản mô phỏng':'Ghi nhận đã phát lương');
+}
+if(data.role==='director'&&(['waiting','approved','published','disputed','acknowledged'].includes(s))){
+ if(s==='waiting')a+=button('approve','Ký xác nhận nội bộ');
+ a+=button('return','Trả lại Kế toán','danger');
+}
+$('actions').innerHTML=a||'<small>Không có thao tác phù hợp với quyền và trạng thái của phiếu.</small>';
+renderCalendar();renderDays();
+}
+function renderCalendar(){if(!current||!data)return;
+ const start=new Date(data.month+'-01T12:00:00'),year=start.getFullYear(),mon=start.getMonth(),count=new Date(year,mon+1,0).getDate(),pad=(start.getDay()+6)%7;
+ let out=['T2','T3','T4','T5','T6','T7','CN'].map(d=>'<div class="dayhead">'+d+'</div>').join('')+'<div></div>'.repeat(pad);
+ const by=new Map(current.days.map(d=>[Number(d.date.slice(-2)),d]));
+ for(let i=1;i<=count;i++){const d=by.get(i),c=d?.color||'off',label=d?.calendar_label||'Chưa vào làm';out+='<button type="button" class="day-'+esc(c)+'" data-day="'+i+'" '+(!d?'disabled':'')+' title="'+esc(label)+'"><b>'+i+'</b><span>'+esc(label)+'</span><span>'+ (d?fmt(d.credit)+' công':'')+'</span></button>'}
+ $('calendar').innerHTML=out;
+}
+$('calendar').onclick=e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;$('only').checked=false;renderDays();$('calendar').querySelectorAll('.selected').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const r=$('days').querySelector('[data-date="'+data.month+'-'+String(b.dataset.day).padStart(2,'0')+'"]');if(r){r.scrollIntoView({block:'nearest'});r.style.outline='2px solid #315bd7';r.style.outlineOffset='-2px'}};
+
+function renderDays(){if(!current)return;const list=current.days.filter(d=>!$('only').checked||d.flags.length);
+$('days').innerHTML=list.map(d=>{
+ const rs=d.records.filter(x=>!x.cancelled);
+ return '<tr data-date="'+esc(d.date)+'" class="'+(d.flags.length?'flag':'')+'"><td>'+esc(d.date.split('-').reverse().join('/'))+'</td><td>'+esc(d.plans.join(', ')||'—')+'</td><td>'+ (rs.map(x=>esc((x.in||'—')+' – '+(x.out||'—'))).join('<br>')||'—')+'</td><td>'+ (rs.map(x=>esc(x.status+(x.confirmed?' · Xác nhận':' · Nháp'))).join('<br>')||'—')+'</td><td class="num">'+fmt(d.credit)+'</td><td>'+pill(d.calendar_label,({red:'err',yellow:'warn',green:'ok',off:''})[d.color])+(d.flags.length?'<small>'+esc(d.flags.join('; '))+'</small>':'')+'</td></tr>'
+}).join('')||'<tr><td colspan="6" class="empty">Không có ngày phù hợp.</td></tr>'}
+const messages={submit_all:'Trình tất cả phiếu nháp đủ điều kiện? Phiếu còn sai lệch sẽ bị bỏ qua.',publish_all:'Gửi tất cả phiếu đã được Giám đốc ký hợp lệ vào tài khoản nhân viên?',publish:'Gửi phiếu đã ký đến tài khoản đúng nhân viên?',reply:'Gửi nội dung trả lời này?',calculate_all:'Tính và lập phiếu nháp từ công đã xác nhận cho toàn bộ nhân viên đủ điều kiện? Không thay đổi công thực tế.',calculate_one:'Tính phiếu nháp từ công đã xác nhận?',submit:'Bạn đã kiểm tra công và số tiền, trình Giám đốc xác nhận?',approve:'Bạn xác nhận phiếu lương này?',return:'Trả lại phiếu để Kế toán kiểm tra lại?',reopen:'Đưa phiếu cũ về nháp để đối soát lại?',paid:'Bạn đã thanh toán thực tế và nhập đúng chứng từ? Nút này không chuyển tiền ngân hàng.'};
+async function run(op){
+if(busy||!data)return;
+const row=['calculate_all','submit_all','publish_all'].includes(op)?null:current,message=op==='reply'?($('replyMessage')?.value||'').trim():'',ref=op==='paid'?($('paymentRef')?.value||'').trim():'';
+const target=row?$('detailNotice'):$('notice');
+if(op==='reply'&&!message){say('Nhập nội dung trả lời.','error',target);return}
+if(op==='paid'&&data.coursework_cutoff&&!ref.startsWith('DOAN-')){say('Nhập mã mô phỏng bắt đầu bằng DOAN-.','error',target);return}
+if(op==='paid'&&!ref){say('Nhập mã chứng từ thanh toán thực tế trước.','error',target);return}
+if(!confirm(data.coursework_cutoff&&op==='paid'?'Ghi nhận chuyển khoản mô phỏng cho đồ án? Không chuyển tiền thật.':messages[op]||'Xác nhận?'))return;
+lock(true);say('Đang xử lý…','',target);
+try{
+ const body=new URLSearchParams({csrf_token:token,op,month:data.month,employee_id:row?.id||'',payroll_id:row?.stored?.id||'',payment_ref:ref,message});
+ const r=await fetch('/fbi/quy-trinh-luong/do',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+ const v=await r.json();if(!r.ok||v.error||!v.ok)throw new Error(v.error||'Chưa thực hiện thành công.');
+ lock(false);await load(v.message,'success');if(row&&$('detail').open)say(v.message,'success',$('detailNotice'));
+}catch(e){say(e.message,'error',target)}finally{lock(false)}
+}
+function csv(){if(!data)return;
+ const rows=[['Kỳ','Phạm vi','Mã nhân viên','Tên','Phòng ban','Công xác nhận','Công chuẩn','Lương cơ bản','Thu nhập đủ công','Thực lĩnh phiếu đã lưu','Tạm tính','Trạng thái'],...choose().map(r=>[data.month,data.coursework_cutoff?'Dữ liệu mô phỏng đến '+data.coursework_cutoff:'Kỳ thông thường',r.code,r.name,r.department,r.actual,r.standard,r.configured_base,r.configured_base==null||r.configured_allowance==null?'':r.configured_base+r.configured_allowance,['paid','approved','waiting','published','disputed','acknowledged'].includes(stage(r))?r.stored.thuc_linh:'',r.preview?.thuc_linh??'',stageLabel[stage(r)]])];
+ const safe=v=>{let s=String(v??'');if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(x=>x.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='FBI-bang-luong-'+data.month+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+$('reload').onclick=()=>load();$('month').onchange=()=>load();$('search').oninput=render;$('filter').onchange=render;$('bulk').onclick=()=>run('calculate_all');$('csv').onclick=csv;$('submitAll').onclick=()=>run('submit_all');$('publishAll').onclick=()=>run('publish_all');$('printSlip').onclick=()=>window.print();
+$('rows').onclick=e=>{const b=e.target.closest('button[data-person]');if(!b||!data)return;current=data.rows.find(r=>r.id===Number(b.dataset.person));if(!current)return;$('only').checked=false;$('detailNotice').hidden=true;detail();$('detail').showModal()};
+$('actions').onclick=e=>{const b=e.target.closest('button[data-op]');if(b&&!b.disabled)run(b.dataset.op)};
+$('only').onchange=renderDays;$('close').onclick=()=>$('detail').close();load();
+})();
+</script></body></html>
+
+<!-- FBI_HIDE_TEMP_NOTICE_V1 -->
+<script>
+(()=>{
+function clean(){
+    document.querySelectorAll('div,p,span,section').forEach(e=>{
+        if(e.children.length===0 &&
+           e.textContent.trim().startsWith('PHIẾU LƯƠNG TẠM TÍNH')){
+            e.style.display='none';
+        }
+    });
+}
+clean();
+new MutationObserver(clean).observe(document.body,{
+    childList:true,
+    subtree:true
+});
+})();
+</script>

@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_fbi_director_payroll,FBI director payroll,bang_luong,fbi_payroll_approval.group_fbi_payroll_director,ru,
+access_fbi_director_attendance,FBI director attendance,cham_cong,fbi_payroll_approval.group_fbi_payroll_director,r,
+access_fbi_director_config,FBI director config,cau_hinh_luong,fbi_payroll_approval.group_fbi_payroll_director,r,
+access_fbi_director_rewards,FBI director rewards,khen_thuong_ky_luat,fbi_payroll_approval.group_fbi_payroll_director,r,
+access_fbi_prepare_accountant,FBI payroll prepare,fbi.payroll.prepare,cham_cong_tinh_luong.group_cham_cong_ke_toan,crud,
+access_fbi_payroll_recipient_only,FBI payroll publication restriction,bang_luong,,r,"[] if (user.has_group('base.group_system') or user.has_group('cham_cong_tinh_luong.group_cham_cong_quan_tri') or user.has_group('cham_cong_tinh_luong.group_cham_cong_ke_toan') or user.has_group('fbi_payroll_approval.group_fbi_payroll_director')) else [('nhan_vien_id.user_id','=',user.id),'|','&',('fbi_published_at','!=',False),('fbi_recipient_id','=',user.id),'&',('state','=','da_thanh_toan'),('fbi_published_at','=',False)]"

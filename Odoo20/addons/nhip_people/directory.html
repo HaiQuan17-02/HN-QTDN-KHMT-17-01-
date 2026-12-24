@@ -1,0 +1,609 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hồ sơ nhân viên · Nhịp</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 'Segoe UI',Arial,sans-serif;background:#f4f7fa;color:#172f3e;--line:#e2e9ee;--green:#007366;--muted:#627789;--rail:244px}h1,h2,p,h3{margin:0}p,small{color:var(--muted)}h1{font-size:30px;letter-spacing:-1px}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:15px}.flex,.between,a,button,.nav,.av,.ico{display:flex;align-items:center;gap:10px}.between{justify-content:space-between;gap:14px;flex-wrap:wrap}a,button,select,input,textarea{font:inherit;color:inherit;min-width:0;text-decoration:none;background:white;border:1px solid #d8e2e9;border-radius:10px;padding:10px 13px}a,button{justify-content:center;font-weight:600;cursor:pointer;transition:.17s}a:hover,button:hover{color:var(--green);background:#eaf7f4}select{cursor:pointer}svg{width:19px;height:19px;flex:none;vertical-align:middle}.bare{padding:6px;border:0;background:none;color:#647789}.primary{color:white;background:var(--green);border-color:transparent}.primary:hover{background:#05594e;color:white}button:disabled{cursor:default;opacity:.4}button:focus-visible,input:focus,textarea:focus,select:focus,a:focus-visible{outline:3px solid #81daca80;border-color:var(--green)}
+aside{position:fixed;inset:0 auto 0 0;width:var(--rail);overflow:auto;display:flex;flex-direction:column;z-index:4;background:linear-gradient(175deg,#103541,#102d37 70%);color:#d0e0e3;padding:23px 14px;scrollbar-width:thin;scrollbar-color:#41606a transparent}.brand{color:white;font-size:26px;font-weight:700;letter-spacing:-1px;margin:0 10px 10px}.brand>svg{background:#91f0c6;color:#173f39;padding:6px;width:37px;height:37px;border-radius:12px}.brand button{margin-left:auto;color:#adced1}.brand button:hover{background:#254c57}.nav{justify-content:flex-start;background:none;border:0;font-size:14px;font-weight:500;height:44px;flex-shrink:0;gap:13px;padding:0 13px;margin:2px 0;color:#d2e2e8}.nav:hover,.nav.sel{background:#21505a;color:#9bf4cd}.nav.sel{font-weight:650}.cap{font-size:10px;letter-spacing:1.65px;text-transform:uppercase;font-weight:700;margin:23px 13px 8px;color:#8fb1ba}.bottom{margin-top:auto;padding-top:24px}.hide aside{display:none}.hide main{margin:0}main{margin-left:var(--rail);padding:0 clamp(18px,3vw,55px) 34px;max-width:1860px}header{height:76px;border-bottom:1px solid var(--line);font-size:13px}header small{font-size:12px;display:block}.av,.ico{justify-content:center;width:38px;height:38px;border-radius:50%;font-weight:700;font-size:13px;flex:none;color:#126457;background:#d5f3eb}.av.c1{color:#6251aa;background:#eee8ff}.av.c2{color:#3165a8;background:#deedff}.av.c3{color:#935825;background:#ffeed8}.av.c4{color:#a34674;background:#fce6f0}.tit{margin:23px 0 20px}.tit p{font-size:13px;margin-top:3px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}.stats>div,.panel{border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 2px 6px #19303f03}.stats>div{padding:19px;gap:15px}.stats small{display:block;font-size:13px}.stats b{display:block;line-height:1.25;font-size:26px;letter-spacing:-.6px}.ico{width:44px;height:44px;border-radius:13px}.ico svg{width:22px;height:22px}.panel{overflow:hidden}.filters{padding:18px;gap:10px;flex-wrap:wrap}.filters select{max-width:215px;font-size:13px}.search{position:relative;flex:1;min-width:200px}.search input{padding-left:40px;width:100%;font-size:14px}.search svg{position:absolute;left:13px;color:#7d8f9b}.scroll{overflow-x:auto}table{border-collapse:collapse;text-align:left;width:100%;white-space:nowrap;font-size:13px}th,td{padding:13px 19px;border-top:1px solid #ebeff3}th{background:#f7f9fb;font-weight:600;color:#586f80;font-size:12px}td p{font-size:12px;margin-top:2px}td b{font-size:14px}td .bare{padding:7px}tbody tr{cursor:pointer}tbody tr:hover{background:#f6fbfb}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:22px;padding:5px 10px;color:#086c51;background:#e3f7ee;font-size:12px;font-weight:600}.pill:before{content:'';height:6px;width:6px;border-radius:50%;background:currentColor}.pill.tam_nghi{background:#fff1d5;color:#965600}.pill.nghi_viec{background:#edf0f3;color:#596478}footer{border-top:1px solid var(--line);padding:14px 20px;color:#546975;font-size:13px}footer button{padding:6px 10px}#pager{gap:5px}#pager .now{background:#e1f4ef;color:var(--green);border-color:#c5e9dd}
+dialog{border:0;border-radius:22px;background:#fff;color:inherit;width:min(800px,95vw);padding:0;max-height:94dvh;box-shadow:0 25px 100px #09262c33}dialog::backdrop{background:#0d293a70;backdrop-filter:blur(3px)}form{display:flex;flex-direction:column;max-height:94dvh}.banner{padding:21px 27px;background:linear-gradient(105deg,#103944,#076c60);color:white;position:relative;overflow:hidden;flex:none}.banner:after{content:'';position:absolute;border-radius:50%;width:270px;height:270px;right:-85px;top:-175px;border:1px solid #c6ffe634;box-shadow:0 0 0 22px #ffffff0a,0 0 0 44px #ffffff09,0 0 0 66px #ffffff07;pointer-events:none}.banner small{color:#bef2df}.banner .bare{color:white;z-index:1}.banner .bare:hover{background:#ffffff30}.banner .av{width:47px;height:47px;font-size:17px;background:#b7fade}.body{overflow:auto;padding:18px 26px 8px}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 14px;margin-bottom:19px}label{grid-column:span 2;display:grid;gap:5px;font-size:13px;font-weight:600}.grid :is(input,select,textarea){font-size:14px;font-weight:400;width:100%;padding:9px 11px}.half{grid-column:span 3}.full{grid-column:span 6}h3{display:flex;gap:9px;align-items:center;margin-bottom:12px;color:#116b62}h3:after{content:'';height:1px;background:#e6edef;flex:1}.error{color:#ab3530;font-size:13px;white-space:normal}.hint{font-size:12px;margin:0 0 10px}.empty{text-align:center;padding:50px 10px}.shade{display:none}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 22px;color:white;background:#123f41;border-radius:10px;z-index:8}#toast:empty,[hidden]{display:none!important}
+@media(max-width:1200px){.stats>div{padding:14px;gap:9px}body{--rail:218px}.ico{width:35px;height:35px}.filters select{max-width:165px}main{padding:0 18px 28px}th,td{padding:12px}}
+@media(max-width:980px){aside{display:none}main{margin:0}.open aside{display:flex}.open .shade{display:block;position:fixed;inset:0;z-index:3;background:#0c1c2b66}.stats{gap:9px}}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.filters{padding:12px}.filters select{flex:1;min-width:110px;max-width:100%}.search{min-width:100%}.tit{margin:16px 0}.tit .flex button{font-size:13px;padding:9px}header{height:61px}.wide{display:none}h1{font-size:25px}.body,.banner,footer{padding:14px}.grid{gap:10px}.grid label{grid-column:span 3}.grid .full{grid-column:span 6}.stats>div{padding:11px}.stats small{font-size:12px}.stats b{font-size:21px}main{padding:0 12px 20px}footer{gap:10px}.filters button{padding:9px}#pager{gap:3px}#pager button{padding:6px 8px}}
+</style></head>
+<body><div class="shade" onclick="toggle()"></div><aside id="side"></aside><main>
+<header class="between"><div class="flex"><button class="bare" data-i="bars" title="Ẩn hoặc mở menu" onclick="toggle()"></button><span class="wide">Nhân sự　/　</span><b>Hồ sơ nhân viên</b></div><div class="flex" id="account"></div></header>
+<section class="between tit"><div><h1>Hồ sơ nhân viên</h1><p>Quản lý thông tin cá nhân và quá trình công tác</p></div><div class="flex"><button data-i="download" onclick="csv()">Xuất CSV</button><button class="primary" data-i="plus" onclick="edit()">Thêm nhân viên</button></div></section>
+<div id="stats" class="stats"></div>
+<div class="panel"><div class="flex filters"><div class="flex search"><span data-i="search"></span><input type="search" id="q" placeholder="Tìm tên, mã, điện thoại, email…" aria-label="Tìm kiếm"></div>
+<select id="team" aria-label="Phòng ban"></select><select id="job" aria-label="Chức vụ"></select><select id="state" aria-label="Trạng thái"></select><button class="bare" title="Xóa bộ lọc" data-i="reset" onclick="resetAll()"></button></div>
+<div class="scroll"><table><thead><tr><th>Nhân viên</th><th>Phòng ban / Chức vụ</th><th>Liên hệ</th><th>Ngày vào làm</th><th>Trạng thái</th><th>Sửa</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer class="between"><span id="count">Đang tải hồ sơ…</span><div class="flex" id="pager"></div></footer></div>
+</main>
+<dialog id="modal"><form id="form"><div class="between banner"><div class="flex"><div class="av" id="init"></div><div><h2 id="title"></h2><small id="subtitle"></small></div></div><button class="bare" type="button" title="Đóng" data-i="close" onclick="closeForm()"></button></div><div class="body" id="body"></div><footer class="between"><p id="err" class="error" role="alert"></p><div class="flex" style="margin-left:auto"><button type="button" onclick="closeForm()">Hủy</button><button id="save" class="primary" data-i="check">Lưu hồ sơ</button></div></footer></form></dialog><div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),h=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={bars:'M3 5h18M3 12h18M3 19h18',heart:'M2 13h5l3-9 4 16 3-9h5',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',plus:'M12 4v16M4 12h16',close:'M5 5l14 14M5 19L19 5',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',people:'M3 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M13 6a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M17 3q6 4 0 7M18 14q4 1 3 6',check:'M4 12l5 5L20 6',tick:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 6-6',building:'M4 21V3h11v18M15 9h5v12M2 21h20M8 7h3M8 11h3M8 15h3',bag:'M3 7h18v13H3zM8 7V4h8v3M3 12q9 4 18 0M12 12v4',edit:'M4 15l12-12 5 5-12 12H4zM14 5l5 5',chart:'M4 20V9M12 20V3M20 20V13',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',book:'M4 3h16v18H4zM8 8h8M8 12h8M8 16h4',chat:'M3 4h18v13H9l-6 4zM7 9h10M7 13h6',back:'M20 12H4l6-6M4 12l6 6',award:'M18 9a6 6 0 1 1-12 0 6 6 0 1 1 12 0M8 14l-1 7 5-3 5 3-1-7',open:'M14 4h6v6M20 4L10 14M10 4H4v16h16v-6'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
+document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',ic(e.dataset.i)));
+const statusMap={dang_lam_viec:'Đang làm việc',tam_nghi:'Tạm nghỉ',nghi_viec:'Đã nghỉ việc'}, initials=s=>s.trim().split(/\s+/).slice(-2).map(v=>v[0]).join('').toUpperCase(),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d');
+const opts=(a,v)=>a.map(([k,n])=>`<option value="${h(k)}" ${k==v?'selected':''}>${h(n)}</option>`).join('');
+let D,teams,jobs,shown=[],page=1,limit=10,notification;
+function toggle(){if(innerWidth<=980)document.body.classList.toggle('open');else localStorage.setItem('nhipFold',document.body.classList.toggle('hide')?'1':'0')}
+document.body.classList.toggle('hide',localStorage.getItem('nhipFold')==='1');
+addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
+function toast(v){clearTimeout(notification);$('toast').textContent=v;notification=setTimeout(()=>$('toast').textContent='',4000)}
+async function api(p){const r=await fetch('/nhan-su/data',{method:'POST',body:new URLSearchParams({...p,csrf_token:'TOKEN_HERE'})});if(!r.ok||!r.headers.get('content-type').includes('json'))throw Error('Không kết nối được. Hãy kiểm tra phiên đăng nhập và tải lại.');const j=await r.json();if(j.error)throw Error(j.error);return j}
+function menu(){
+ const nav=(i,icon,text)=>`<a class="nav" href="${D.links[i]}">${ic(icon)}${text}</a>`;
+ $('side').innerHTML=`<div class="flex brand">${ic('heart')}Nhịp<button class="bare" title="Thu gọn" onclick="toggle()">${ic('back')}</button></div>
+ <div class="cap">Quản lý nhân sự</div>${nav(0,'chart','Dashboard nhân sự')}<a class="nav sel" href="/nhan-su">${ic('people')}Hồ sơ nhân viên</a>${nav(1,'building','Phòng ban')}${nav(2,'bag','Chức vụ')}${nav(3,'clock','Quá trình công tác')}${nav(4,'award','Chứng chỉ, bằng cấp')}${nav(8,'book','Danh mục chứng chỉ')}
+ <div class="cap">Nội bộ</div>${nav(5,'chat','Chatbot nội quy')}${nav(6,'book','Nội quy công ty')}${nav(9,'clock','Lịch sử hỏi đáp')}
+ <div class="bottom">${nav(7,'open','Hồ sơ nâng cao')}<a class="nav" href="/cham-cong">${ic('back')}Về chấm công</a></div>`;
+ $('account').innerHTML=`<div class="av">${h(initials(D.user))}</div><div class="wide"><b>${h(D.user)}</b><small>Quản lý nhân sự</small></div>`
+}
+async function load(){
+ D=await api({op:'load'});teams=Object.fromEntries(D.teams);jobs=Object.fromEntries(D.jobs);menu();
+ $('stats').innerHTML=[['people','Tổng nhân viên',D.rows.length,'#e1f0ff','#3164ac'],['tick','Đang làm việc',D.rows.filter(x=>x.trang_thai_lam_viec==='dang_lam_viec').length,'#ddf8ec','#087a61'],['building','Phòng ban',D.teams.length,'#eeeaff','#795cc1'],['bag','Chức vụ',D.jobs.length,'#fff0db','#b4600b']].map(([i,t,n,b,c])=>`<div class="flex"><span class="ico" style="background:${b};color:${c}">${ic(i)}</span><div><small>${t}</small><b>${n}</b></div></div>`).join('');
+ $('team').innerHTML=opts([['','Tất cả phòng ban'],...D.teams],'');$('job').innerHTML=opts([['','Tất cả chức vụ'],...D.jobs],'');$('state').innerHTML=opts([['','Mọi trạng thái'],...Object.entries(statusMap)],'');resetAll()
+}
+function resetAll(){for(const k of ['q','team','job','state'])$(k).value='';draw(1)}
+for(const k of ['q','team','job','state'])$(k).oninput=()=>draw(1);
+function draw(n){
+ const q=norm($('q').value.trim());
+ shown=D.rows.filter(x=>['team','job'].every(k=>!$(k).value||x[k]==$(k).value)&&(!$('state').value||x.trang_thai_lam_viec===$('state').value)&&norm([x.name,x.ma_dinh_danh,x.so_dien_thoai,x.email,teams[x.team],jobs[x.job]].join(' ')).includes(q));
+ const max=Math.max(1,Math.ceil(shown.length/limit));page=Math.max(1,Math.min(n,max));const start=(page-1)*limit;
+ $('rows').innerHTML=shown.slice(start,start+limit).map(x=>`<tr onclick="edit(${x.id})"><td><div class="flex"><div class="av c${x.id%5}">${h(initials(x.name))}</div><div><b>${h(x.name)}</b><p>${h(x.ma_dinh_danh)}</p></div></div></td><td>${h(teams[x.team]||'—')}<p>${h(jobs[x.job]||'—')}</p></td><td>${h(x.so_dien_thoai||'—')}<p>${h(x.email||'—')}</p></td><td>${h(x.ngay_vao_lam.split('-').reverse().join('/')||'—')}</td><td><span class="pill ${h(x.trang_thai_lam_viec)}">${statusMap[x.trang_thai_lam_viec]}</span></td><td><button class="bare" title="Sửa hồ sơ ${h(x.name)}">${ic('edit')}</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Không tìm thấy nhân viên. Hãy thử xóa bộ lọc.</td></tr>';
+ $('count').textContent=shown.length?`${start+1}–${Math.min(start+limit,shown.length)} trong ${shown.length} nhân viên`:'0 nhân viên';
+ const btn=(k,t,dis)=>`<button onclick="draw(${k})" class="${k===page?'now':''}" ${dis?'disabled':''}>${t}</button>`;
+ $('pager').innerHTML=btn(page-1,'‹',page==1)+Array.from({length:max},(_,i)=>i+1).filter(k=>k==1||k==max||Math.abs(k-page)<=1).map(k=>btn(k,k,false)).join('')+btn(page+1,'›',page==max)
+}
+function edit(id){
+ if(!D)return;
+ const x=D.rows.find(x=>x.id==id)||{ngay_vao_lam:D.today,trang_thai_lam_viec:'dang_lam_viec'};
+ const field=(k,t,type='text',req=false,cl='',hint='')=>`<label class="${cl}">${t}${req?' *':''}<input name="${k}" type="${type}" ${req?'required':''} maxlength="150" value="${h(x[k])}" placeholder="${hint}"></label>`;
+ const select=(k,t,items,req=true,cl='')=>`<label class="${cl}">${t}${req?' *':''}<select name="${k}" ${req?'required':''}>${opts([['','Chọn '+t.toLowerCase()],...items],x[k])}</select></label>`;
+ $('title').textContent=id?'Chỉnh sửa hồ sơ':'Thêm nhân viên';
+ $('subtitle').textContent=id?(x.sample?'Hồ sơ giả lập · ':'')+x.ma_dinh_danh:'Các trường có dấu * là bắt buộc';
+ $('init').textContent=id?initials(x.name):'+';
+ $('body').innerHTML=`<input name="id" type="hidden" value="${x.id||''}"><input name="stamp" type="hidden" value="${h(x.stamp)}">
+ <h3>${ic('people')}Thông tin cá nhân</h3><div class="grid">
+ ${field('ma_dinh_danh','Mã nhân viên','text',true,'','VD: NV0101') }${field('ho_ten_dem','Họ và tên đệm','text',true,'','Nguyễn Minh')}${field('ten','Tên','text',true,'','Anh')}
+ ${field('ngay_sinh','Ngày sinh','date')}${select('gioi_tinh','Giới tính',[['nam','Nam'],['nu','Nữ'],['khac','Khác']],false)}${field('que_quan','Quê quán')}
+ </div><h3>${ic('bag')}Công việc</h3><div class="grid">
+ ${select('team','Phòng ban',D.teams,true,'half')}${select('job','Chức vụ',D.jobs,true,'half')}
+ ${field('ngay_vao_lam','Ngày vào làm','date',true,'half')}${select('trang_thai_lam_viec','Trạng thái',Object.entries(statusMap),true,'half')}</div>
+ <h3>${ic('chat')}Liên hệ</h3><div class="grid">${field('so_dien_thoai','Số điện thoại','tel',false,'half','9–15 chữ số')}${field('email','Email','email',false,'half','ten@example.com')}${field('dia_chi','Địa chỉ','text',false,'full')}<label class="full">Ghi chú<textarea name="ghi_chu" rows="2">${h(x.ghi_chu)}</textarea></label></div>
+ ${id?`<p class="hint">Thay đổi phòng ban hoặc chức vụ sẽ tạo dòng lịch sử công tác mới.</p><a href="${D.links[7]}/${x.id}">Mở hồ sơ Odoo đầy đủ ${ic('open')}</a>`:''}`;
+ if(D.admin)$('body').insertAdjacentHTML('beforeend',`
+<h3>Tạo tài khoản nhân viên</h3>
+<p>Để trống nếu không tạo. Dùng email ở trên để đăng nhập.</p>
+<label>Mật khẩu mới<input type="password" name="pw" minlength="12" autocomplete="new-password"></label>`);
+$('err').textContent='';$('modal').showModal();$('body').scrollTop=0
+}
+function closeForm(){$('modal').close()}
+$('form').onsubmit=async ev=>{
+ ev.preventDefault();const data=Object.fromEntries(new FormData(ev.target));$('save').disabled=true;
+ try{const r=await api({...data,op:'save'});closeForm();await load();draw(Math.floor(D.rows.findIndex(x=>x.id===r.saved)/limit)+1);toast('Đã lưu hồ sơ '+data.ho_ten_dem+' '+data.ten)}
+ catch(e){if($('modal').open)$('err').textContent=e.message;else toast(e.message)}
+ finally{$('save').disabled=false}
+};
+function csv(){
+ const rows=[['Mã nhân viên','Họ và tên','Phòng ban','Chức vụ','Điện thoại','Email','Ngày sinh','Ngày vào làm','Trạng thái'],...shown.map(x=>[x.ma_dinh_danh,x.name,teams[x.team],jobs[x.job],x.so_dien_thoai,x.email,x.ngay_sinh,x.ngay_vao_lam,statusMap[x.trang_thai_lam_viec]])];
+ const data=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.download='NhanVien-'+D.today+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+load().then(()=>{if(new URLSearchParams(location.search).has('new'))edit()}).catch(e=>$('count').textContent=e.message)
+</script><!-- NHIP_CHAT_V1 -->
+<style>
+#nhipBot {
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    z-index:9999;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+#botOpen {
+    width:60px;
+    height:60px;
+    border:none;
+    border-radius:50%;
+    background:linear-gradient(135deg,#00897b,#004d40);
+    color:white;
+    font-size:27px;
+    cursor:pointer;
+    box-shadow:0 6px 22px #00695c55;
+}
+#botPanel {
+    display:none;
+    width:min(370px,90vw);
+    height:min(510px,80vh);
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 12px 45px #0003;
+    flex-direction:column;
+}
+#botHead {
+    background:linear-gradient(120deg,#10343e,#008577);
+    padding:18px;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+#botHead button {
+    background:transparent;
+    border:0;
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+}
+#botMessages {
+    flex:1;
+    overflow:auto;
+    padding:15px;
+    background:#f3f7fa;
+}
+#botMessages .answer,
+#botMessages .question {
+    padding:12px;
+    margin-bottom:12px;
+    border-radius:14px;
+    max-width:90%;
+    width:fit-content;
+    font-size:14px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+#botMessages .answer {
+    background:white;
+    color:#173742;
+}
+#botMessages .question {
+    margin-left:auto;
+    background:#00796b;
+    color:white;
+}
+#botSuggest {
+    padding:10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+#botSuggest button {
+    background:#ecfdf5;
+    color:#00796b;
+    border:1px solid #a7e8d5;
+    padding:7px 10px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:12px;
+}
+#botForm {
+    display:flex;
+    gap:8px;
+    padding:12px;
+    border-top:1px solid #eee;
+}
+#botInput {
+    flex:1;
+    min-width:0;
+    padding:12px;
+    border:1px solid #dce5eb;
+    border-radius:12px;
+}
+#botForm button {
+    background:#00796b;
+    color:white;
+    border:none;
+    padding:10px 16px;
+    border-radius:12px;
+    cursor:pointer;
+}
+</style>
+
+<div id="nhipBot">
+    <button id="botOpen" title="Trợ lý Nhịp">💬</button>
+
+    <div id="botPanel">
+        <div id="botHead">
+            <div>
+                <b style="font-size:18px">Trợ lý Nhịp</b><br>
+                <small style="color:#adffda">● Trực tuyến</small>
+            </div>
+            <button id="botClose">×</button>
+        </div>
+
+        <div id="botMessages">
+            <div class="answer">
+                Xin chào! 👋 Tôi là trợ lý Nhịp.
+                Tôi có thể giúp bạn tra cứu nhân viên và hướng dẫn chấm công.
+            </div>
+        </div>
+
+        <div id="botSuggest">
+            <button>Thống kê nhân viên</button>
+            <button>Phòng ban</button>
+            <button>Cách chấm công</button>
+            <button>Xin nghỉ phép</button>
+        </div>
+
+        <form id="botForm">
+            <input id="botInput"
+                placeholder="Nhập câu hỏi..."
+                autocomplete="off" maxlength="250" required>
+            <button type="submit">Gửi</button>
+        </form>
+    </div>
+</div>
+
+<script>
+(()=>{
+const get=id=>document.getElementById(id);
+const panel=get('botPanel');
+const open=get('botOpen');
+const input=get('botInput');
+const messages=get('botMessages');
+
+open.onclick=()=>{
+    panel.style.display='flex';
+    open.style.display='none';
+    input.focus();
+};
+
+get('botClose').onclick=()=>{
+    panel.style.display='none';
+    open.style.display='block';
+};
+
+function add(text,type){
+    const div=document.createElement('div');
+    div.className=type;
+    div.textContent=text;
+    messages.appendChild(div);
+    messages.scrollTop=messages.scrollHeight;
+}
+
+function clean(s){
+    return String(s||'').toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g,'')
+        .replace(/đ/g,'d').trim();
+}
+
+function answer(text){
+    const q=clean(text);
+
+    if(q.includes('xin chao') || q==='hello')
+        return 'Xin chào! Bạn cần tôi hỗ trợ gì?';
+
+    if(q.includes('cham cong') || q.includes('vao ca'))
+        return 'Vào Tổng quan → Vào ca để chấm công. Khi kết thúc công việc, chọn Ra ca.';
+
+    if(q.includes('nghi phep'))
+        return 'Chọn Tạo đơn → Nghỉ phép, nhập thời gian và lý do rồi gửi quản lý phê duyệt.';
+
+    if(typeof D==='undefined' || !D)
+        return 'Dữ liệu đang tải, bạn thử lại sau nhé.';
+
+    const rows=D.rows || D.people || [];
+
+    const people=rows.map(x=>({
+        name:x.name || '',
+        code:x.ma_dinh_danh || x.code || '',
+        team:D.rows
+            ? (Object.fromEntries(D.teams||[])[x.team] || '')
+            : (x.team || '')
+    }));
+
+    if(q.includes('thong ke') || q.includes('bao nhieu'))
+        return 'Tổng số hồ sơ bạn có quyền xem: '+people.length+' nhân viên.';
+
+    if(q==='phong ban'){
+        const list=[...new Set(people.map(x=>x.team).filter(Boolean))];
+        return list.length
+            ? 'Có '+list.length+' phòng ban:\n• '+list.join('\n• ')
+            : 'Chưa có dữ liệu phòng ban.';
+    }
+
+    const keyword=q.replace(/^(tim |tra cuu |nhan vien )+/,'');
+    const result=people.filter(x=>
+        keyword.length>=2 &&
+        clean(x.name+' '+x.code+' '+x.team).includes(keyword)
+    );
+
+    if(result.length){
+        return 'Tìm thấy '+result.length+' hồ sơ:\n\n'+
+        result.slice(0,6).map(x=>
+            x.name+'\nMã NV: '+x.code+'\nPhòng: '+x.team
+        ).join('\n\n');
+    }
+
+    return 'Bạn có thể hỏi:\n• Tìm Minh\n• Thống kê nhân viên\n• Phòng ban\n• Cách chấm công\n• Xin nghỉ phép';
+}
+
+function send(text){
+    if(!text.trim())return;
+    add(text,'question');
+    input.value='';
+    setTimeout(()=>add(answer(text),'answer'),300);
+}
+
+get('botForm').onsubmit=e=>{
+    e.preventDefault();
+    send(input.value);
+};
+
+get('botSuggest').querySelectorAll('button').forEach(
+    b=>b.onclick=()=>send(b.textContent)
+);
+})();
+</script>
+
+<!-- FBI_HR_THEME_2026_V1 -->
+<style id="fbiHrTheme">
+:root,body{
+  --green:#315bd7;--primary:#315bd7;--accent:#315bd7;
+  --fbi-blue:#315bd7;--fbi-navy:#111c35;--muted:#60718a;--line:#e1e7f0;
+  accent-color:#315bd7;
+}
+body{
+  background:#f3f6fb!important;color:#17243b;
+  font:14px/1.55 "Segoe UI",system-ui,Arial,sans-serif;
+}
+:is(aside,#side,.sidebar){
+  background:linear-gradient(166deg,#111c35 6%,#152644 72%,#1d3455 100%)!important;
+  color:#bdcce1!important;border-right:1px solid #243759;
+}
+:is(aside,#side,.sidebar) :is(a,button){
+  color:#c6d4e9!important;border-radius:9px;font-weight:550;
+}
+:is(aside,#side,.sidebar) :is(a,button):hover{
+  color:#fff!important;background:#ffffff0e!important;
+}
+:is(aside,#side,.sidebar) :is(.active,.selected,[aria-current="page"]){
+  color:#fff!important;background:#2c477c!important;
+  box-shadow:inset 3px 0 #91b4ff;
+}
+:is(aside,#side,.sidebar) :is(small,.nav-title,.nav-label,.menu-label,.section-label){
+  color:#93a7c7!important;
+}
+:is(aside,#side,.sidebar) .end{border-color:#ffffff18}
+.fbi-hr-brand-row{
+  padding-top:5px!important;padding-bottom:19px!important;
+  border-bottom:1px solid #ffffff1d;
+  margin-bottom:22px!important;
+}
+.fbi-hr-wordmark{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;white-space:nowrap;line-height:1;min-width:0;}
+.fbi-hr-wordmark strong{color:#fff!important;font:900 44px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:4px}
+.fbi-hr-wordmark span{color:#aabbd7!important;font:650 10px/1.4 "Segoe UI",system-ui,sans-serif;letter-spacing:1.65px}
+.fbi-hr-old-icon{display:none!important}
+main>header,.topbar{border-bottom-color:#dce4ef;color:#5d708d}
+#crumb{color:#60718a;font-size:13px}
+#crumb b,#user b{color:#20334f}
+#user :is(.avatar,.av),.topbar :is(.avatar,.av){background:#e2eaff!important;color:#345fcf!important;border:1px solid #d6e2fc;border-radius:12px}
+h1{font-size:clamp(27px,2.25vw,36px);font-weight:750;letter-spacing:-1.15px;line-height:1.2;color:#18263e}
+h2{color:#243650;font-weight:700;letter-spacing:-.3px}
+p,.dim,.muted{color:#60718a}
+:is(.box,.card,.panel,.stat,.stat-card,.kpi,.kpi-card){border-color:#e1e7f0;border-radius:16px;box-shadow:0 3px 10px #172c5010}
+:is(.stat,.stat-card,.kpi,.kpi-card) strong{color:#17243b;font-weight:750}
+:is(button,input,select,textarea){border-color:#dbe3ee;border-radius:10px}
+:is(input,textarea)::placeholder{color:#7c8ca4}
+:is(input,select,textarea):focus{outline:none;border-color:#7699f3!important;box-shadow:0 0 0 3px #4778e91a}
+:focus-visible{outline:3px solid #9cb9ff;outline-offset:2px}
+:is(.primary,.btn-primary,.btn.primary,.btn-add,.btn-save,.fbi-hr-primary,#botForm button){
+  color:#fff!important;background:#315bd7!important;border-color:#315bd7!important;
+  box-shadow:0 3px 8px #2348bf1c;border-radius:10px;
+}
+:is(.primary,.btn-primary,.btn.primary,.btn-add,.btn-save,.fbi-hr-primary,#botForm button):hover:not(:disabled){
+  background:#254abf!important;border-color:#254abf!important;
+}
+:is(.primary,.btn-primary,.btn.primary,.btn-add,.btn-save,.fbi-hr-primary):disabled{opacity:.55;cursor:not-allowed}
+:is(.mutedlink,.text-primary,.btn-link){color:#315bd7!important}
+table{font-size:13px}
+th{background:#f6f8fc!important;color:#64738a!important;font-weight:650}
+td,th{border-color:#edf0f5}
+tbody tr:hover{background:#f5f8ff}
+td b{color:#233651}
+td p{color:#6c7c94}
+.fbi-hr-working{background:#e4f5ec!important;color:#12715b!important}
+:is(dialog,.modal-content,.modal-card,.dialog-card){border-color:#dce5f0;border-radius:18px;box-shadow:0 18px 60px #101d3a40}
+dialog::backdrop{background:#101d3a8a;backdrop-filter:blur(4px)}
+:is(.modal-head,.modal-header,.dialog-head,.dialog-header,.editor-head,.edit-head,.form-head,.drawer-head,.drawer-header,.fbi-hr-dialog-head){
+  background:linear-gradient(135deg,#1a2f62,#234caa 62%,#3867cf)!important;color:#fff!important;
+}
+:is(.modal-head,.modal-header,.dialog-head,.dialog-header,.editor-head,.edit-head,.form-head,.drawer-head,.drawer-header,.fbi-hr-dialog-head) :is(h1,h2,h3,p,small,b,strong){
+  color:#fff!important;
+}
+:is(.section-title,.form-section-title,.form-section h3,.form-section h4){color:#315bd7!important}
+#toast{background:#172c55;border-color:#335486}
+:is(#botOpen,#chatToggle,#chatbotToggle,.chat-fab,.chat-toggle,.chatbot-toggle){
+  background:linear-gradient(145deg,#315bd7,#1b397d)!important;color:#fff!important;box-shadow:0 6px 22px #315bd740;
+}
+#botHead{background:linear-gradient(135deg,#172b54,#315bd7)!important;color:#fff}
+#botMessages{background:#f3f6fb}
+#botMessages .question{background:#315bd7!important}
+#botSuggest button{background:#edf3ff;color:#3155b8;border-color:#c8d7f8}
+#botPanel{border-color:#dbe3f0;border-radius:16px}
+@media(max-width:680px){
+  h1{font-size:26px}
+  .fbi-hr-wordmark strong{font-size:38px}
+  .fbi-hr-wordmark span{font-size:9px}
+  :is(.box,.card,.panel,.stat,.stat-card,.kpi,.kpi-card){border-radius:13px}
+}
+</style>
+<script id="fbiHrVisual">
+(function(){
+  'use strict';
+  const word = 'Nhịp';
+  const exact = s => (s || '').replace(/\s+/g,' ').trim();
+  const getSide = () => document.getElementById('side') || document.querySelector('aside,.sidebar');
+
+  function brand(){
+    const side = getSide();
+    if (!side || side.querySelector('.fbi-hr-wordmark')) return;
+    const walker = document.createTreeWalker(side, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (exact(node.nodeValue) !== word) continue;
+      const parent = node.parentElement;
+      if (!parent || parent.closest('script,style')) continue;
+      // Keep the original container, back link, buttons and listeners.
+      const row = parent.closest('.brand,.logo,.sidebar-brand,.sidebar-logo,.brand-row') || parent;
+      const logo = document.createElement('span');
+      logo.className = 'fbi-hr-wordmark';
+      const title = document.createElement('strong');
+      title.textContent = 'FBI';
+      const caption = document.createElement('span');
+      caption.textContent = 'QUẢN TRỊ NHÂN SỰ';
+      logo.append(title,caption);
+      // Only hide decorative icon immediately preceding the old name.
+      let cursor = node;
+      for (let depth = 0; depth < 4 && cursor && cursor !== side; depth++) {
+        let previous = cursor.previousSibling;
+        while (previous && previous.nodeType === 3 && !exact(previous.nodeValue)) previous = previous.previousSibling;
+        if (previous && previous.nodeType === 1 && !previous.matches('a,button') &&
+            !previous.querySelector('a,button') &&
+            (previous.matches('svg,img,.brand-icon,.logo-icon') ||
+              (!exact(previous.textContent) && previous.querySelector('svg,img')))){
+          previous.classList.add('fbi-hr-old-icon');
+          break;
+        }
+        if (cursor === row) break;
+        cursor = cursor.parentElement;
+      }
+      node.replaceWith(logo);
+      row.classList.add('fbi-hr-brand-row');
+      return;
+    }
+  }
+  const primaryLabels = new Set([
+    'Thêm nhân viên','Thêm phòng ban','Thêm chức vụ','Thêm chứng chỉ',
+    'Thêm bằng cấp','Thêm nội quy','Thêm mới','Lưu hồ sơ','Lưu thay đổi','Lưu'
+  ]);
+  function apply(){
+    brand();
+    document.querySelectorAll('main button, main a, dialog button, .modal button, .drawer button').forEach(b=>{
+      if (b.closest('aside,#side,.sidebar')) return;
+      if (primaryLabels.has(exact(b.textContent))) b.classList.add('fbi-hr-primary');
+    });
+    document.querySelectorAll('td .badge,td .tag,td .pill,td .status,td span').forEach(e=>{
+      if (exact(e.textContent)==='Đang làm việc' && !e.querySelector('a,button')) e.classList.add('fbi-hr-working');
+    });
+    document.querySelectorAll('dialog h1,dialog h2,dialog h3,.modal h1,.modal h2,.modal h3,.drawer h1,.drawer h2,.drawer h3').forEach(e=>{
+      if (!['Chỉnh sửa hồ sơ','Thêm nhân viên'].includes(exact(e.textContent))) return;
+      const head=e.closest('header,.modal-head,.modal-header,.dialog-head,.dialog-header,.editor-head,.edit-head,.drawer-head');
+      if (head) head.classList.add('fbi-hr-dialog-head');
+    });
+    if (document.title.includes(word)) document.title=document.title.split(word).join('FBI');
+  }
+  let pending=false;
+  function update(){
+    if(pending)return;
+    pending=true;
+    requestAnimationFrame(function(){pending=false;apply();});
+  }
+  function start(){
+    apply();
+    new MutationObserver(update).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+</script>
+<!-- /FBI_HR_THEME_2026_V1 -->
+
+</body></html>
+
+<!-- FBI_GEMINI_WIDGET_V2 -->
+<style id="fbiGeminiTheme">
+#nhipBot,#botOpen,#botPanel{display:none!important}
+#fbiGeminiWidget{position:fixed;bottom:22px;right:22px;z-index:2001;font:14px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:#18263e}
+#fbiGeminiWidget *{box-sizing:border-box}
+#fbiGeminiOpen{display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:18px;background:linear-gradient(135deg,#315bd7,#172b54);color:white;font-weight:700;padding:13px 17px;box-shadow:0 8px 28px #213b7850;cursor:pointer}
+#fbiGeminiOpen svg{width:24px;height:24px}
+#fbiGeminiPanel[hidden],#fbiGeminiOpen[hidden]{display:none!important}
+#fbiGeminiPanel{width:min(418px,calc(100vw - 32px));height:min(650px,calc(100dvh - 45px));max-height:calc(100vh - 45px);display:flex;flex-direction:column;background:#fff;border:1px solid #d9e3f4;border-radius:20px;overflow:hidden;box-shadow:0 18px 60px #111c3540}
+#fbiGeminiHeader{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#152644,#315bd7);padding:15px 16px;color:#fff;gap:12px}
+#fbiGeminiHeader b{font-size:18px;color:white}
+#fbiGeminiHeader small{display:block;color:#d4e3ff;font-size:11px;font-weight:400;white-space:normal}
+#fbiGeminiHeader button{border:1px solid #ffffff40;background:#ffffff18;color:white;border-radius:9px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}
+#fbiGeminiScroll{min-height:0;flex:1;overflow:auto;padding:15px;background:#f3f6fb;display:flex;flex-direction:column;gap:12px}
+.fbiGeminiMsg{max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;padding:11px 13px;border-radius:13px;box-shadow:0 1px 4px #172c500b}
+.fbiGeminiMsg.user{align-self:flex-end;background:#315bd7;color:white;border-bottom-right-radius:4px}
+.fbiGeminiMsg.ai{align-self:flex-start;background:#fff;border:1px solid #e1e7f0;color:#17243b;border-bottom-left-radius:4px}
+.fbiGeminiMsg.err{background:#fff1ef;border-color:#f9d3ce;color:#a83732}
+.fbiGeminiMsg small{display:block;color:#62758f;font-size:10px;margin-top:8px;white-space:normal}
+#fbiGeminiSuggestions{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 0}
+#fbiGeminiSuggestions button{background:#edf3ff;color:#3155b8;border:1px solid #d1defa;border-radius:9px;padding:6px 9px;font:inherit;font-size:11px;cursor:pointer}
+#fbiGeminiForm{display:flex;padding:12px;gap:8px;align-items:flex-end;margin:0}
+#fbiGeminiInput{min-width:0;flex:1;resize:none;min-height:43px;max-height:100px;border:1px solid #d9e3f4;border-radius:11px;padding:9px 10px;font:inherit;color:#18263e;background:#fff}
+#fbiGeminiInput:focus{outline:2px solid #9cb9ff;outline-offset:1px}
+#fbiGeminiSend{background:#315bd7;color:white;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:43px}
+#fbiGeminiWidget button:disabled{opacity:.5;cursor:not-allowed}
+#fbiGeminiPrivacy{font-size:10px;color:#64748b;padding:0 12px 11px;line-height:1.35;white-space:normal}
+@media(max-width:680px){#fbiGeminiWidget{right:12px;bottom:12px}#fbiGeminiPanel{width:min(418px,calc(100vw - 24px));height:min(650px,calc(100dvh - 30px));max-height:calc(100vh - 30px)}#fbiGeminiOpen{border-radius:50%;width:54px;height:54px;padding:0}#fbiGeminiOpen span{display:none}}
+</style>
+<script id="fbiGeminiClient">
+(function(){
+ 'use strict';
+ function init(){
+  if(document.getElementById('fbiGeminiWidget'))return;
+  const wrap=document.createElement('section');
+  wrap.id='fbiGeminiWidget';
+  wrap.innerHTML='<button type="button" id="fbiGeminiOpen" aria-label="Mở trợ lý FBI AI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-8 8 8 8 0 0 1-3-.6L4 20l1.1-4.8A8 8 0 1 1 20 11.5Z"/><path d="m12 7 .9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z"/></svg><span>FBI AI</span></button><section id="fbiGeminiPanel" role="dialog" aria-label="Trợ lý FBI AI" hidden><div id="fbiGeminiHeader"><div><b>FBI AI</b><small id="fbiGeminiStatus">Gemini • Trợ lý nhân sự</small></div><div><button type="button" id="fbiGeminiReset" title="Cuộc trò chuyện mới">Chat mới</button> <button type="button" id="fbiGeminiClose" aria-label="Đóng">×</button></div></div><div id="fbiGeminiScroll" role="log" aria-live="polite"></div><div id="fbiGeminiSuggestions" aria-label="Câu hỏi theo quyền"></div><form id="fbiGeminiForm"><textarea id="fbiGeminiInput" aria-label="Câu hỏi" rows="2" maxlength="1500" placeholder="Hỏi FBI AI về công việc hoặc kiến thức khác..." required></textarea><button id="fbiGeminiSend" type="submit">Gửi</button></form><div id="fbiGeminiPrivacy">Câu hỏi gửi đến Google Gemini. Không nhập mật khẩu, CCCD, dữ liệu riêng tư hoặc dữ liệu thật chưa được phép chia sẻ.</div></section>';
+  document.body.appendChild(wrap);
+  const $=id=>document.getElementById(id);
+  const scroll=$('fbiGeminiScroll'), input=$('fbiGeminiInput'), panel=$('fbiGeminiPanel'), open=$('fbiGeminiOpen'),send=$('fbiGeminiSend');
+  let history=[], csrf='', busy=false;
+  function msg(text,cls,source){
+   const box=document.createElement('div');box.className='fbiGeminiMsg '+cls;
+   const content=document.createElement('div');content.textContent=text;box.appendChild(content);
+   if(source){const note=document.createElement('small');note.textContent=source;box.appendChild(note);}
+   scroll.appendChild(box);scroll.scrollTop=scroll.scrollHeight;return box;
+  }
+  function reset(){
+   if(busy)return;
+   history=[];scroll.replaceChildren();msg('Xin chào! Tôi là FBI AI. Tôi hỗ trợ tra cứu hồ sơ, công, lịch ca và lương trong phạm vi quyền của tài khoản bạn; hoặc trả lời kiến thức chung.','ai');
+  }
+  async function info(){
+   const res=await fetch('/fbi/gemini/info',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
+   if(!res.ok)throw new Error('Không kết nối được FBI AI. Hãy đăng nhập và khởi động lại Odoo.');
+   const d=await res.json();if(d.error)throw new Error(d.error);csrf=d.csrf;
+   $('fbiGeminiStatus').textContent=d.configured?(d.role||'FBI')+' • Gemini '+d.model:'Chưa cấu hình khóa Gemini';
+   const suggestions=$('fbiGeminiSuggestions');
+   suggestions.replaceChildren();
+   (Array.isArray(d.suggestions)?d.suggestions:[]).forEach(label=>{
+    if(typeof label!=='string')return;
+    const b=document.createElement('button');b.type='button';b.textContent=label;
+    b.onclick=()=>ask(label);suggestions.appendChild(b);
+   });
+   $('fbiGeminiPrivacy').textContent=d.mode==='LOCAL'
+      ?'Câu hỏi gửi tới Gemini; kết quả tra cứu nội bộ chỉ hiển thị tại Odoo. Không nhập dữ liệu riêng tư ngoài phạm vi được phép.'
+      :'Gemini có thể nhận kết quả tra cứu đã giới hạn theo quyền. Chỉ dùng khi dữ liệu demo hoặc đã được phép chia sẻ.';
+   if(!d.configured)throw new Error('Chưa có khóa Gemini. Nhập GEMINI_API_KEY khi khởi động Odoo.');
+  }
+  open.onclick=()=>{open.hidden=true;panel.hidden=false;input.focus();info().catch(e=>{$('fbiGeminiStatus').textContent=e.message;});};
+  $('fbiGeminiClose').onclick=()=>{panel.hidden=true;open.hidden=false;};
+  $('fbiGeminiReset').onclick=reset;
+  async function ask(text){
+   const q=text.trim();if(!q||busy)return;
+   busy=true;send.disabled=true;input.disabled=true;
+   input.value='';msg(q,'user');const waiting=msg('Đang phân tích câu hỏi…','ai');
+   try{
+    if(!csrf)await info();
+    const res=await fetch('/fbi/gemini/chat',{method:'POST',credentials:'same-origin',cache:'no-store',
+      body:new URLSearchParams({csrf_token:csrf,question:q,history:JSON.stringify(history.slice(-4))}),headers:{Accept:'application/json'}});
+    let data;try{data=await res.json();}catch(_){throw new Error('Phiên đăng nhập hoặc endpoint AI chưa hoạt động. Tải lại trang.');}
+    if(!res.ok||data.error)throw new Error(data.error||'Gemini chưa trả lời được.');
+    history.push(q);history=history.slice(-4);
+    waiting.remove();msg(data.answer,'ai',data.source);
+   }catch(e){waiting.remove();msg(e.message||'Không kết nối được trợ lý.','ai err');}
+   finally{busy=false;send.disabled=false;input.disabled=false;input.focus();}
+  }
+  $('fbiGeminiForm').onsubmit=e=>{e.preventDefault();ask(input.value);};
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(input.value);}});
+  reset();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+<!-- /FBI_GEMINI_WIDGET_V2 -->
+

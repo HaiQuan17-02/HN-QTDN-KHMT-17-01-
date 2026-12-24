@@ -1,0 +1,6 @@
+<odoo>
+ <record id="group_fbi_payroll_director" model="res.groups">
+  <field name="name">FBI - Giám đốc duyệt lương</field>
+  <field name="privilege_id" ref="cham_cong_tinh_luong.priv_module_category_cham_cong_tinh_luong"/>
+ </record>
+</odoo>

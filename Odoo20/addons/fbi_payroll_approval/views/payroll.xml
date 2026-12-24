@@ -1,0 +1,94 @@
+<odoo>
+ <record id="view_fbi_payroll_list" model="ir.ui.view">
+  <field name="name">fbi.payroll.list</field><field name="model">bang_luong</field>
+  <field name="arch" type="xml">
+   <list string="Bảng lương FBI" create="false" delete="false" decoration-success="state == 'da_thanh_toan'" decoration-info="state == 'xac_nhan'" decoration-warning="state == 'da_tinh'">
+    <field name="nhan_vien_id"/><field name="thang"/><field name="nam"/>
+    <field name="tong_ngay_cong" sum="Tổng công"/><field name="luong_co_ban"/><field name="tong_phu_cap"/>
+    <field name="tong_khau_tru"/><field name="thuc_linh" sum="Tổng thực lĩnh"/>
+    <field name="state" column_invisible="True"/><field name="fbi_stage" widget="badge"/><field name="fbi_submitted_by"/><field name="fbi_approved_by"/><field name="fbi_paid_by"/>
+   </list>
+  </field>
+ </record>
+ <record id="view_fbi_payroll_form" model="ir.ui.view">
+  <field name="name">fbi.payroll.form</field><field name="model">bang_luong</field>
+  <field name="arch" type="xml">
+   <form string="Bảng lương FBI" create="false" delete="false" duplicate="false">
+    <header>
+     <field name="fbi_actor" invisible="1"/>
+     <button name="action_tinh_luong" type="object" string="Tính lại từ công" invisible="state != 'nhap' or fbi_actor != 'accountant'"/>
+     <button name="action_fbi_submit" type="object" string="Kế toán trình Giám đốc" class="oe_highlight" invisible="state != 'nhap' or fbi_actor != 'accountant'" confirm="Đã đối soát công, cấu hình và số tiền? Giám đốc sẽ nhận phiếu để xác nhận."/>
+     <button name="action_xac_nhan" type="object" string="Giám đốc xác nhận" class="oe_highlight" invisible="state != 'da_tinh' or fbi_actor != 'director' or not fbi_submitted_by" confirm="Bạn xác nhận nội dung và số tiền thực lĩnh trên phiếu này?"/>
+     <button name="action_fbi_return" type="object" string="Trả lại Kế toán" invisible="state not in ['da_tinh','xac_nhan'] or fbi_actor != 'director' or not fbi_submitted_by"/>
+     <button name="action_fbi_publish" type="object" string="Gửi nhân viên" class="oe_highlight" invisible="fbi_stage != 'approved' or fbi_actor != 'accountant'"/>
+     <button name="action_da_thanh_toan" type="object" string="Ghi nhận đã phát lương" class="oe_highlight" invisible="fbi_stage != 'acknowledged' or fbi_actor != 'accountant'" confirm="Chỉ bấm khi đã thanh toán thực tế và nhập đúng mã chứng từ. Nút này KHÔNG chuyển tiền ngân hàng."/>
+     <button name="action_draft" type="object" string="Về nháp" invisible="fbi_actor != 'accountant' or not (state == 'huy' or (state == 'da_tinh' and not fbi_submitted_by))"/>
+     <button name="action_huy" type="object" string="Hủy nháp" invisible="fbi_actor != 'accountant' or state != 'nhap'"/>
+     <field name="state" widget="statusbar" statusbar_visible="nhap,da_tinh,xac_nhan,da_thanh_toan" readonly="1"/>
+    </header>
+    <sheet>
+     <div class="oe_title"><h1><field name="nhan_vien_id" readonly="1"/></h1></div>
+     <group>
+      <group string="Thông tin kỳ lương">
+       <field name="thang" readonly="1"/><field name="nam" readonly="1"/><field name="ngay_tao" readonly="state != 'nhap' or fbi_actor != 'accountant'"/>
+       <field name="so_ngay_cong_chuan" readonly="1"/><field name="tong_ngay_cong" readonly="1"/><field name="tong_gio_lam" readonly="1"/>
+       <field name="tong_gio_tang_ca" readonly="1"/>
+      </group>
+      <group string="Thu nhập">
+       <field name="luong_co_ban" readonly="1"/><field name="luong_theo_cong" readonly="1"/><field name="tong_phu_cap" readonly="1"/>
+       <field name="tien_tang_ca" readonly="1"/><field name="tong_khen_thuong" readonly="1"/><field name="tong_luong" readonly="1"/>
+      </group>
+      <group string="Khấu trừ và thực lĩnh">
+       <field name="tien_bao_hiem" readonly="1"/><field name="thue_tncn" readonly="1"/><field name="khau_tru_khac" readonly="1"/>
+       <field name="tong_khau_tru" readonly="1"/><field name="tong_ky_luat" readonly="1"/><field name="thuc_linh" readonly="1"/>
+      </group>
+      <group string="Quy trình phê duyệt"><field name="fbi_stage" readonly="1"/>
+       <field name="fbi_submitted_by"/><field name="fbi_submitted_at"/>
+       <field name="fbi_approved_by"/><field name="fbi_approved_at"/>
+       <field name="fbi_payment_ref" readonly="fbi_stage != 'acknowledged' or fbi_actor != 'accountant'"/>
+       <field name="fbi_published_at"/><field name="fbi_employee_status"/><field name="fbi_employee_at"/><field name="fbi_paid_by"/><field name="fbi_paid_at"/>
+      </group>
+     </group>
+     <notebook>
+      <page string="Công thức / đối soát"><group><field name="cong_thuc_tinh_luong" readonly="1"/><field name="canh_bao" readonly="1"/><field name="ghi_chu" readonly="state != 'nhap' or fbi_actor != 'accountant'"/></group></page>
+      <page string="Bảng công">
+       <field name="cham_cong_ids" readonly="1">
+        <list create="false" delete="false"><field name="ngay_cham_cong"/><field name="ca_lam_viec"/><field name="gio_vao"/><field name="gio_ra"/><field name="so_ngay_cong"/><field name="so_gio_lam"/><field name="trang_thai"/><field name="state"/></list>
+       </field>
+      </page>
+     </notebook>
+    </sheet>
+    <chatter/>
+   </form>
+  </field>
+ </record>
+ <record id="action_fbi_payroll" model="ir.actions.act_window">
+  <field name="name">Bảng lương - Quy trình duyệt FBI</field><field name="res_model">bang_luong</field>
+  <field name="view_mode">list,form</field>
+  <field name="domain">[('nhan_vien_id.ma_dinh_danh', 'not like', 'FBI-DEMO-KT-%')]</field>
+  <field name="group_ids" eval="[(4,ref('base.group_system')),(4,ref('cham_cong_tinh_luong.group_cham_cong_ke_toan')),(4,ref('fbi_payroll_approval.group_fbi_payroll_director'))]"/>
+ </record>
+ <record id="action_fbi_payroll_list_view" model="ir.actions.act_window.view">
+  <field name="sequence" eval="1"/><field name="view_mode">list</field><field name="view_id" ref="view_fbi_payroll_list"/><field name="act_window_id" ref="action_fbi_payroll"/>
+ </record>
+ <record id="action_fbi_payroll_form_view" model="ir.actions.act_window.view">
+  <field name="sequence" eval="2"/><field name="view_mode">form</field><field name="view_id" ref="view_fbi_payroll_form"/><field name="act_window_id" ref="action_fbi_payroll"/>
+ </record>
+ <record id="view_fbi_prepare" model="ir.ui.view">
+  <field name="name">fbi.payroll.prepare.form</field><field name="model">fbi.payroll.prepare</field>
+  <field name="arch" type="xml">
+   <form string="Lập lương từ dữ liệu công thật">
+    <p>Chỉ sử dụng hồ sơ nhân viên nghiệp vụ và công đã xác nhận. Phiếu đã trình hoặc đã thanh toán không bị cập nhật. Kỳ đang diễn ra chỉ lưu nháp.</p>
+    <group><field name="thang"/><field name="nam"/></group>
+    <footer><button name="action_prepare" type="object" class="oe_highlight" string="Lập / tính nháp"/><button string="Đóng" special="cancel"/></footer>
+   </form>
+  </field>
+ </record>
+ <record id="action_fbi_prepare" model="ir.actions.act_window">
+  <field name="name">Lập lương từ công thật</field><field name="res_model">fbi.payroll.prepare</field><field name="view_mode">form</field><field name="view_id" ref="view_fbi_prepare"/><field name="target">new</field>
+  <field name="group_ids" eval="[(4,ref('cham_cong_tinh_luong.group_cham_cong_ke_toan'))]"/>
+ </record>
+ <menuitem id="menu_fbi_approval_root" name="FBI - Duyệt lương" sequence="8" groups="base.group_system,cham_cong_tinh_luong.group_cham_cong_ke_toan,fbi_payroll_approval.group_fbi_payroll_director"/>
+ <menuitem id="menu_fbi_payroll" name="Bảng lương / Duyệt / Phát lương" parent="menu_fbi_approval_root" action="action_fbi_payroll" sequence="1" groups="base.group_system,cham_cong_tinh_luong.group_cham_cong_ke_toan,fbi_payroll_approval.group_fbi_payroll_director"/>
+ <menuitem id="menu_fbi_prepare" name="Lập lương từ công thật" parent="menu_fbi_approval_root" action="action_fbi_prepare" sequence="2" groups="cham_cong_tinh_luong.group_cham_cong_ke_toan"/>
+</odoo>

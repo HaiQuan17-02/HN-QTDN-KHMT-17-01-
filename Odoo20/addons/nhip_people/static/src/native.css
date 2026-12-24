@@ -1,0 +1,8 @@
+body.nhipActive .o_main_navbar .o_menu_sections,body.nhipCollapsed #nhipBar{display:none!important}
+body.nhipActive:not(.nhipCollapsed)>.o_action_manager{margin-left:228px}
+#nhipBar{position:fixed;left:0;top:var(--o-navbar-height,46px);bottom:0;width:228px;background:#10333e;padding:14px 10px;overflow:auto;z-index:20}
+#nhipBar button,#nhipToggle{border:0;background:transparent;color:white;border-radius:9px}
+#nhipBar button{display:block;width:100%;text-align:left;padding:13px;font-size:14px}
+#nhipBar button:first-child{font-size:19px;font-weight:700;color:#9df5cf;margin-bottom:12px}
+#nhipBar button:hover,#nhipBar button:focus{background:#23505a;color:#9df5cf}
+#nhipToggle{position:fixed;top:5px;left:212px;background:#19505a;font-size:18px;z-index:1021;height:34px;width:38px}

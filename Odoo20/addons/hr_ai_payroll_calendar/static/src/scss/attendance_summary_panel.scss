@@ -1,0 +1,339 @@
+// Panel "Thông báo chấm công" — sidebar phải màn hình Lịch cuộc họp.
+// Hệ màu đồng bộ với dashboard hiện có (đỏ #ef4444, vàng #f59e0b,
+// xanh dương #3b82f6, xanh nhạt #0ea5e9).
+
+.o_attsum_panel {
+    margin-top: 16px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+
+    .o_attsum_header {
+        font-weight: 700;
+        font-size: 14px;
+        color: #1e3a8a; // xanh dương đậm khớp header hệ thống
+        margin-bottom: 10px;
+
+        .o_attsum_sub {
+            font-weight: 400;
+            font-size: 11.5px;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+    }
+
+    .o_attsum_card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        border-left-width: 4px;
+        margin-bottom: 8px;
+        background: #f9fafb;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+
+        .o_attsum_icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .o_attsum_label {
+            font-size: 11.5px;
+            color: #6b7280;
+            line-height: 1.2;
+        }
+        .o_attsum_value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.3;
+        }
+        .o_attsum_note {
+            font-size: 10.5px;
+            color: #9ca3af;
+            line-height: 1.3;
+        }
+
+        // ==== Màu theo loại thông báo ====
+        &.o_attsum_late {                    // Đi muộn: đỏ/cam
+            background: #fef2f2;
+            border-color: #fecaca;
+            border-left-color: #ef4444;
+            .o_attsum_icon { background: #ef4444; }
+            .o_attsum_value { color: #b91c1c; }
+        }
+        &.o_attsum_early {                   // Về sớm: vàng/cam nhạt
+            background: #fffbeb;
+            border-color: #fde68a;
+            border-left-color: #f59e0b;
+            .o_attsum_icon { background: #f59e0b; }
+            .o_attsum_value { color: #b45309; }
+        }
+        &.o_attsum_payday {                  // Ngày tính lương: xanh dương nổi bật
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            border-left-color: #3b82f6;
+            .o_attsum_icon { background: #3b82f6; }
+            .o_attsum_value { color: #1d4ed8; }
+        }
+        &.o_attsum_total {                   // Tổng cảnh báo: xanh nhạt trung tính
+            background: #f0f9ff;
+            border-color: #bae6fd;
+            border-left-color: #0ea5e9;
+            .o_attsum_icon { background: #0ea5e9; }
+            .o_attsum_value { color: #0369a1; }
+        }
+    }
+
+    .o_attsum_clickable {
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+        &:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+        }
+    }
+
+    // ═══════════ PHẦN "CHẤM CÔNG THEO NGÀY" ═══════════
+
+    // Chips tóm tắt của ngày (Tổng / Đúng giờ / Muộn / Về sớm)
+    .o_attday_chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 8px;
+
+        .o_attday_chip {
+            font-size: 10.5px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #f3f4f6;
+            color: #374151;
+            b { margin-left: 2px; }
+
+            &.o_attday_chip_green { background: #dcfce7; color: #15803d; }
+            &.o_attday_chip_red { background: #fee2e2; color: #b91c1c; }
+            &.o_attday_chip_yellow { background: #fef3c7; color: #b45309; }
+        }
+    }
+
+    // Danh sách nhân viên chấm công trong ngày — scroll riêng nếu dài
+    .o_attday_list {
+        max-height: 300px;
+        overflow-y: auto;
+        margin-bottom: 6px;
+        padding-right: 2px;
+    }
+
+    .o_attday_record {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+        border-left-width: 4px;
+        margin-bottom: 6px;
+        background: #ffffff;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+
+        .o_attday_avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 12px;
+            flex-shrink: 0;
+            background: #9ca3af;
+            margin-top: 2px;
+        }
+        .o_attday_info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            flex: 1;
+        }
+        .o_attday_name {
+            font-size: 12px;
+            font-weight: 700;
+            color: #111827;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .o_attday_dept {
+            font-size: 10.5px;
+            color: #6b7280;
+        }
+        .o_attday_time {
+            font-size: 11px;
+            color: #374151;
+            margin-top: 2px;
+            .fa { margin-right: 3px; color: #9ca3af; }
+        }
+        .o_attday_note {
+            font-size: 10.5px;
+            color: #b45309;
+            font-style: italic;
+            margin-top: 1px;
+        }
+        .o_attday_badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        // ==== Màu theo trạng thái chấm công ====
+        &.o_attday_c_green {                 // Đi làm đúng giờ / tăng ca: xanh lá
+            border-left-color: #22c55e;
+            .o_attday_avatar { background: #22c55e; }
+            .o_attday_badge { background: #dcfce7; color: #15803d; }
+        }
+        &.o_attday_c_red {                   // Đi muộn: đỏ/cam
+            border-left-color: #ef4444;
+            background: #fef7f7;
+            .o_attday_avatar { background: #ef4444; }
+            .o_attday_badge { background: #fee2e2; color: #b91c1c; }
+        }
+        &.o_attday_c_yellow {                // Về sớm: vàng/cam
+            border-left-color: #f59e0b;
+            background: #fffdf5;
+            .o_attday_avatar { background: #f59e0b; }
+            .o_attday_badge { background: #fef3c7; color: #b45309; }
+        }
+        &.o_attday_c_purple {                // Thiếu công: tím
+            border-left-color: #8b5cf6;
+            .o_attday_avatar { background: #8b5cf6; }
+            .o_attday_badge { background: #ede9fe; color: #6d28d9; }
+        }
+        &.o_attday_c_blue {                  // Nửa ngày: xanh dương nhạt
+            border-left-color: #0ea5e9;
+            .o_attday_avatar { background: #0ea5e9; }
+            .o_attday_badge { background: #e0f2fe; color: #0369a1; }
+        }
+        &.o_attday_c_gray {                  // Vắng mặt/nghỉ: xám
+            border-left-color: #94a3b8;
+            background: #f8fafc;
+            .o_attday_avatar { background: #94a3b8; }
+            .o_attday_badge { background: #e2e8f0; color: #475569; }
+        }
+        &.o_attday_c_neutral {
+            border-left-color: #cbd5e1;
+        }
+    }
+
+    .o_attday_clickable {
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+        &:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+        }
+    }
+
+    // Ngày không có dữ liệu
+    .o_attday_empty {
+        text-align: center;
+        padding: 18px 8px;
+        color: #6b7280;
+        font-size: 12px;
+        background: #f9fafb;
+        border: 1px dashed #d1d5db;
+        border-radius: 10px;
+        margin-bottom: 6px;
+
+        .fa {
+            display: block;
+            font-size: 22px;
+            color: #d1d5db;
+            margin-bottom: 6px;
+        }
+        .o_attday_empty_hint {
+            font-size: 10.5px;
+            color: #9ca3af;
+            margin-top: 3px;
+        }
+    }
+
+    // Tiêu đề phần tổng quan tháng
+    .o_attsum_month_title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: #1e3a8a;
+        margin: 12px 0 6px;
+        padding-top: 10px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    // ==== Danh sách thông báo gần nhất ====
+    .o_attsum_recent_title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: #6b7280;
+        margin: 10px 0 6px;
+    }
+    .o_attsum_recent {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 2px;
+            font-size: 11.5px;
+            border-bottom: 1px dashed #f3f4f6;
+
+            &:last-child { border-bottom: none; }
+        }
+        .o_attsum_dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: #9ca3af;
+
+            &.o_attsum_dot_di_muon { background: #ef4444; }
+            &.o_attsum_dot_ve_som { background: #f59e0b; }
+            &.o_attsum_dot_thieu_cong { background: #fb923c; }
+            &.o_attsum_dot_nghi_khong_phep { background: #64748b; }
+        }
+        .o_attsum_recent_name {
+            font-weight: 600;
+            color: #374151;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 45%;
+        }
+        .o_attsum_recent_meta {
+            color: #9ca3af;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+    }
+}

@@ -1,0 +1,11 @@
+<style>
+@media(min-width:951px){.fold aside{display:none}.fold main{margin-left:0}#sideSwitch{padding:6px 10px;font-size:19px}}
+@media(max-width:950px){#sideSwitch{display:none}}
+</style>
+<script>
+const sw=document.createElement('button');
+sw.id='sideSwitch';sw.title='Ẩn hoặc hiện menu';sw.textContent='☰';
+el('crumb').before(sw);
+document.body.classList.toggle('fold',localStorage.getItem('nhipFold')==='1');
+sw.onclick=()=>localStorage.setItem('nhipFold',document.body.classList.toggle('fold')?'1':'0');
+</script>

@@ -1,0 +1,7 @@
+<odoo>
+ <record id="directory" model="ir.actions.act_url">
+  <field name="name">Hồ sơ nhân viên</field><field name="url">/nhan-su</field><field name="target">self</field>
+ </record>
+ <record id="nhan_su.menu_nhan_vien" model="ir.ui.menu"><field name="action" ref="directory"/><field name="sequence">0</field></record>
+ <record id="nhan_su.menu_dashboard_nhan_su" model="ir.ui.menu"><field name="sequence">1</field></record>
+</odoo>

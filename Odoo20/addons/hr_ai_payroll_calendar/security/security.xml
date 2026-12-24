@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+        <!-- ══════════════════════════════════════════════════════
+             Record rules cho Lịch sử hỏi đáp chatbot:
+             - Nhân viên thường chỉ xem lịch sử hỏi đáp CỦA MÌNH
+             - HR / Quản trị xem được toàn bộ
+        ══════════════════════════════════════════════════════ -->
+        </data>
+</odoo>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FBI - Quản lý ảnh chấm công</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5fb;color:#182a44;
+font:14px 'Segoe UI',Arial,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:220px;
+background:#14223c;color:white;padding:25px 18px}
+.brand{font-size:36px;font-weight:800;letter-spacing:4px}
+aside small{letter-spacing:2px;color:#b8ccec}
+aside a{display:block;padding:14px;color:white;
+text-decoration:none;border-radius:10px;margin-top:20px}
+aside a.active{background:#304e80}
+main{margin-left:220px;padding:30px}
+h1{font-size:30px;margin:0}
+p{color:#687d97}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);
+gap:15px;margin:24px 0}
+.card,.panel{background:white;border:1px solid #dce5ef;
+border-radius:15px;padding:20px}
+.card span{color:#687d97}
+.card b{display:block;font-size:29px;margin-top:12px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.toolbar{display:flex;align-items:center;gap:10px;
+flex-wrap:wrap;justify-content:space-between}
+button,input,select{padding:10px;border:1px solid #d4deed;
+border-radius:8px;background:white;color:inherit;font:inherit}
+button{cursor:pointer}
+button:hover{background:#e5edff}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);
+gap:5px;margin-top:15px;text-align:center}
+.calendar button{padding:9px 2px}
+.calendar .selected{background:#315bd7;color:white}
+.calendar small{padding:8px 0;color:#71829b}
+table{border-collapse:collapse;width:100%;text-align:left}
+td,th{padding:13px 10px;border-bottom:1px solid #e6ecf4}
+th{background:#f3f6fb;color:#60748f}
+td small{display:block;color:#72849a;margin-top:4px}
+.scroll{overflow:auto}
+.tag{padding:6px 10px;border-radius:20px;
+background:#e0f4e9;color:#137451;white-space:nowrap}
+.out{background:#e5edff;color:#315bd7}
+.empty{text-align:center;color:#8292a7;padding:35px}
+dialog{border:0;border-radius:16px;padding:20px;
+max-width:90vw;box-shadow:0 15px 80px #0005}
+dialog::backdrop{background:#14223caa}
+dialog img{display:block;max-width:80vw;
+max-height:70vh;border-radius:12px;margin-top:15px}
+.notice{padding:13px;background:#e8efff;
+border-radius:10px;color:#31538c;margin-bottom:20px}
+@media(max-width:1000px){
+.layout{grid-template-columns:1fr}
+.cards{grid-template-columns:repeat(2,1fr)}
+aside{position:static;width:auto}
+main{margin:0;padding:15px}
+}
+</style>
+</head>
+<body>
+<aside>
+<div class="brand">FBI</div>
+<small>QUẢN TRỊ NHÂN SỰ</small>
+<a href="/cham-cong">← Tổng quan chấm công</a>
+<a class="active" href="/cham-cong/face-history">
+Quản lý ảnh chấm công
+</a>
+<a href="/cham-cong/accounts">Quản lý tài khoản</a>
+</aside>
+<main>
+<h1>Quản lý ảnh chấm công AI</h1>
+<p>Trung tâm kiểm tra lịch sử xác thực nhân viên</p>
+<div class="cards">
+<div class="card"><span>Lượt xác minh</span><b id="total">0</b></div>
+<div class="card"><span>Vào ca</span><b id="ins">0</b></div>
+<div class="card"><span>Ra ca</span><b id="outs">0</b></div>
+<div class="card"><span>Có hình ảnh</span><b id="photos">0</b></div>
+</div>
+<div class="notice">
+Dữ liệu hình ảnh riêng tư - chỉ Quản trị hệ thống được truy cập.
+</div>
+<div class="layout">
+<section class="panel">
+<h3>Lịch chấm công</h3>
+<div class="toolbar">
+<button id="prev">‹</button>
+<b id="month"></b>
+<button id="next">›</button>
+</div>
+<div class="calendar" id="calendar"></div>
+<p>Chọn ngày để xem lịch sử chấm công.</p>
+<input type="date" id="date">
+</section>
+<section class="panel">
+<div class="toolbar">
+<h3 id="heading">Danh sách chấm công</h3>
+<input id="search" placeholder="Tên, mã, phòng ban...">
+<select id="filter">
+<option value="">Tất cả</option>
+<option value="in">Vào ca</option>
+<option value="out">Ra ca</option>
+</select>
+<button id="reload">Làm mới</button>
+</div>
+<p id="status"></p>
+<div class="scroll">
+<table>
+<thead><tr>
+<th>Nhân viên</th><th>Phòng ban</th>
+<th>Giờ chấm công</th><th>Thao tác</th><th>Hình ảnh</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<dialog id="viewer">
+<div class="toolbar"><b id="person"></b>
+<button id="close">Đóng</button></div>
+<img id="photo" alt="Ảnh xác thực chấm công">
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,
+c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=x=>String(x).toLowerCase().normalize('NFD')
+.replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const today=new Intl.DateTimeFormat('en-CA',{
+timeZone:'Asia/Ho_Chi_Minh',year:'numeric',
+month:'2-digit',day:'2-digit'}).format(new Date());
+let day=today, rows=[], seq=0;
+let month=new Date(day+'T12:00:00');
+month.setDate(1);
+function calendar(){
+const y=month.getFullYear(),m=month.getMonth();
+$('month').textContent='Tháng '+(m+1)+'/'+y;
+let h=['T2','T3','T4','T5','T6','T7','CN']
+.map(x=>'<small>'+x+'</small>').join('');
+let start=(new Date(y,m,1).getDay()+6)%7;
+h+='<span></span>'.repeat(start);
+for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
+const d=y+'-'+String(m+1).padStart(2,'0')+'-'+String(i).padStart(2,'0');
+h+='<button data-day="'+d+'" class="'+(d===day?'selected':'')+'">'+i+'</button>';
+}
+$('calendar').innerHTML=h;
+$('date').value=day;
+}
+function render(){
+const q=norm($('search').value),f=$('filter').value;
+$('total').textContent=rows.length;
+$('ins').textContent=rows.filter(r=>r.operation==='in').length;
+$('outs').textContent=rows.filter(r=>r.operation==='out').length;
+$('photos').textContent=rows.filter(r=>r.photo).length;
+const list=rows.filter(r=>norm([r.name,r.code,r.team].join(' '))
+.includes(q)&&(!f||r.operation===f));
+$('heading').textContent='Danh sách · '+list.length;
+$('rows').innerHTML=list.map(r=>'<tr><td><b>'+esc(r.name)+
+'</b><small>'+esc(r.code)+'</small></td><td>'+esc(r.team)+
+'</td><td>'+esc(r.time)+'</td><td><span class="tag '+
+(r.operation==='out'?'out':'')+'">'+
+(r.operation==='in'?'Vào ca':'Ra ca')+
+'</span></td><td>'+(r.photo?'<button data-id="'+r.id+
+'">Xem ảnh</button>':'Chưa có ảnh')+'</td></tr>').join('')
+||'<tr><td colspan="5" class="empty">Không có dữ liệu phù hợp.</td></tr>';
+}
+async function load(){
+const id=++seq;
+rows=[];render();calendar();
+$('status').textContent='Đang tải...';
+try{
+const res=await fetch('/cham-cong/face-history/data?day='+
+encodeURIComponent(day),{cache:'no-store'});
+if(!res.ok)throw Error('Không có quyền hoặc phiên đăng nhập hết hạn.');
+const data=await res.json();
+if(id!==seq)return;
+rows=data.rows;
+$('status').textContent='Ngày '+day.split('-').reverse().join('/');
+render();
+}catch(e){if(id===seq)$('status').textContent=e.message}
+}
+$('calendar').onclick=e=>{
+const b=e.target.closest('[data-day]');
+if(b){day=b.dataset.day;load()}
+};
+$('prev').onclick=()=>{month.setMonth(month.getMonth()-1);calendar()};
+$('next').onclick=()=>{month.setMonth(month.getMonth()+1);calendar()};
+$('date').onchange=()=>{
+if(!$('date').value)return;
+day=$('date').value;month=new Date(day+'T12:00:00');
+month.setDate(1);load();
+};
+$('search').oninput=render;
+$('filter').onchange=render;
+$('reload').onclick=load;
+$('rows').onclick=e=>{
+const b=e.target.closest('[data-id]');
+if(!b)return;
+const r=rows.find(x=>x.id===Number(b.dataset.id));
+if(!r||!r.photo)return;
+$('person').textContent=r.name+' - '+r.time;
+$('photo').src='/cham-cong/face-history/image/'+r.id;
+$('viewer').showModal();
+};
+$('close').onclick=()=>$('viewer').close();
+$('viewer').onclose=()=>$('photo').removeAttribute('src');
+load();
+</script>
+</body>
+</html>

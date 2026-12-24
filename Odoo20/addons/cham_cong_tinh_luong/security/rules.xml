@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+        <!-- Self-service rules: chỉ áp dụng cho group_cham_cong_self_service
+             (nhân viên thực tế). Admin/Quan tri KHÔNG thuộc group này nên không bị chặn. -->
+        <!-- Quản trị: toàn quyền tất cả model -->
+        <!-- Nhân sự: toàn quyền xem/sửa (không xóa) -->
+        <!-- Kế toán: chỉ đọc tất cả -->
+        </data>
+</odoo>

@@ -51,3 +51,43 @@ package.json
 /src/
 /venv/
 /venv_15_01/
+
+# FBI - Private and runtime files
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.bak
+*.conf
+.env
+.env.*
+odoo_data/
+backup-*/
+filestore/
+sessions/
+*.sql
+*.dump
+*.zip
+*.xlsx
+*.csv
+*.pem
+*.key
+fbi_*.py
+Code-Phan-Quyen.txt
+
+# Allow required Odoo module source
+!Odoo20/addons/**/fbi_*.py
+!Odoo20/addons/**/security/ir.model.access.csv
+!Odoo20/addons/**/security/ir.access.csv
+
+# Protect employee data
+**/employees.json
+**/filestore/
+**/sessions/
+**/*.bak
+**/*.conf
+**/.env
+**/*.xlsx
+
+**/generate_demo_attendance_salary_june_2026.py

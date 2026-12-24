@@ -1,0 +1,28 @@
+<odoo>
+ <record id="open_clock" model="ir.actions.act_url">
+  <field name="name">Nhịp • Chấm công</field><field name="url">/cham-cong</field><field name="target">self</field>
+ </record>
+ <menuitem id="home" name="Nhịp • Chấm công" action="open_clock" sequence="1" groups="base.group_system,cham_cong_tinh_luong.group_cham_cong_nhan_su,cham_cong_tinh_luong.group_cham_cong_self_service"/>
+ <data noupdate="1">
+  <record id="base.user_admin" model="res.users">
+   <field name="action_id" ref="open_clock"/>
+   <field name="group_ids" eval="[(4,ref('nhan_su.group_nhan_su_quan_tri')),(4,ref('cham_cong_tinh_luong.group_cham_cong_quan_tri'))]"/>
+  </record>
+ </data>
+
+ <record id="fbi_payroll_open" model="ir.actions.act_url">
+   <field name="name">FBI • Bảng lương</field>
+   <field name="url">/cham-cong/payroll</field>
+   <field name="target">self</field>
+ </record>
+ <menuitem id="fbi_payroll_home" name="FBI • Bảng lương" action="fbi_payroll_open" sequence="2"
+ groups="cham_cong_tinh_luong.group_cham_cong_ke_toan,cham_cong_tinh_luong.group_cham_cong_quan_tri,cham_cong_tinh_luong.group_cham_cong_self_service"/>
+
+ <record id="fbi_accounting_action" model="ir.actions.act_url">
+  <field name="name">FBI - Bảng lương kế toán</field>
+  <field name="url">/fbi/ke-toan</field>
+  <field name="target">self</field>
+ </record>
+ <menuitem id="fbi_accounting_menu" name="FBI - Kế toán" action="fbi_accounting_action" sequence="2"
+  groups="base.group_system,cham_cong_tinh_luong.group_cham_cong_quan_tri,cham_cong_tinh_luong.group_cham_cong_ke_toan"/>
+</odoo>
