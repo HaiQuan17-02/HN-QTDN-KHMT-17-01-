@@ -1,93 +1,18 @@
-# sphinx build directories
-_build/
-
-# dotfiles
-.*
-!.gitignore
-!.github
-!.mailmap
-# compiled python files
-*.py[co]
-__pycache__/
-# setup.py egg_info
-*.egg-info
-# emacs backup files
-*~
-# hg stuff
-*.orig
-status
-# odoo filestore
-odoo/filestore
-# maintenance migration scripts
-odoo/addons/base/maintenance
-# window installation config file
-/odoo.conf
-
-# generated for windows installer?
-install/win32/*.bat
-install/win32/meta.py
-
-# needed only when building for win32
-setup/win32/static/less/
-setup/win32/static/wkhtmltopdf/
-setup/win32/static/postgresql*.exe
-
-# js tooling
-node_modules
-jsconfig.json
-tsconfig.json
-package-lock.json
-package.json
-.husky
-
-# various virtualenv
-/bin/
-/build/
-/dist/
-/include/
-/lib/
-/man/
-/share/
-/src/
-/venv/
-/venv_15_01/
-
-# FBI - Private and runtime files
-venv/
-.venv/
-__pycache__/
+﻿__pycache__/
 *.pyc
-*.log
+*.pyo
 *.bak
-*.conf
-.env
-.env.*
-odoo_data/
-backup-*/
-filestore/
-sessions/
-*.sql
+*.backup*
+*.log
 *.dump
-*.zip
-*.xlsx
-*.csv
-*.pem
-*.key
-fbi_*.py
-Code-Phan-Quyen.txt
+*.sql
+.env
+*.conf
+venv/
+.vscode/
+odoo_data/
+filestore/
+backup-*/
+Odoo20/core/
 
-# Allow required Odoo module source
-!Odoo20/addons/**/fbi_*.py
-!Odoo20/addons/**/security/ir.model.access.csv
-!Odoo20/addons/**/security/ir.access.csv
-
-# Protect employee data
-**/employees.json
-**/filestore/
-**/sessions/
-**/*.bak
-**/*.conf
-**/.env
-**/*.xlsx
-
-**/generate_demo_attendance_salary_june_2026.py
+Odoo20/addons/nhip_people/employees.json

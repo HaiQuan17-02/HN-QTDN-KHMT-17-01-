@@ -116,6 +116,9 @@ class BangLuongApproval(models.Model):
     def _fbi_require(self, expected):
         if actor(self.env.user)!=expected:
             raise AccessError('Chức năng này chỉ dành cho '+('Kế toán.' if expected=='accountant' else 'Giám đốc.')+' Admin không được duyệt hay phát lương.')
+        # DNU_DIR_EXCLUDE_GUARD
+        if any(r.nhan_vien_id.sudo().dnu_workflow_role=='director' for r in self):
+            raise AccessError('Phiếu của Giám đốc không thuộc quy trình lương nhân viên.')
 
     def _fbi_lock(self):
         if not self:return
@@ -136,6 +139,11 @@ class BangLuongApproval(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         self._fbi_require('accountant')
+        # Independent protection for direct creation or RPC calls.
+        for _dnu_v in vals_list:
+            _dnu_e=self.env['nhan_vien'].browse(_dnu_v.get('nhan_vien_id') or self.env.context.get('default_nhan_vien_id')).exists()
+            if _dnu_e and _dnu_e.sudo().dnu_workflow_role=='director':
+                raise ValidationError('Không lập phiếu lương nhân viên cho Giám đốc.')
         for v in vals_list:
             if v.get('state','nhap')!='nhap' or (set(v)&(DERIVED|AUDIT|NOTIFY)):
                 raise AccessError('Chỉ được tạo phiếu nháp; không nhập trực tiếp số tiền hoặc dấu duyệt.')
@@ -280,6 +288,13 @@ class BangLuongApproval(models.Model):
     @api.model
     def action_sinh_bang_luong_thang(self,thang,nam,nhan_vien_ids=None):
         self._fbi_require('accountant')
+        # DNU_DIRECTOR_BULK_INPUT: no dependence on temporary variable names.
+        _dnu_domain=['|',('dnu_workflow_role','=',False),('dnu_workflow_role','!=','director')]
+        if nhan_vien_ids is not None:
+            _dnu_domain.append(('id','in',nhan_vien_ids or []))
+        nhan_vien_ids=self.env['nhan_vien'].search(_dnu_domain).ids
+        if not nhan_vien_ids:
+            raise ValidationError('Không có nhân viên thuộc quy trình lương được chọn.')
         start,end=period(thang,nam);today=today_vn()
         if start>today:raise ValidationError('Không lập kỳ tương lai.')
         worked=self.env['cham_cong'].search([('ngay_cham_cong','>=',start),('ngay_cham_cong','<',end),
@@ -310,6 +325,47 @@ class BangLuongApproval(models.Model):
     @api.model
     def cron_auto_calculate_payroll(self):
         # Legacy bulk path used sudo and could recalculate paid sheets. Manual accountant only.
+        return True
+
+    # DNU_V12_AUTO_RECEIPT
+    def _dnu_v12_valid_receipt(self):
+        self.ensure_one()
+        if self.fbi_employee_by:
+            return self.fbi_employee_by == self.fbi_recipient_id
+        return bool(self.fbi_employee_at and any(
+            h.get('kind') == 'auto_accept' and h.get('round') == self.fbi_review_round
+            and h.get('recipient') == self.fbi_recipient_id.id
+            for h in self._fbi_feedback_events()))
+
+    @api.model
+    def _dnu_v12_auto_accept(self):
+        # Private method, scheduled action only; no public RPC entry point.
+        import logging
+        logger=logging.getLogger(__name__)
+        B=self.sudo()
+        deadline=fields.Datetime.now()-timedelta(hours=24)
+        rows=B.search([('state','=','xac_nhan'),('fbi_employee_status','=','awaiting'),
+                       ('fbi_published_at','!=',False),('fbi_published_at','<=',deadline),
+                       ('fbi_paid_by','=',False),('fbi_employee_at','=',False)],order='id')
+        for r in rows:
+            try:
+                with self.env.cr.savepoint():
+                    r._fbi_lock()
+                    if (r.state!='xac_nhan' or r.fbi_employee_status!='awaiting'
+                        or not r.fbi_published_at or r.fbi_published_at>deadline
+                        or r.fbi_employee_at or r.fbi_paid_by or r.fbi_paid_at
+                        or not r.fbi_approved_by or not r.fbi_submitted_by
+                        or not r.fbi_signed_document or not r.fbi_recipient_id
+                        or r.nhan_vien_id.user_id!=r.fbi_recipient_id
+                        or not r.fbi_recipient_id.active
+                        or r.nhan_vien_id.dnu_workflow_role=='director'):
+                        continue
+                    r._fbi_require_matches()
+                    r._fbi_store({'fbi_employee_status':'accepted','fbi_employee_by':False,
+                                  'fbi_employee_at':fields.Datetime.now(),'fbi_payment_ref':False})
+                    r._fbi_event('auto_accept','H? th?ng t? x?c nh?n sau 24 gi? kh?ng c? ph?n h?i; kh?ng ph?i ch? k? nh?n vi?n.')
+            except Exception:
+                logger.exception('DNU V12 auto receipt skipped payroll %s',r.id)
         return True
 
     def _fbi_feedback_events(self):
@@ -455,7 +511,7 @@ class BangLuongApproval(models.Model):
             if r.state!='xac_nhan' or not r.fbi_approved_by or not r.fbi_submitted_by:
                 raise ValidationError('Giám đốc chưa xác nhận theo quy trình mới.')
             if r.fbi_approved_by.id==self.env.uid:raise AccessError('Không tự xác nhận rồi phát lương.')
-            if not r.fbi_published_at or r.fbi_employee_status!='accepted' or not r.fbi_recipient_id or r.fbi_employee_by!=r.fbi_recipient_id or r.nhan_vien_id.user_id!=r.fbi_recipient_id:
+            if not r.fbi_published_at or r.fbi_employee_status!='accepted' or not r.fbi_recipient_id or not r._dnu_v12_valid_receipt() or r.nhan_vien_id.user_id!=r.fbi_recipient_id:
                 raise ValidationError('Nhân viên chưa xác nhận phiếu đúng hoặc đang thắc mắc. Không ghi nhận chuyển khoản.')
             trial=r._fbi_coursework_cutoff()
             ref=(r.fbi_payment_ref or '').strip()
@@ -498,6 +554,34 @@ class BangLuongApproval(models.Model):
             raise ValidationError('Chỉ gửi phiếu lương đã thanh toán.')
         return super().action_gui_email_phieu_luong()
 
+    # DNU_PAYROLL_DISPUTE_WORKFLOW_V1
+    def action_dnu_reopen_dispute(self, reason, expected_round, expected_at):
+        """Invalidate a disputed signed slip, preserving its audit and publication history."""
+        self.ensure_one()
+        self._fbi_require('accountant')
+        self._fbi_lock()
+        msg=str(reason or '').strip()
+        if not msg or len(msg)>2000:
+            raise ValidationError('Nhập kết quả rà soát / lý do điều chỉnh từ 1 đến 2.000 ký tự.')
+        if isinstance(expected_round,bool) or not isinstance(expected_round,int):
+            raise ValidationError('Phiên bản phiếu không hợp lệ.')
+        if self.state!='xac_nhan' or not self.fbi_published_at or self.fbi_employee_status!='disputed' or self.fbi_paid_by or self.fbi_paid_at:
+            raise ValidationError('Chỉ mở lại phiếu đã gửi, đang có thắc mắc và chưa phát lương.')
+        if self.fbi_review_round!=expected_round or str(self.fbi_employee_at or '')!=str(expected_at or ''):
+            raise ValidationError('Nhân viên vừa thay đổi phản hồi. Tải lại phiếu trước khi rà soát.')
+        if not self.fbi_approved_by or not self.fbi_submitted_by or not self.fbi_signed_document:
+            raise ValidationError('Thiếu bằng chứng phiếu đã ký. Kiểm tra hồ sơ trước khi mở lại.')
+        # The old signed values and feedback stay in audit. The next publication
+        # must follow normal calculation, submission and Director signature.
+        self._fbi_event('dispute_reopened',msg,document=self.fbi_signed_document)
+        self._fbi_store({'state':'nhap','fbi_submitted_by':False,'fbi_submitted_at':False,
+                         'fbi_approved_by':False,'fbi_approved_at':False,'fbi_digest':False,
+                         'fbi_payment_ref':False,**self._fbi_clear_publication()})
+        self._fbi_log('Kế toán đã mở lại phiếu đang thắc mắc; chữ ký và xác nhận cũ hết hiệu lực.')
+        self.action_tinh_luong()
+        self.action_fbi_submit()
+        return True
+
 class PreparedPayroll(models.TransientModel):
     _name='fbi.payroll.prepare'
     _description='Lập lương theo dữ liệu xác nhận'
@@ -506,3 +590,4 @@ class PreparedPayroll(models.TransientModel):
     def action_prepare(self):
         self.ensure_one()
         return self.env['bang_luong'].action_sinh_bang_luong_thang(self.thang,self.nam)
+# DNU_DIRECTOR_EXCLUDE_SALARY_V2

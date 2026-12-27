@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_dnu_attendance_review_admin_read,DNU review admin read,dnu.attendance.review,base.group_system,r,

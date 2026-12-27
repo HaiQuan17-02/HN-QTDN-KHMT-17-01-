@@ -1,0 +1,680 @@
+<templates xml:space="preserve">
+<t t-name="dnu_native_hr.Workspace">
+<div class="dnu-native o_action" t-att-class="this.c.director?'dnu-v5-director':this.c.admin?'dnu-v5-admin':''">
+  <aside class="dnu-n-sidebar">
+    <div class="dnu-n-brand"><span class="dnu-n-mark">☀</span><div><strong>DNU</strong><small>QUẢN TRỊ NHÂN SỰ</small></div></div>
+    <div class="dnu-n-nav">
+      <t t-foreach="this.nav.filter(n => n.id !== 'chat')" t-as="n" t-key="n.id">
+        <button type="button" t-att-class="n.id===this.page?'is-active':''" t-att-title="n.label" t-on-click="() => this.go(n.id)">
+          <span t-if="n.id === 'notifications'" class="dnu-n-nav-glyph"><span style="font-size:18px;display:inline-block;line-height:1.2;" aria-label="Notification">&#128276;</span></span>
+<span t-else="" class="dnu-n-nav-glyph" t-out="this.navGlyph(n.id)"/>
+<span t-if="n.id !== 'notifications'" class="dnu-n-nav-label" t-out="n.label"/>
+          <span t-if="n.id==='notifications' &amp;&amp; this.state.noticeCount" class="dnu-n-badge" t-out="this.state.noticeCount"/>
+        </button>
+      </t>
+    </div>
+    <div class="dnu-n-user" t-if="this.state.ctx"><i class="fa fa-user-circle"/><div><strong t-out="this.c.name"/><small t-out="this.c.role_label"/></div></div>
+  </aside>
+  <main class="dnu-n-main">
+    <header class="dnu-n-top">
+      <div><div class="dnu-n-crumb">DNU <i class="fa fa-angle-right"/> <t t-out="this.pages[this.page][0]"/></div><h1 t-out="this.pages[this.page][0]"/></div>
+      <div class="dnu-n-top-actions">
+        <button class="btn btn-outline-primary position-relative" t-on-click="() => this.go('notifications')" title="Thông báo"><span style="font-size:18px;display:inline-block;line-height:1.2;" aria-label="Notification">&#128276;</span><span t-if="this.state.noticeCount" class="dnu-n-badge" t-out="this.state.noticeCount"/></button>
+      </div>
+    </header>
+    <div t-if="this.state.error" class="alert alert-danger" role="alert"><t t-out="this.state.error"/></div>
+    <div t-if="this.state.busy" class="dnu-n-loading"><i class="fa fa-spinner fa-spin"/> Đang xử lý...</div>
+    <t t-if="this.state.ctx">
+      <t t-if="this.page==='overview'">
+        <t t-if="this.c.director &amp;&amp; this.executive?.attendance"><t t-call="dnu_native_hr.Director"/></t>
+        <t t-elif="this.isEmployeeHome"><t t-call="dnu_native_hr.EmployeeV10"/></t>
+        <t t-else=""><t t-call="dnu_native_hr.Overview"/></t>
+      </t>
+      <t t-elif="this.page==='attendance'"><t t-call="dnu_native_hr.Attendance"/></t>
+      <t t-elif="this.page==='schedule'"><t t-call="dnu_native_hr.Schedule"/></t>
+      <t t-elif="this.page==='monthly'"><t t-call="dnu_native_hr.Monthly"/></t>
+      <t t-elif="this.page==='requests'"><t t-call="dnu_native_hr.Requests"/></t>
+      <t t-elif="this.page==='camera'"><t t-if="this.c.face"><t t-call="dnu_native_hr.Camera"/></t></t>
+      <t t-elif="this.page==='payroll'"><t t-if="this.c.payroll"><t t-call="dnu_native_hr.Payroll"/></t></t>
+      <t t-elif="this.page==='personal'"><t t-if="this.c.personal"><t t-call="dnu_native_hr.Personal"/></t></t>
+      <t t-elif="this.page==='review'"><t t-if="this.c.review"><t t-call="dnu_native_hr.Review"/></t></t>
+      <t t-elif="this.page==='director'"><t t-if="this.c.director"><t t-call="dnu_native_hr.Director"/></t></t>
+      <t t-elif="this.page==='insights'"><t t-if="this.c.director"><t t-call="dnu_native_hr.Insights"/></t></t>
+      <t t-elif="this.page==='accounts'"><t t-if="this.c.admin"><t t-call="dnu_native_hr.Accounts"/></t></t>
+      <t t-elif="this.page==='history'"><t t-if="this.c.admin"><t t-call="dnu_native_hr.History"/></t></t>
+      <t t-elif="this.page==='chat'"/>
+      <t t-elif="this.page==='notifications'"><t t-call="dnu_native_hr.Notifications"/></t>
+      <t t-elif="this.page==='hr'">
+        <div class="dnu-n-panel" t-if="this.c.hr"><h2>Quản lý hồ sơ nhân sự</h2><button class="btn btn-primary" t-on-click="() => this.openNative('nhan_su.action_nhan_vien')">Mở danh sách nhân viên</button> <button class="btn btn-outline-primary" t-on-click="() => this.openNative('nhan_su.action_dashboard_nhan_su_server')">Dashboard nhân sự</button></div>
+      </t>
+    </t>
+  </main>
+  <t t-if="this.state.ctx">
+    <t t-if="this.state.aiOpen"><t t-call="dnu_native_hr.Chat"/></t>
+    <button t-else="" type="button" class="dnu-v6-ai-fab" t-on-click="this.openAI" aria-label="Mở trợ lý DNU AI"><span>✦</span><span>DNU AI</span></button>
+  </t>
+</div>
+</t>
+<!-- DNU_EMPLOYEE_V10 -->
+<t t-name="dnu_native_hr.EmployeeV10">
+  <t t-set="e" t-value="this.employeeHome"/>
+  <div class="dnu-emp10">
+    <section class="dnu-emp10-hero">
+      <div><div class="dnu-emp10-eyebrow"><span/> <t t-out="this.date(e.today)"/> <t t-if="e.person?.team"> · <t t-out="e.person.team"/></t></div>
+        <h2>Chào mừng, <t t-out="e.person?.name||this.c.name"/></h2>
+        <p>Chấm công, lịch làm việc, đơn từ và lương của bạn.</p>
+      </div>
+      <div class="dnu-emp10-actions"><button t-if="this.c.face" class="btn btn-light" t-on-click="() => this.employeeAttendance('in')" t-att-disabled="this.state.busy">Chấm công</button><button class="btn btn-outline-light" t-on-click="this.employeeRequest" t-if="this.c.own_id" t-att-disabled="this.state.busy">+ Tạo đơn</button></div>
+    </section>
+    <div t-if="!this.c.own_id" class="alert alert-warning">Tài khoản chưa liên kết với hồ sơ nhân viên.</div>
+    <div t-elif="this.state.busy" class="dnu-n-panel">Đang tải dữ liệu cá nhân...</div>
+    <t t-elif="!this.state.error">
+      <div class="dnu-emp10-heading"><h2>Tháng <t t-out="e.month.slice(5,7)+'/'+e.month.slice(0,4)"/></h2><small>Đến <t t-out="this.date(e.today)"/></small></div>
+      <div class="dnu-emp10-kpis">
+        <button t-foreach="e.cards" t-as="k" t-key="k.label" type="button" t-att-class="'dnu-emp10-kpi tone-'+k.tone" t-on-click="() => this.go(k.page)">
+          <div><small t-out="k.label"/><span t-out="k.icon"/></div><strong><t t-out="k.value"/> <em t-out="k.unit"/></strong>
+        </button>
+      </div>
+      <div class="dnu-emp10-grid">
+        <section class="dnu-n-panel dnu-emp10-today">
+          <div class="dnu-emp10-heading"><h2>Chấm công hôm nay</h2><span t-att-class="'dnu-n-pill '+(e.open?'good':e.recorded?'good':'neutral')" t-out="e.status"/></div>
+          <div class="dnu-emp10-schedule"><span>Ca được phân</span><strong t-out="e.todayPlans.length?e.todayPlans.map(r=>this.shift(r.s)).join(', '):'Chưa phân ca'"/></div>
+          <div t-foreach="e.todayRows" t-as="r" t-key="r.id" class="dnu-emp10-time-row"><div><b t-out="this.shift(r.s)"/><small t-out="this.status(r.status)"/></div><div><small>Giờ vào</small><b t-out="r.a||'—'"/></div><div><small>Giờ ra</small><b t-out="r.b||'—'"/></div><div><small>Giờ làm</small><b t-out="this.fmt(r.h)"/></div><span t-att-class="'dnu-n-pill '+(r.ok?'good':'warn')" t-out="r.ok?'Xác nhận':'Chưa xác nhận'"/></div>
+          <div t-if="!e.todayRows.length" class="dnu-emp10-empty">Chưa có bản ghi chấm công hôm nay.</div>
+          <div t-if="this.c.face" class="dnu-emp10-actions"><button class="btn btn-primary" t-on-click="() => this.employeeAttendance('in')">↦ Vào ca</button><button class="btn btn-outline-primary" t-on-click="() => this.employeeAttendance('out')">↤ Ra ca</button></div>
+          <button class="dnu-emp10-link" t-on-click="() => this.go('attendance')">Xem bảng công ngày →</button>
+        </section>
+        <section t-if="this.c.personal" class="dnu-n-panel dnu-emp10-pay">
+          <div class="dnu-emp10-heading"><h2>Lương của tôi</h2><span class="dnu-emp10-period" t-out="e.month.slice(5,7)+'/'+e.month.slice(0,4)"/></div>
+          <div t-if="this.state.emp10PayBusy" class="dnu-emp10-empty">Đang tải phiếu lương...</div>
+          <div t-elif="this.state.emp10PayError" class="dnu-emp10-empty">Chưa tải được phiếu lương. Hãy thử mở trang lương.</div>
+          <t t-elif="e.pay">
+            <small>Thực lĩnh</small><div class="dnu-emp10-amount"><strong t-out="this.state.emp10ShowPay?this.cash(e.pay.amounts?.thuc_linh):'•••••••• đ'"/><button type="button" class="btn btn-sm btn-outline-primary" t-on-click="() => this.state.emp10ShowPay=!this.state.emp10ShowPay" t-out="this.state.emp10ShowPay?'Ẩn':'Hiện'"/></div>
+            <span t-att-class="'dnu-n-pill '+this.stageColor(e.pay.stage)" t-out="this.stage(e.pay.stage)"/><small t-if="e.pay.coursework_cutoff" class="mt-2">Phiếu kiểm thử · không thanh toán</small>
+          </t>
+          <div t-else="" class="dnu-emp10-empty">Chưa có phiếu lương tháng này được gửi.</div>
+          <button class="dnu-emp10-link" t-on-click="() => this.go('personal')">Xem phiếu lương / gửi thắc mắc →</button>
+        </section>
+      </div>
+      <section class="dnu-n-panel">
+        <div class="dnu-emp10-heading"><div><h2>Lịch làm việc tuần này</h2><small>Ca được phân theo từng ngày</small></div><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.go('schedule')">Xem lịch đầy đủ</button></div>
+        <div class="dnu-emp10-week"><button t-foreach="e.week" t-as="d" t-key="d.date" type="button" t-att-class="d.today?'today':''" t-on-click="() => this.v5OpenDay(d.date)" t-att-title="this.date(d.date)"><small t-out="d.label"/><strong t-out="d.date.slice(-2)"/><span t-att-class="d.shifts.length?'assigned':'unassigned'" t-out="d.shifts.length?d.shifts.join(', '):'Chưa phân ca'"/></button></div>
+      </section>
+      <div class="dnu-emp10-grid">
+        <section class="dnu-n-panel">
+          <div class="dnu-emp10-heading"><div><h2>Giờ làm gần đây</h2><small>Giờ đã xác nhận · tối đa 7 ngày trong tháng</small></div><b t-out="this.fmt(e.days.reduce((sum,r)=>sum+r.value,0))+' giờ'"/></div>
+          <div t-if="e.days.length" class="dnu-v8-lineplot">
+            <div class="dnu-v8-yaxis"><small t-out="this.fmt(e.max)"/><small t-out="this.fmt(e.max*.75)"/><small t-out="this.fmt(e.max*.5)"/><small t-out="this.fmt(e.max*.25)"/><small>0</small></div>
+            <div class="dnu-v8-track"><div class="dnu-v8-graph">
+              <svg viewBox="0 0 1000 100" preserveAspectRatio="none" class="dnu-v8-svg" aria-hidden="true"><path t-att-d="e.line.area" class="dnu-v8-area"/><path t-att-d="e.line.path" class="dnu-v8-line" vector-effect="non-scaling-stroke"/></svg>
+              <div class="dnu-v8-hitrow"><button type="button" t-foreach="e.line.points" t-as="d" t-key="d.date" t-att-class="'dnu-v8-point '+(e.selected?.date===d.date?'chosen':'')" t-on-click="() => this.state.emp10Date=d.date" t-att-title="this.date(d.date)+' · '+this.fmt(d.value)+' giờ'" t-att-aria-label="this.date(d.date)+' · '+this.fmt(d.value)+' giờ'"><span class="dnu-v8-marker" t-att-style="'bottom:'+d.pct+'%;'"/></button></div>
+            </div><div class="dnu-v8-xaxis"><button type="button" t-foreach="e.days" t-as="d" t-key="d.date" t-att-class="e.selected?.date===d.date?'chosen':''" t-on-click="() => this.state.emp10Date=d.date" t-out="d.date.slice(-2)"/></div></div>
+          </div>
+          <div t-if="e.selected" class="dnu-emp10-selected"><div><b t-out="this.date(e.selected.date)+' · '+this.fmt(e.selected.value)+' giờ'"/><small t-out="e.selected.records?e.selected.records+' bản ghi · '+e.selected.draft+' chưa xác nhận':'Chưa có bản ghi'"/></div><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.v5OpenDay(e.selected.date)">Chi tiết</button></div>
+        </section>
+        <section class="dnu-n-panel">
+          <div class="dnu-emp10-heading"><h2>Đơn từ gần đây</h2><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.go('requests')">Xem tất cả</button></div>
+          <div t-foreach="e.recent" t-as="r" t-key="r.id" class="dnu-emp10-request"><div><b t-out="r.k"/><small t-out="this.date(r.d)+' · '+this.shift(r.s)"/></div><span t-att-class="'dnu-n-pill '+(r.state==='Đã duyệt'?'good':r.state==='Từ chối'?'bad':'warn')" t-out="r.state"/></div>
+          <div t-if="!e.recent.length" class="dnu-emp10-empty">Chưa có đơn từ trong kỳ.</div>
+          <button t-if="this.c.own_id" class="dnu-emp10-link" t-on-click="this.employeeRequest">+ Tạo đơn nghỉ phép / bổ sung công</button>
+        </section>
+      </div>
+    </t>
+  </div>
+</t>
+<t t-name="dnu_native_hr.DayFilter">
+  <div class="dnu-n-toolbar">
+    <label>Ngày <input type="date" class="form-control" t-model.proxy="this.state.day" t-on-change="this.reload"/></label>
+    <button class="btn btn-outline-secondary" t-on-click="this.setToday">Hôm nay</button>
+    <input class="form-control dnu-n-search" placeholder="Tìm tên, mã nhân viên..." t-model.proxy="this.state.search"/>
+    <select class="form-select dnu-n-select" t-model.proxy="this.state.team"><option value="">Tất cả phòng ban</option><t t-foreach="this.teams" t-as="team" t-key="team"><option t-att-value="team" t-out="team"/></t></select>
+  </div>
+</t>
+<t t-name="dnu_native_hr.MonthFilter">
+  <div class="dnu-n-toolbar">
+    <label>Kỳ báo cáo <input type="month" class="form-control" t-model.proxy="this.state.month" t-on-change="this.changeMonth"/></label>
+    <input class="form-control dnu-n-search" placeholder="Tìm tên, mã, phòng ban..." t-model.proxy="this.state.search"/>
+    <select class="form-select dnu-n-select" t-model.proxy="this.state.team"><option value="">Tất cả phòng ban</option><t t-foreach="this.teams" t-as="team" t-key="team"><option t-att-value="team" t-out="team"/></t></select>
+  </div>
+</t>
+<t t-name="dnu_native_hr.Overview">
+  <!-- DNU_MODERN_V4 -->
+  <t t-set="a" t-value="this.overviewAnalytics"/>
+  <section class="dnu-v4-welcome">
+    <div>
+      <div class="dnu-v4-eyebrow"><span class="dnu-v4-live-dot"/> <t t-out="this.c.role_label"/> · <t t-out="this.date(this.state.day)"/></div>
+      <h2><t t-if="this.c.admin">Trung tâm quản trị nhân sự</t><t t-else="">Chào mừng, <t t-out="this.c.name"/></t></h2>
+      <p><t t-if="this.c.admin"><t t-out="this.c.name"/> · Theo dõi vận hành, chất lượng chấm công và hồ sơ cần xử lý.</t><t t-else="">Nhân sự, chấm công và công việc cần xử lý trong phạm vi quyền của bạn.</t></p>
+    </div>
+    <div class="dnu-v4-welcome-actions">
+      <button t-if="this.c.face" class="btn btn-light" t-on-click="() => this.go('camera')">Chấm công</button>
+      <button class="btn btn-outline-light" t-on-click="() => this.go('requests')">Đơn từ</button>
+    </div>
+  </section>
+  <section t-if="this.c.review &amp;&amp; ['staff','chief'].includes(this.c.review_role)" class="dnu-n-panel">
+    <div class="dnu-n-section-head"><div><h2>Rà soát chấm công</h2><small>Kiểm tra công, ca thiếu, ngày có cảnh báo theo từng phòng ban.</small></div><button class="btn btn-primary" t-on-click="() => this.go('review')">Mở đối soát phòng ban</button></div>
+  </section>
+  <t t-call="dnu_native_hr.DayFilter"/>
+  <div class="dnu-v4-section-title"><div><h2>Tình hình nhân sự</h2><small t-out="a.end>=a.start?this.date(a.start)+' – '+this.date(a.end):'Kỳ chưa bắt đầu'"/></div><span>Ngày chọn: <t t-out="this.date(this.state.day)"/></span></div>
+  <div class="dnu-v4-kpis">
+    <div t-foreach="a.cards" t-as="k" t-key="k.label" t-att-class="'dnu-v4-kpi tone-'+k.tone">
+      <div class="dnu-v4-kpi-head"><small t-out="k.label"/><span class="dnu-v4-kpi-glyph" t-out="k.glyph"/></div>
+      <strong t-out="this.fmt(k.value)"/><small class="dnu-v4-kpi-sub" t-out="k.sub"/>
+    </div>
+  </div>
+  <t t-if="this.c.admin"><t t-call="dnu_native_hr.EliteAdmin"/></t>
+  <t t-else=""><div class="dnu-v4-layout">
+    <section class="dnu-n-panel dnu-v4-chart-panel dnu-v4-wide">
+      <div class="dnu-v4-chart-head"><div><h2>Xu hướng giờ làm trong tháng</h2><small>Giờ ghi nhận theo ngày · không cộng giờ của bản ghi đã hủy</small></div><div class="dnu-v4-chart-total"><b t-out="this.fmt(a.hours+a.draftHours)"/><small>giờ ghi nhận</small></div></div>
+      <div class="dnu-v4-chart-legend"><span><i class="dnu-v4-dot teal"/>Đã xác nhận</span><span><i class="dnu-v4-dot gold"/>Chưa xác nhận</span></div>
+      <div t-if="a.bars.length" class="dnu-v4-column-chart">
+        <div class="dnu-v4-axis"><small t-out="this.fmt(a.maxHours)"/><small t-out="this.fmt(a.maxHours*0.75)"/><small t-out="this.fmt(a.maxHours*0.5)"/><small t-out="this.fmt(a.maxHours*0.25)"/><small>0</small></div>
+        <div class="dnu-v4-columns">
+          <div t-foreach="a.bars" t-as="b" t-key="b.date" class="dnu-v4-column">
+            <div class="dnu-v4-stack" t-att-title="this.date(b.date)+' · Xác nhận '+this.fmt(b.confirmed)+' giờ · Chưa xác nhận '+this.fmt(b.draft)+' giờ'">
+              <div class="dnu-v4-stack-draft" t-att-style="'height:'+b.dHeight+'%'"/><div class="dnu-v4-stack-confirmed" t-att-style="'height:'+b.cHeight+'%'"/>
+            </div><small t-out="b.label"/>
+          </div>
+        </div>
+      </div>
+      <div t-else="" class="dnu-v4-empty">Chưa có ngày làm việc trong kỳ chọn.</div>
+      <div class="dnu-v4-chart-foot"><span><b t-out="this.fmt(a.credits)"/> công xác nhận</span><span><b t-out="this.fmt(a.overtime)"/> giờ tăng ca xác nhận</span><span><b t-out="this.fmt(a.rows)"/> bản ghi</span></div>
+    </section>
+    <section class="dnu-n-panel dnu-v4-chart-panel">
+      <div class="dnu-v4-chart-head"><div><h2>Đối soát công</h2><small>Trạng thái bản ghi trong kỳ</small></div></div>
+      <div class="dnu-v4-donut-wrap">
+        <div class="dnu-v4-donut" t-att-style="'background:'+a.donut.background"><div><strong t-out="a.donut.pct+'%'"/><small>đã xác nhận</small></div></div>
+        <div class="dnu-v4-donut-legend"><div><i class="dnu-v4-dot teal"/><span>Đã xác nhận</span><b t-out="this.fmt(a.donut.confirmed)"/></div><div><i class="dnu-v4-dot gold"/><span>Chưa xác nhận</span><b t-out="this.fmt(a.donut.draft)"/></div><div class="dnu-v4-legend-total"><span>Tổng bản ghi</span><b t-out="this.fmt(a.donut.total)"/></div></div>
+      </div>
+      <div class="dnu-v4-chart-foot"><button class="btn btn-outline-primary" t-on-click="() => this.go('monthly')">Xem tổng hợp tháng</button></div>
+    </section>
+    <section class="dnu-n-panel dnu-v4-chart-panel">
+      <div class="dnu-v4-chart-head"><div><h2>Cơ cấu nhân sự</h2><small>Nhân viên đang làm việc theo phòng ban</small></div><b class="dnu-v4-chart-total" t-out="this.fmt(a.active)"/></div>
+      <div class="dnu-v4-rank-list">
+        <div t-foreach="a.department" t-as="d" t-key="d.label" class="dnu-v4-rank"><div><span t-out="d.label"/><b t-out="this.fmt(d.value)"/></div><div class="dnu-v4-track"><span t-att-style="'width:'+d.pct+'%;background:'+d.color"/></div></div>
+        <div t-if="!a.department.length" class="dnu-v4-empty">Không có nhân viên phù hợp.</div>
+      </div>
+    </section>
+    <section class="dnu-n-panel dnu-v4-chart-panel">
+      <div class="dnu-v4-chart-head"><div><h2>Giờ công theo phòng ban</h2><small>Chỉ tính giờ đã xác nhận trong kỳ</small></div></div>
+      <div class="dnu-v4-rank-list">
+        <div t-foreach="a.departmentHours" t-as="d" t-key="d.label" class="dnu-v4-rank"><div><span t-out="d.label"/><b t-out="this.fmt(d.value)+' h'"/></div><div class="dnu-v4-track"><span t-att-style="'width:'+d.pct+'%;background:'+d.color"/></div></div>
+        <div t-if="!a.departmentHours.length" class="dnu-v4-empty">Chưa có giờ công xác nhận.</div>
+      </div>
+    </section>
+    <section class="dnu-n-panel dnu-v4-chart-panel">
+      <div class="dnu-v4-chart-head"><div><h2>Phân bố ca làm</h2><small>Số bản ghi công theo ca</small></div></div>
+      <div class="dnu-v4-rank-list">
+        <div t-foreach="a.shifts" t-as="d" t-key="d.label" class="dnu-v4-rank"><div><span t-out="d.label"/><b t-out="this.fmt(d.value)"/></div><div class="dnu-v4-track"><span t-att-style="'width:'+d.pct+'%;background:'+d.color"/></div></div>
+        <div t-if="!a.shifts.length" class="dnu-v4-empty">Chưa có bản ghi ca trong kỳ.</div>
+      </div>
+      <div class="dnu-v4-chart-foot"><span>Đã phân ca ngày chọn: <b t-out="this.fmt(a.planned)"/></span><span>Đã phân ca, chưa ghi giờ vào: <b t-out="this.fmt(a.unrecorded)"/></span></div>
+    </section>
+    <section class="dnu-n-panel dnu-v4-chart-panel">
+      <div class="dnu-v4-chart-head"><div><h2>Đơn từ theo trạng thái</h2><small>Các đơn nhìn thấy trong kỳ đang chọn</small></div><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.go('requests')">Xem đơn</button></div>
+      <div class="dnu-v4-rank-list">
+        <div t-foreach="a.ticketStatus" t-as="d" t-key="d.label" class="dnu-v4-rank"><div><span t-out="d.label"/><b t-out="this.fmt(d.value)"/></div><div class="dnu-v4-track"><span t-att-style="'width:'+d.pct+'%;background:'+d.color"/></div></div>
+        <div t-if="!a.ticketStatus.length" class="dnu-v4-empty">Không có đơn phù hợp trong kỳ.</div>
+      </div>
+    </section>
+  </div>
+  </t>
+  <t t-if="this.c.payroll">
+    <div class="dnu-v4-section-title"><div><h2>Quỹ lương và tiến độ duyệt</h2><small>Kỳ tháng <t t-out="a.month"/> · số liệu phiếu đã lưu</small></div><button class="btn btn-outline-primary" t-on-click="this.openOverviewPayroll">Mở bảng lương</button></div>
+    <div t-if="this.state.overviewPayBusy" class="dnu-n-panel dnu-v4-empty">Đang tải thống kê lương…</div>
+    <div t-elif="this.state.overviewPayError" class="dnu-n-panel dnu-v4-empty">Chưa tải được thống kê lương. Mở bảng lương để kiểm tra.</div>
+    <t t-elif="this.overviewPayAnalytics">
+      <t t-set="paydash" t-value="this.overviewPayAnalytics"/>
+      <t t-call="dnu_native_hr.ModernPayrollCharts"/>
+      <div t-if="this.state.overviewPay.coursework_cutoff" class="dnu-v9-period">Kỳ kiểm thử · không dùng làm chứng từ thanh toán</div>
+    </t>
+  </t>
+  <div class="dnu-v4-section-title"><h2>Truy cập nhanh</h2></div>
+  <div class="dnu-n-panel dnu-v4-shortcuts">
+    <button t-if="this.c.hr" t-on-click="() => this.go('hr')"><span>♙</span> Hồ sơ nhân viên</button>
+    <button t-if="this.c.hr" t-on-click="() => this.openNative('nhan_su.action_dashboard_nhan_su_server')"><span>▥</span> Dashboard nhân sự</button>
+    <button t-on-click="() => this.go('schedule')"><span>▤</span> Lịch phân ca</button>
+    <button t-on-click="() => this.go('monthly')"><span>▦</span> Tổng hợp công</button>
+    <button t-if="this.c.review" t-on-click="() => this.go('review')"><span>✓</span> Đối soát công</button>
+    <button t-if="this.c.payroll" t-on-click="this.openOverviewPayroll"><span>₫</span> Bảng lương</button>
+    <button t-if="this.c.personal" t-on-click="() => this.go('personal')"><span>≡</span> Lương của tôi</button>
+    <button t-on-click="() => this.go('chat')"><span>✦</span> DNU AI</button>
+  </div>
+  <section class="dnu-n-panel"><div class="dnu-n-section-head"><h2>Hoạt động trong ngày</h2><button class="btn btn-outline-primary" t-on-click="() => this.go('attendance')">Xem bảng công</button></div><t t-call="dnu_native_hr.AttendanceTable"/></section>
+</t>
+<t t-name="dnu_native_hr.ModernPayrollCharts">
+  <div class="dnu-v4-money-grid">
+    <div><small>Phiếu đã lập</small><strong t-out="paydash.slips+' / '+paydash.employees"/></div>
+    <div><small>Chờ Giám đốc ký · <t t-out="paydash.waiting"/> phiếu</small><strong t-out="this.cash(paydash.waitingMoney)"/></div>
+    <div><small>Đã ký, chưa ghi nhận phát lương</small><strong t-out="this.cash(paydash.signedMoney)"/></div>
+    <div><small>Đã ghi nhận phát lương</small><strong t-out="this.cash(paydash.paidMoney)"/></div>
+  </div>
+  <div class="dnu-v4-layout">
+    <section class="dnu-n-panel dnu-v4-chart-panel"><div class="dnu-v4-chart-head"><div><h2>Tiến độ bảng lương</h2><small>Số phiếu đã lưu theo trạng thái</small></div></div><div class="dnu-v4-rank-list"><div t-foreach="paydash.stages" t-as="d" t-key="d.label" class="dnu-v4-rank"><div><span t-out="d.label"/><b t-out="this.fmt(d.value)"/></div><div class="dnu-v4-track"><span t-att-style="'width:'+d.pct+'%;background:'+d.color"/></div></div><div t-if="!paydash.stages.length" class="dnu-v4-empty">Chưa có phiếu lương đã lưu.</div></div></section>
+    <section class="dnu-n-panel dnu-v4-chart-panel"><div class="dnu-v4-chart-head"><div><h2>Quỹ lương theo phòng ban</h2><small>Thực lĩnh đã ký hoặc đã ghi nhận phát lương</small></div></div><div class="dnu-v4-rank-list"><div t-foreach="paydash.department" t-as="d" t-key="d.label" class="dnu-v4-rank"><div><span t-out="d.label"/><b t-out="this.cash(d.value)"/></div><div class="dnu-v4-track"><span t-att-style="'width:'+d.pct+'%;background:'+d.color"/></div></div><div t-if="!paydash.department.length" class="dnu-v4-empty">Chưa có phiếu đã ký.</div></div></section>
+  </div>
+</t>
+
+<t t-name="dnu_native_hr.Attendance">
+ <t t-call="dnu_native_hr.DayFilter"/>
+ <t t-call="dnu_native_hr.AttendanceQuickV6"/>
+ <section class="dnu-n-panel">
+   <div class="dnu-n-section-head"><h2>Bản ghi công · <t t-out="this.attendanceRows.length"/></h2><div class="dnu-n-actions">
+    <select class="form-select" t-model.proxy="this.state.filter"><option value="">Mọi trạng thái</option><option value="confirmed">Đã xác nhận</option><option value="pending_confirm">Đủ giờ vào/ra, chưa xác nhận</option><option value="unconfirmed">Chưa xác nhận</option><option value="open_shift">Có giờ vào, chưa ra</option><option value="exceptions">Cần kiểm tra</option><option value="dung_gio">Đúng giờ</option><option value="di_muon">Đi muộn</option><option value="thieu_cong">Thiếu công</option><option value="ve_som">Về sớm</option></select>
+    <button class="btn btn-outline-primary" t-on-click="this.exportCsv"><i class="fa fa-download"/> CSV</button></div>
+   </div><t t-call="dnu_native_hr.AttendanceTable"/>
+ </section>
+</t>
+<t t-name="dnu_native_hr.AttendanceTable">
+<div class="dnu-n-table-wrap"><table class="table dnu-n-table">
+<thead><tr><th>Nhân viên</th><th>Ca</th><th>Vào</th><th>Ra</th><th>Giờ</th><th>Trạng thái</th><th>Xác nhận</th></tr></thead><tbody>
+<t t-foreach="this.attendanceRows" t-as="r" t-key="r.id">
+<tr><td><b t-out="this.person(r.e).name"/><small t-out="this.person(r.e).team"/></td><td t-out="this.shift(r.s)"/><td t-out="r.a||'—'"/><td t-out="r.b||'—'"/><td t-out="this.fmt(r.h)"/><td><span t-att-class="'dnu-n-pill '+(r.status==='di_muon'||r.status==='thieu_cong'?'warn':'neutral')" t-out="this.status(r.status)"/></td>
+<td><span t-if="r.ok" class="dnu-n-pill good">Đã xác nhận</span><button t-elif="this.canConfirm(r)" class="btn btn-sm btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.decide(r,'confirm')">Xác nhận</button><span t-else="" class="dnu-n-pill neutral">Nháp</span><a t-if="r.proof &amp;&amp; r.proof[0]" t-att-href="'/web/content/'+r.proof[0]" target="_blank" rel="noopener" class="ms-2">Minh chứng</a></td>
+</tr></t><tr t-if="!this.attendanceRows.length"><td colspan="7" class="dnu-n-empty">Chưa có bản ghi công phù hợp.</td></tr></tbody></table></div>
+</t>
+<t t-name="dnu_native_hr.Monthly">
+<t t-call="dnu_native_hr.DayFilter"/>
+<section class="dnu-n-panel"><div class="dnu-n-section-head"><h2>Tháng <t t-out="this.state.day.slice(0,7)"/></h2><button class="btn btn-outline-primary" t-on-click="this.exportCsv"><i class="fa fa-download"/> CSV</button></div>
+<div class="dnu-n-table-wrap"><table class="table dnu-n-table"><thead><tr><th>Nhân viên</th><th>Phòng ban</th><th>Công xác nhận</th><th>Giờ xác nhận</th><th>Ca nháp</th><th>Đi muộn</th></tr></thead><tbody>
+<tr t-foreach="this.monthPeople" t-as="r" t-key="r.id"><td><b t-out="r.name"/><small t-out="r.code"/></td><td t-out="r.team"/><td t-out="this.fmt(r.credit)"/><td t-out="this.fmt(r.hours)"/><td t-out="r.draft"/><td t-out="r.late"/></tr>
+<tr t-if="!this.monthPeople.length"><td colspan="6" class="dnu-n-empty">Không có nhân viên.</td></tr></tbody></table></div></section>
+</t>
+<t t-name="dnu_native_hr.Schedule">
+  <t t-call="dnu_native_hr.DayFilter"/>
+  <div class="dnu-n-toolbar dnu-v6-week-controls"><button class="btn btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.weekMove(-1)">‹ Tuần trước</button><b t-out="this.date(this.weekDays[0])+' – '+this.date(this.weekDays[6])"/><button class="btn btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.weekMove(1)">Tuần sau ›</button></div>
+  <t t-set="stats" t-value="this.scheduleWeekStats"/>
+  <div class="dnu-v6-schedule-summary">
+    <div><small>Nhân viên hiển thị</small><strong t-out="stats.people"/></div>
+    <div><small>Ô đã phân ca</small><strong t-out="stats.assigned"/></div>
+    <div><small>Ô được phép chỉnh</small><strong t-out="stats.editable"/></div>
+    <div><small>Ô trống có thể phân ca</small><strong t-out="stats.unassigned"/></div>
+  </div>
+  <section class="dnu-n-panel dnu-v6-schedule-panel">
+    <div class="dnu-n-section-head"><div><h2>Lịch phân ca trực tiếp</h2><small>Chọn ca tại ô nhân viên và ngày tương ứng. Lưu ngay qua Odoo; đổi hoặc bỏ ca cần xác nhận.</small></div><span class="dnu-n-pill good">Chỉ chỉnh ngày từ hôm nay</span></div>
+    <div class="dnu-v6-schedule-legend"><span class="shift-hanh_chinh">Hành chính</span><span class="shift-sang">Ca sáng</span><span class="shift-chieu">Ca chiều</span><span class="shift-toi">Ca tối</span><span class="shift-locked">Khóa / chỉ xem</span></div>
+    <div class="dnu-n-table-wrap dnu-v6-schedule-scroll"><table class="table dnu-n-table dnu-n-schedule dnu-v6-schedule">
+      <thead><tr><th>Nhân viên</th><th t-foreach="this.weekDays" t-as="d" t-key="d" t-att-class="d===this.c.today?'is-today':''"><b t-out="this.date(d)"/><small t-if="d===this.c.today">Hôm nay</small></th></tr></thead>
+      <tbody><tr t-foreach="this.scheduleGrid" t-as="p" t-key="p.id"><td><b t-out="p.name"/><small t-out="p.team"/></td>
+        <td t-foreach="p.cells" t-as="cell" t-key="cell.day" t-att-class="cell.day===this.c.today?'is-today':''">
+          <t t-if="cell.editable"><select t-att-class="'form-select dnu-v6-shift-select shift-'+(cell.current||'empty')" t-att-disabled="this.state.busy" t-att-aria-label="p.name+' · '+this.date(cell.day)+' · chọn ca'" t-att-title="p.name+' · '+this.date(cell.day)" t-on-change="ev => this.changeScheduleCell(p.id,cell.day,ev)">
+            <option value="" t-att-selected="!cell.current" t-out="cell.current?'Bỏ phân ca':'Chọn ca'"/>
+            <option t-foreach="this.shifts" t-as="s" t-key="s[0]" t-att-value="s[0]" t-att-selected="cell.current===s[0]" t-out="s[1]"/>
+          </select></t>
+          <div t-else="" class="dnu-v6-shift-read" t-att-title="cell.reason"><span t-att-class="'dnu-v6-shift-pill shift-'+(cell.current||'locked')" t-out="cell.current?this.shift(cell.current):'—'"/><small t-if="cell.day>=this.c.today" t-out="cell.reason"/></div>
+        </td>
+      </tr><tr t-if="!this.scheduleGrid.length"><td colspan="8" class="dnu-n-empty">Không có nhân viên phù hợp.</td></tr></tbody>
+    </table></div>
+  </section>
+</t>
+<t t-name="dnu_native_hr.Requests">
+<section class="dnu-n-panel"><div class="dnu-n-section-head"><h2>Đơn đã gửi / chờ duyệt</h2><button t-if="this.c.own_id" class="btn btn-primary" t-on-click="this.startRequest"><i class="fa fa-plus"/> Tạo đơn</button></div>
+<t t-if="this.state.requestForm"><div class="dnu-n-subpanel"><h3>Lập đơn cho bản thân</h3><p t-if="this.data.approver">Người duyệt: <b t-out="this.data.approver"/></p><div class="dnu-n-form-grid">
+<label>Ngày<input type="date" class="form-control" t-model.proxy="this.state.form.day"/></label><label>Ca<select class="form-select" t-model.proxy="this.state.form.shift"><option t-foreach="this.shifts" t-as="s" t-key="s[0]" t-att-value="s[0]" t-out="s[1]"/></select></label><label>Loại đơn<select class="form-select" t-model.proxy="this.state.form.kind"><option>Nghỉ phép</option><option>Bổ sung công</option></select></label>
+<t t-if="this.state.form.kind==='Bổ sung công'"><label>Giờ vào<input type="time" class="form-control" t-model.proxy="this.state.form.start"/></label><label>Giờ ra<input type="time" class="form-control" t-model.proxy="this.state.form.end"/></label></t></div>
+<label class="w-100 mt-2">Lý do<textarea class="form-control" rows="2" maxlength="500" t-model.proxy="this.state.form.note"/></label><div class="dnu-n-actions mt-2"><button class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="this.sendRequest">Gửi đơn</button><button class="btn btn-outline-secondary" t-on-click="this.closeRequest">Hủy</button></div></div></t>
+<t t-call="dnu_native_hr.DayFilter"/>
+<div class="dnu-n-table-wrap"><table class="table dnu-n-table"><thead><tr><th>Nhân viên</th><th>Ngày / ca</th><th>Loại đơn</th><th>Lý do</th><th>Người duyệt</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+<tr t-foreach="this.tickets" t-as="r" t-key="r.id"><td t-out="r.employee_name||this.person(r.e).name"/><td><t t-out="this.date(r.d)"/><small t-out="this.shift(r.s)"/></td><td t-out="r.k"/><td class="dnu-n-wrap" t-out="r.n"/><td><t t-out="r.by||r.approver||'—'"/><small t-if="r.hr_by" t-out="'Nhân sự đã duyệt: '+r.hr_by"/></td><td><span t-att-class="'dnu-n-pill '+(r.state==='Đã duyệt'?'good':r.state==='Từ chối'?'bad':'warn')" t-out="r.stage_label||r.state"/></td><td><div t-if="r.can_review" class="dnu-n-actions"><button class="btn btn-sm btn-success" t-att-disabled="this.state.busy" t-on-click="() => this.decide(r,'approve')">Duyệt</button><button class="btn btn-sm btn-outline-danger" t-att-disabled="this.state.busy" t-on-click="() => this.decide(r,'reject')">Từ chối</button></div></td></tr>
+<tr t-if="!this.tickets.length"><td colspan="7" class="dnu-n-empty">Không có đơn phù hợp.</td></tr></tbody></table></div></section>
+</t>
+<t t-name="dnu_native_hr.Camera">
+<div class="dnu-n-pair">
+<section class="dnu-n-panel"><h2>Camera xác minh</h2>
+<div class="dnu-n-camera"><video t-ref="this.video" autoplay="" playsinline="" muted=""/><img t-if="this.state.photo" t-att-src="'data:image/jpeg;base64,'+this.state.photo" alt="Ảnh vừa chụp"/><span t-if="!this.state.cameraReady &amp;&amp; !this.state.photo"><i class="fa fa-camera"/> Bật camera để xác minh</span></div>
+<div class="dnu-n-actions mt-3"><button class="btn btn-primary" t-on-click="this.startCamera"><i class="fa fa-video-camera"/> Mở camera</button><button class="btn btn-outline-primary" t-att-disabled="!this.state.cameraReady" t-on-click="this.capture">Chụp ảnh</button><button class="btn btn-outline-secondary" t-on-click="this.stopCamera">Dừng</button></div>
+<p class="text-muted mt-2">Chỉ ghi công sau khi máy chủ Odoo xác minh khuôn mặt thành công.</p></section>
+<section class="dnu-n-panel"><h2>Chấm công / đăng ký khuôn mặt</h2><p><b t-out="this.data.name"/> <span t-if="this.data.self" t-att-class="'dnu-n-pill '+(this.data.registered?'good':'warn')" t-out="this.data.registered?'Đã đăng ký':'Chưa đăng ký'"/></p>
+<label class="w-100">Thao tác<select class="form-select" t-model.proxy="this.state.faceOp" t-on-change="this.faceSelectionChanged">
+<option t-if="this.data.self &amp;&amp; this.data.registered" value="verify">Xác minh vào/ra ca</option>
+<option t-if="this.data.self &amp;&amp; !this.data.registered" value="enroll_self">Tự đăng ký bằng mã</option>
+<option t-if="this.data.self &amp;&amp; this.data.registered" value="remove_self">Xóa mẫu của tôi</option>
+<t t-if="this.data.admin"><option value="enroll">Đăng ký / thay mẫu cho nhân viên</option><option value="issue_code">Cấp mã đăng ký</option><option value="remove_admin">Xóa mẫu nhân viên</option></t></select></label>
+<t t-if="['enroll','issue_code','remove_admin'].includes(this.state.faceOp)">
+<label class="w-100 mt-2">Tìm nhân viên<input class="form-control" t-model.proxy="this.state.faceSearch" placeholder="Nhập tên hoặc mã"/></label><label class="w-100 mt-2">Chọn nhân viên<select class="form-select" t-model.proxy="this.state.faceEmployee" t-on-change="this.faceSelectionChanged"><option value="">Chọn nhân viên</option><option t-foreach="this.facePeople" t-as="p" t-key="p.id" t-att-value="this.str(p.id)" t-out="p.name+' · '+p.code"/></select></label>
+</t>
+<t t-if="this.state.faceOp==='verify'"><label class="w-100 mt-2">Vào / ra<select class="form-select" t-model.proxy="this.state.faceAction"><option value="in">Vào ca</option><option value="out">Ra ca</option></select></label><label class="w-100 mt-2">Ca<select class="form-select" t-model.proxy="this.state.faceShift"><option t-foreach="this.shifts" t-as="s" t-key="s[0]" t-att-value="s[0]" t-out="s[1]"/></select></label></t>
+<label t-if="this.state.faceOp==='enroll_self'" class="w-100 mt-2">Mã đăng ký (12 ký tự)<input class="form-control" t-model.proxy="this.state.faceCode" maxlength="12" autocomplete="off"/></label>
+<label t-if="['enroll','enroll_self'].includes(this.state.faceOp)" class="mt-3 d-block"><input type="checkbox" t-model.proxy="this.state.consent"/> Tôi xác nhận sự đồng ý lưu mẫu khuôn mặt mã hóa.</label>
+<label t-if="this.state.faceOp==='enroll'" class="mt-2 d-block"><input type="checkbox" t-model.proxy="this.state.replace"/> Cho phép thay thế mẫu cũ.</label>
+<button class="btn btn-primary mt-3 w-100" t-att-disabled="this.state.busy" t-on-click="this.faceDo">Thực hiện</button><div t-if="this.state.faceResult" class="alert alert-success mt-3" t-out="this.state.faceResult"/>
+</section></div>
+</t>
+<t t-name="dnu_native_hr.Payroll">
+<t t-call="dnu_native_hr.MonthFilter"/>
+<div t-if="this.data.coursework_cutoff" class="dnu-v9-period">Kỳ kiểm thử · dữ liệu lương đến <t t-out="this.date(this.data.coursework_cutoff)"/></div>
+<div class="dnu-n-kpis"><t t-foreach="this.payrollStats" t-as="k" t-key="k.label"><div t-att-class="'dnu-n-kpi '+k.tone"><div><small t-out="k.label"/><strong t-out="k.value"/></div><span><i class="fa fa-money"/></span></div></t></div>
+<t t-if="this.c.admin || this.c.director"><t t-call="dnu_native_hr.ElitePayroll"/></t><t t-else=""><details class="dnu-n-panel dnu-v4-pay-details"><summary>Phân tích quỹ lương trong kỳ</summary><t t-set="paydash" t-value="this.payrollAnalytics"/><t t-call="dnu_native_hr.ModernPayrollCharts"/></details></t>
+<t t-call="dnu_native_hr.PayrollQuickV6"/>
+<div class="dnu-n-workflow"><span>Đối soát công</span><i class="fa fa-angle-right"/><span>Kế toán trình</span><i class="fa fa-angle-right"/><span>Giám đốc ký</span><i class="fa fa-angle-right"/><span>Gửi nhân viên</span><i class="fa fa-angle-right"/><span>Đối chiếu</span><i class="fa fa-angle-right"/><span>Ghi nhận thanh toán</span></div>
+<section class="dnu-n-panel">
+<div class="dnu-n-section-head"><h2>Bảng lương · <t t-out="this.payrollRows.length"/></h2><div class="dnu-n-actions">
+<select class="form-select" t-model.proxy="this.state.filter"><option value="">Tất cả</option><option value="none">Chưa lập phiếu</option><option value="review">Cần đối soát</option><option value="issue">Có thắc mắc / rà soát</option><option value="draft">Nháp</option><option value="waiting">Chờ Giám đốc</option><option value="approved">Đã ký</option><option value="published">Đã gửi</option><option value="acknowledged">Đã đối chiếu</option><option value="paid">Đã phát lương</option></select><button class="btn btn-outline-primary" t-on-click="this.exportCsv"><i class="fa fa-download"/> CSV</button></div></div>
+<div t-if="this.data.role==='accountant'" class="dnu-n-actions mb-3"><button class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.payrollDo('calculate_all',true)">Tính lương hàng loạt</button><button class="btn btn-outline-primary" t-att-disabled="this.state.busy||!this.data.period_closed" t-on-click="() => this.payrollDo('submit_all',true)">Trình phiếu hợp lệ</button><button class="btn btn-outline-primary" t-att-disabled="this.state.busy||!this.data.period_closed" t-on-click="() => this.payrollDo('publish_all',true)">Gửi phiếu đã ký</button><button class="btn btn-outline-secondary" t-on-click="() => this.openNative('cham_cong_tinh_luong.action_cau_hinh_luong')">Cấu hình lương</button></div>
+<div class="dnu-n-table-wrap"><table class="table dnu-n-table"><thead><tr><th>Nhân viên</th><th>Phòng ban</th><th>Công xác nhận / chuẩn</th><th>Lương cơ bản</th><th>Thực lĩnh</th><th>Trạng thái</th><th/></tr></thead><tbody>
+<tr t-foreach="this.payrollRows" t-as="r" t-key="r.id" t-att-class="r.stored?.stage==='disputed'?'dnu-n-issue-row':''"><td><b t-out="r.name"/><small t-out="r.code"/></td><td t-out="r.department"/><td t-out="this.fmt(r.actual)+' / '+this.fmt(r.standard)"/><td t-out="this.cash(r.configured_base)"/><td><b t-out="this.cash(r.stored?.thuc_linh??r.preview?.thuc_linh)"/><small t-out="r.stored?'Phiếu lưu':'Tạm tính'"/></td><td><span t-att-class="'dnu-n-pill '+this.stageColor(r.stored?.stage)" t-out="this.stage(r.stored?.stage||'none')"/><small t-if="r.review" class="text-warning">Cần đối soát</small></td><td><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.select(r)">Chi tiết</button></td></tr>
+<tr t-if="!this.payrollRows.length"><td colspan="7" class="dnu-n-empty">Không có phiếu phù hợp.</td></tr></tbody></table></div></section>
+<t t-if="this.selected"><section class="dnu-n-panel dnu-n-detail">
+<div class="dnu-n-section-head"><div><h2 t-out="this.selected.name"/><small t-out="this.selected.department+' · '+this.data.month"/></div><button class="btn btn-outline-secondary" t-on-click="this.closeDetail">Đóng ×</button></div>
+<div class="dnu-n-metrics"><div><small>Ca đã phân</small><strong t-out="this.fmt(this.selected.planned)"/></div><div><small>Công xác nhận</small><strong t-out="this.fmt(this.selected.actual)"/></div><div><small>Công chuẩn</small><strong t-out="this.fmt(this.selected.standard)"/></div><div><small>Phiếu</small><strong t-out="this.stage(this.selectedStage)"/></div></div>
+<div t-if="this.selected.warnings?.length" class="alert alert-warning mt-3"><div t-foreach="this.selected.warnings" t-as="w" t-key="w_index" t-out="w"/></div>
+<h3>Chi tiết phiếu lương</h3><div class="dnu-n-metrics"><div t-foreach="this.moneyFields" t-as="f" t-key="f[0]"><small t-out="f[1]"/><strong t-out="this.cash((this.selected.stored||this.selected.preview||{})[f[0]])"/></div></div>
+<div t-if="this.selected.stored" class="dnu-n-audit mt-3"><span>Kế toán trình: <b t-out="this.selected.stored.submitted||'—'"/></span> · <span>Giám đốc: <b t-out="this.selected.stored.approved||'—'"/></span> · <span>Gửi nhân viên: <b t-out="this.selected.stored.published_at||'—'"/></span> · <span>Chứng từ: <b t-out="this.selected.stored.payment_ref||'—'"/></span></div>
+<div t-if="this.selected.stored?.feedback?.length" class="dnu-n-subpanel mt-3"><h3>Lịch sử phản hồi</h3><div t-foreach="this.selected.stored.feedback" t-as="f" t-key="f_index" class="dnu-n-event"><b t-out="f.user||'—'"/><small t-out="f.at"/> <p t-out="f.text"/></div></div>
+<label t-if="this.selectedStage==='disputed' &amp;&amp; this.data.role==='accountant'" class="w-100 mt-3">Nội dung trả lời<textarea class="form-control" t-model.proxy="this.state.message" maxlength="2000"/></label>
+<label t-if="this.selectedStage==='acknowledged' &amp;&amp; this.data.role==='accountant'" class="w-100 mt-3">Mã chứng từ<input class="form-control" t-model.proxy="this.state.ref" maxlength="200"/></label>
+<div class="dnu-n-actions mt-3"><button t-foreach="this.payrollButtons" t-as="b" t-key="b[0]" t-att-class="b[0]==='return'?'btn btn-outline-danger':'btn btn-primary'" t-att-disabled="this.state.busy" t-on-click="() => this.payrollDo(b[0])" t-out="b[1]"/><span t-if="!this.payrollButtons.length" class="text-muted">Không có thao tác phù hợp ở trạng thái này.</span><button class="btn btn-outline-secondary" t-on-click="this.printPage">In / lưu PDF</button></div>
+<div t-if="this.data.role==='accountant' &amp;&amp; this.selectedStage==='disputed'" class="dnu-n-subpanel mt-3"><h3>Rà soát và trình lại</h3><textarea class="form-control" placeholder="Lý do mở lại phiếu; cần ký lại sau khi sửa" t-model.proxy="this.state.note"/><button class="btn btn-outline-primary mt-2" t-att-disabled="this.state.busy" t-on-click="this.reopenDispute">Mở lại để tính và trình ký</button></div>
+<h3 class="mt-4">Đối soát công từng ngày</h3><div class="dnu-n-legend"><span class="dnu-n-pill good">Đủ công</span><span class="dnu-n-pill warn">Thiếu công / đối soát</span><span class="dnu-n-pill bad">Chưa có công</span><span class="dnu-n-pill neutral">Không lịch / chưa đến ngày</span></div>
+<div class="dnu-n-calendar"><b t-foreach="['T2','T3','T4','T5','T6','T7','CN']" t-as="x" t-key="x" t-out="x"/>
+<t t-foreach="this.calendar" t-as="day" t-key="day.date"><div t-if="day.pad"/><button t-else="" t-att-class="'dnu-n-day '+(day.color||'off')+(this.state.selectedDay===day.date?' selected':'')" t-on-click="() => this.state.selectedDay=this.state.selectedDay===day.date?'':day.date"><b t-out="day.date.slice(-2)"/><small t-out="day.calendar_label"/><span t-out="this.fmt(day.credit)+' công'"/></button></t></div>
+<t t-call="dnu_native_hr.PayDays"/>
+</section></t>
+</t>
+<t t-name="dnu_native_hr.PayDays">
+<div class="dnu-n-table-wrap mt-3"><table class="table dnu-n-table"><thead><tr><th>Ngày</th><th>Ca</th><th>Vào / ra</th><th>Công</th><th>Trạng thái</th></tr></thead><tbody>
+<tr t-foreach="this.selectedDays" t-as="d" t-key="d.date"><td t-out="this.date(d.date)"/><td t-out="d.plans?.join(', ')||'—'"/><td><div t-foreach="d.records||[]" t-as="r" t-key="r_index" t-out="(r.in||'—')+' / '+(r.out||'—')"/></td><td t-out="this.fmt(d.credit)"/><td><span t-att-class="'dnu-n-pill '+(d.color==='green'?'good':d.color==='red'?'bad':d.color==='yellow'?'warn':'neutral')" t-out="d.calendar_label"/><small t-out="d.flags?.join(' · ')"/></td></tr></tbody></table></div>
+</t>
+<t t-name="dnu_native_hr.Personal">
+<section class="dnu-n-panel"><div class="dnu-n-section-head"><h2>Phiếu lương đã gửi cho bạn</h2><span>Chỉ tài khoản được nhận phiếu có quyền xem và phản hồi.</span></div><div class="dnu-n-table-wrap"><table class="table dnu-n-table"><thead><tr><th>Kỳ</th><th>Thực lĩnh</th><th>Giám đốc ký</th><th>Tiến độ</th><th/></tr></thead><tbody><tr t-foreach="this.personalRows" t-as="r" t-key="r.id"><td t-out="r.month"/><td><b t-out="this.cash(r.amounts?.thuc_linh)"/></td><td t-out="r.signer||'—'"/><td><span t-att-class="'dnu-n-pill '+this.stageColor(r.stage)" t-out="this.stage(r.stage)"/></td><td><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.select(r)">Chi tiết</button></td></tr><tr t-if="!this.personalRows.length"><td colspan="5" class="dnu-n-empty">Chưa có phiếu lương được gửi.</td></tr></tbody></table></div></section>
+<section t-if="this.selected" class="dnu-n-panel dnu-n-detail"><div class="dnu-n-section-head"><h2>Phiếu lương <t t-out="this.selected.month"/> · <t t-out="this.selected.name"/></h2><button class="btn btn-outline-secondary" t-on-click="this.closeDetail">Đóng ×</button></div>
+<div t-if="this.selected.coursework_cutoff" class="dnu-v9-period">Phiếu kiểm thử · đến <t t-out="this.date(this.selected.coursework_cutoff)"/> · không thanh toán</div>
+<div class="dnu-n-metrics"><div t-foreach="this.moneyFields" t-as="f" t-key="f[0]"><small t-out="f[1]"/><strong t-out="this.cash(this.selected.amounts?.[f[0]])"/></div></div>
+<div class="dnu-n-audit mt-3">Người ký: <b t-out="this.selected.signer||'—'"/> · Ngày ký: <t t-out="this.selected.signed_at||'—'"/> · Chứng từ: <t t-out="this.selected.payment_ref||'—'"/></div>
+<div t-if="this.selected.feedback?.length" class="dnu-n-subpanel mt-3"><h3>Lịch sử phản hồi</h3><div t-foreach="this.selected.feedback" t-as="f" t-key="f_index" class="dnu-n-event"><b t-out="f.user||'—'"/><small t-out="f.at"/><p t-out="f.text"/></div></div>
+<div t-if="['published','disputed'].includes(this.selected.stage)" class="mt-3"><label class="w-100">Ý kiến đối chiếu<textarea class="form-control" placeholder="Nếu lương chưa đúng, ghi rõ nội dung cần kế toán rà soát" t-model.proxy="this.state.message" maxlength="2000"/></label><div class="dnu-n-actions mt-2"><button class="btn btn-success" t-att-disabled="this.state.busy" t-on-click="() => this.respond('accept')">Xác nhận lương đúng</button><button class="btn btn-outline-danger" t-att-disabled="this.state.busy" t-on-click="() => this.respond('dispute')">Gửi thắc mắc</button></div></div>
+<button class="btn btn-outline-secondary mt-3" t-on-click="this.printPage">In / lưu PDF</button>
+</section>
+</t>
+<t t-name="dnu_native_hr.Review">
+<t t-call="dnu_native_hr.MonthFilter"/>
+<div t-if="this.data.simulation" class="dnu-v9-period">Kỳ kiểm thử</div>
+<div class="dnu-n-workflow"><span>Kế toán viên tổng hợp</span><i class="fa fa-angle-right"/><span>Kế toán trưởng duyệt</span><i class="fa fa-angle-right"/><span>Giám đốc xác nhận</span></div>
+<section class="dnu-n-panel"><div class="dnu-n-section-head"><h2>Phòng ban · <t t-out="this.data.departments?.length||0"/></h2><span t-out="this.data.role_label||''"/></div>
+<div class="dnu-n-actions mb-3"><button t-if="this.data.role==='staff'" class="btn btn-outline-primary" t-att-disabled="this.state.busy||!this.data.closed" t-on-click="() => this.reviewDo('submit_all',true)">Trình tất cả phòng ban</button><button t-if="this.data.role==='chief'" class="btn btn-outline-primary" t-att-disabled="this.state.busy||!this.data.closed" t-on-click="() => this.reviewDo('forward_all',true)">Trình tất cả hồ sơ hợp lệ</button></div>
+<div class="dnu-n-table-wrap"><table class="table dnu-n-table"><thead><tr><th>Phòng ban</th><th>Nhân viên</th><th>Công</th><th>Ngày có cảnh báo</th><th>Trạng thái</th><th/></tr></thead><tbody><tr t-foreach="this.data.departments||[]" t-as="d" t-key="d.id"><td><b t-out="d.name"/></td><td t-out="d.totals?.people"/><td t-out="this.fmt(d.totals?.credit)"/><td t-out="d.totals?.issues"/><td><span class="dnu-n-pill neutral" t-out="this.reviewState(d.state)"/><small t-if="d.changed" class="text-warning">Nguồn đã thay đổi</small></td><td><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.chooseDept(d.id)">Chi tiết</button></td></tr>
+<tr t-if="!this.data.departments?.length"><td colspan="6" class="dnu-n-empty">Chưa có hồ sơ phòng ban trong phạm vi quyền.</td></tr></tbody></table></div></section>
+<section t-if="this.reviewSelected.data" class="dnu-n-panel"><div class="dnu-n-section-head"><h2 t-out="this.reviewSelected.data.department"/><div class="dnu-n-actions"><select t-if="this.data.role!=='director'" class="form-select" t-model.proxy="this.state.source" t-on-change="this.reload"><option value="saved">Hồ sơ đã lưu</option><option value="live">Nguồn hiện tại</option></select><button class="btn btn-outline-primary" t-on-click="this.exportCsv">CSV</button></div></div>
+<div class="dnu-n-audit">Phiên bản: <t t-out="this.reviewSelected.report?.revision||0"/> · Kế toán viên: <t t-out="this.reviewSelected.report?.prepared_by||'—'"/> · Kế toán trưởng: <t t-out="this.reviewSelected.report?.chief_by||'—'"/></div>
+<label t-if="this.data.closed &amp;&amp; ['staff','chief'].includes(this.data.role)" class="w-100 mt-2">Ý kiến rà soát công<textarea class="form-control" maxlength="1000" t-model.proxy="this.state.note" placeholder="Ghi rõ kết quả kiểm tra hoặc lý do trả hồ sơ"/></label>
+<div class="dnu-n-actions mt-2"><button t-foreach="this.reviewButtons" t-as="b" t-key="b[0]" t-att-class="b[0]==='return'?'btn btn-outline-danger':'btn btn-primary'" t-att-disabled="this.state.busy" t-on-click="() => this.reviewDo(b[0])" t-out="b[1]"/></div>
+<!-- DNU_REVIEW_V11 -->
+<div t-if="['staff','chief'].includes(this.data.role)" class="dnu-n-subpanel mt-3" style="--v5-ink:#243654;--v5-soft:#e9efff;--v5-accent:#4264da;">
+  <div class="dnu-n-section-head"><div><h3>Nhân viên cần rà soát</h3><small t-out="this.reviewSelected.data.department+' · '+(this.reviewSelected.source==='live'?'Nguồn hiện tại':'Hồ sơ đang xem')"/></div><span class="dnu-n-pill warn" t-out="this.reviewRisk.length+' hồ sơ'"/></div>
+  <div class="dnu-v5-risk">
+    <button type="button" t-foreach="this.reviewRisk.slice(0,8)" t-as="r" t-key="r.id" t-on-click="() => this.openReviewRisk(r.id)">
+      <span class="dnu-v5-avatar" t-out="(r.name||'?').slice(0,1)"/>
+      <span><b t-out="r.name"/><small t-out="r.noData?'Chưa có dữ liệu công':r.flags||'Có ngày cần kiểm tra'"/></span>
+      <span class="dnu-v5-risk-count"><b t-out="r.noData?'—':r.issues"/><small t-out="r.noData?'thiếu dữ liệu':'ngày'"/></span><span>↗</span>
+    </button>
+    <div t-if="!this.reviewRisk.length" class="dnu-v4-empty">Không có hồ sơ cần rà soát trong nguồn đang xem.</div>
+  </div>
+  <small t-if="this.reviewRisk.length>8" class="text-muted">Hiện 8 hồ sơ ưu tiên. Xem bảng nhân viên đầy đủ bên dưới.</small>
+</div>
+<div class="dnu-n-table-wrap mt-3"><table class="table dnu-n-table"><thead><tr><th>Nhân viên</th><th>Công</th><th>Giờ</th><th>Ngày có cảnh báo</th><th/></tr></thead><tbody><tr t-foreach="this.reviewPeople" t-as="p" t-key="p.id"><td><b t-out="p.name"/><small t-out="p.code"/></td><td t-out="this.fmt(p.credit)"/><td t-out="this.fmt(p.hours)"/><td t-out="p.issues"/><td><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.state.reviewPerson=p.id">Lịch sử</button></td></tr></tbody></table></div>
+<t t-if="this.state.reviewPerson!==null"><h3 class="mt-3 dnu-v11-review-history">Lịch sử từng ngày</h3><div class="dnu-n-table-wrap"><table class="table dnu-n-table"><thead><tr><th>Ngày</th><th>Ca</th><th>Vào / ra</th><th>Công</th><th>Kiểm tra</th></tr></thead><tbody><tr t-foreach="this.reviewDays" t-as="d" t-key="d.date"><td t-out="this.date(d.date)"/><td t-out="d.plan?.join(', ')||'—'"/><td><div t-foreach="d.records||[]" t-as="r" t-key="r_index" t-out="(r.in||'—')+' / '+(r.out||'—')"/></td><td t-out="this.fmt(d.credit)"/><td><span t-att-class="'dnu-n-pill '+(d.flags?.length?'warn':'good')" t-out="d.flags?.join(' · ')||'Đã ghi nhận'"/></td></tr></tbody></table></div></t>
+<div t-if="this.reviewSelected.report?.events?.length" class="dnu-n-subpanel mt-3"><h3>Nhật ký xét duyệt</h3><div t-foreach="this.reviewSelected.report.events" t-as="e" t-key="e_index" class="dnu-n-event"><b t-out="e.action"/><small t-out="e.user+' · '+e.time"/><p t-out="e.note"/></div></div>
+</section>
+</t>
+<t t-name="dnu_native_hr.Director">
+<t t-call="dnu_native_hr.MonthFilter"/>
+<div class="dnu-n-hero"><div><small>GIÁM ĐỐC · <t t-out="this.state.month"/></small><h2>Trung tâm điều hành doanh nghiệp</h2><p t-out="this.c.name+' · '+this.state.month"/></div><div class="dnu-n-actions"><button class="btn btn-light" t-on-click="() => this.go('insights')">Báo cáo điều hành</button><button class="btn btn-outline-light" t-on-click="() => this.go('payroll')">Duyệt lương</button></div></div>
+<t t-if="this.executive?.attendance">
+<div t-if="this.executive.simulation" class="dnu-v9-period">Kỳ kiểm thử · không thanh toán</div>
+<div class="dnu-n-kpis mt-3"><div t-foreach="this.directorStats" t-as="k" t-key="k.label" t-att-class="'dnu-n-kpi '+k.tone"><div><small t-out="k.label"/><strong t-out="k.value"/></div><span><i class="fa fa-line-chart"/></span></div></div>
+<t t-call="dnu_native_hr.EliteDirector"/>
+<section class="dnu-n-panel"><div class="dnu-n-section-head"><h2>Giám sát nhân viên · <t t-out="this.roster.length"/></h2><input class="form-control dnu-n-search" t-model.proxy="this.state.search" placeholder="Tìm tên, mã, phòng ban"/></div>
+<div class="dnu-n-table-wrap"><table class="table dnu-n-table"><thead><tr><th>Nhân viên</th><th>Phòng ban / Chức vụ</th><th>Công xác nhận</th><th>Giờ làm</th><th>Thiếu công</th><th>Đi muộn</th><th/></tr></thead><tbody><tr t-foreach="this.roster" t-as="r" t-key="r.id"><td><b t-out="r.name"/><small t-out="r.code"/></td><td><t t-out="r.dept"/><small t-out="r.position"/></td><td t-out="this.fmt(r.credit)"/><td t-out="this.fmt(r.hours)"/><td t-out="r.missing"/><td t-out="r.late"/><td><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.showDirectorDetail(r)">Chi tiết</button></td></tr></tbody></table></div></section>
+<section t-if="this.state.directorDetail?.employee &amp;&amp; this.state.selected" class="dnu-n-panel dnu-n-detail"><div class="dnu-n-section-head"><div><h2 t-out="this.state.directorDetail.employee.name"/><small t-out="this.state.directorDetail.employee.dept+' · '+this.state.directorDetail.employee.position"/></div><button class="btn btn-outline-secondary" t-on-click="this.closeDetail">Đóng ×</button></div>
+<div class="dnu-n-metrics"><div><small>Quản lý trực tiếp</small><strong t-out="this.state.directorDetail.employee.manager"/></div><div><small>Email</small><strong t-out="this.state.directorDetail.employee.email||'—'"/></div><div><small>Điện thoại</small><strong t-out="this.state.directorDetail.employee.phone||'—'"/></div><div t-if="this.state.directorDetail.payroll"><small>Phiếu lương</small><strong t-out="this.stage(this.state.directorDetail.payroll.stage)"/></div></div>
+<h3 class="mt-3">Lịch công</h3><div class="dnu-n-calendar"><button t-foreach="this.state.directorDetail.days||[]" t-as="d" t-key="d.date" t-att-class="'dnu-n-day '+(d.color||'off')" t-on-click="() => this.state.selectedDay=d.date"><b t-out="d.date.slice(-2)"/><small t-out="d.calendar_label"/><span t-out="this.fmt(d.credit)+' công'"/></button></div>
+<div t-if="this.state.selectedDay" class="dnu-n-subpanel mt-3"><t t-foreach="this.state.directorDetail.days.filter(d=>d.date===this.state.selectedDay)" t-as="d" t-key="d.date"><h3 t-out="this.date(d.date)+' · '+d.calendar_label"/><div t-foreach="d.records||[]" t-as="r" t-key="r_index" t-out="r.shift+' · '+(r.in||'—')+' – '+(r.out||'—')+' · '+r.status"/><p t-out="d.flags?.join(' · ')"/></t></div></section>
+</t>
+</t>
+<t t-name="dnu_native_hr.Insights">
+<t t-call="dnu_native_hr.MonthFilter"/>
+<div t-if="this.data.simulation" class="dnu-v9-period">Nguồn: dữ liệu kiểm thử</div>
+<t t-call="dnu_native_hr.EliteCompare"/>
+<section class="dnu-n-panel"><h2>So sánh hoạt động các phòng ban</h2>
+<div class="dnu-n-table-wrap"><table class="table dnu-n-table"><thead><tr><th>Phòng ban</th><th>Nhân sự</th><th>Giờ kỳ này</th><th>Giờ kỳ trước</th><th>Thiếu công</th><th>Đi muộn</th><th>Quỹ lương đã ký</th></tr></thead><tbody><tr t-foreach="this.data.departments||[]" t-as="d" t-key="d.id"><td><b t-out="d.name"/></td><td t-out="d.active"/><td t-out="this.fmt(d.current?.hours)"/><td t-out="this.fmt(d.previous?.hours)"/><td t-out="d.current?.missing"/><td t-out="d.current?.late"/><td t-out="this.data.pay_available?this.cash(d.pay?.signed_money):'—'"/></tr></tbody></table></div></section>
+<section class="dnu-n-panel"><h2>Lịch ca 7 ngày tới</h2><div class="dnu-n-metrics"><div t-foreach="this.data.upcoming||[]" t-as="d" t-key="d.date"><small t-out="this.date(d.date)"/><strong t-out="d.total+' ca'"/><small t-out="d.people+' nhân viên'"/></div></div></section>
+
+</t>
+<t t-name="dnu_native_hr.Accounts">
+<section class="dnu-n-panel"><div class="dnu-n-section-head"><h2>Tài khoản nhân viên</h2><div class="dnu-n-actions"><input class="form-control dnu-n-search" t-model.proxy="this.state.search" placeholder="Tìm nhân viên, mã"/><button class="btn btn-outline-primary" t-if="this.c.hr" t-on-click="() => this.openNative('nhan_su.action_nhan_vien')">Hồ sơ &amp; tạo tài khoản</button></div></div>
+<div class="dnu-n-table-wrap"><table class="table dnu-n-table"><thead><tr><th>Nhân viên</th><th>Phòng ban</th><th>Email / đăng nhập</th><th>Trạng thái</th><th/></tr></thead><tbody><tr t-foreach="this.accountRows" t-as="r" t-key="r.id"><td><b t-out="r.name"/><small t-out="r.code"/></td><td t-out="r.team"/><td t-out="r.login||'Chưa liên kết'"/><td><span t-att-class="'dnu-n-pill '+(r.active?'good':'warn')" t-out="r.active?'Đang hoạt động':r.linked?'Đã khóa':'Chưa có tài khoản'"/></td><td><button t-if="r.allowed" class="btn btn-sm btn-outline-primary" t-on-click="() => this.select(r)">Quản lý</button></td></tr></tbody></table></div></section>
+<section t-if="this.selected?.allowed" class="dnu-n-panel dnu-n-detail"><div class="dnu-n-section-head"><h2 t-out="this.selected.name"/><button class="btn btn-outline-secondary" t-on-click="this.closeDetail">Đóng ×</button></div><div class="dnu-n-form-grid"><label>Thao tác<select class="form-select" t-model.proxy="this.state.accountOp"><option value="password">Đổi mật khẩu</option><option value="lock">Khóa đăng nhập</option><option value="unlock">Mở khóa</option><option value="retire">Ghi nhận nghỉ việc</option><option value="return">Khôi phục nhân viên</option></select></label>
+<label>Xác minh mật khẩu quản trị<input type="password" class="form-control" autocomplete="current-password" t-model.proxy="this.state.adminPassword"/></label>
+<t t-if="this.state.accountOp==='password'"><label>Mật khẩu mới<input class="form-control" type="password" autocomplete="new-password" t-model.proxy="this.state.password"/></label><label>Nhập lại<input class="form-control" type="password" autocomplete="new-password" t-model.proxy="this.state.confirmPassword"/></label></t></div><button class="btn btn-primary mt-3" t-att-disabled="this.state.busy" t-on-click="this.accountDo">Xác nhận thay đổi</button></section>
+</t>
+<t t-name="dnu_native_hr.History">
+<t t-call="dnu_native_hr.DayFilter"/>
+<section class="dnu-n-panel"><h2>Lịch sử xác minh khuôn mặt</h2><div class="dnu-n-table-wrap"><table class="table dnu-n-table"><thead><tr><th>Nhân viên</th><th>Phòng ban</th><th>Thời gian</th><th>Thao tác</th><th>Ca</th><th>Ảnh</th></tr></thead><tbody><tr t-foreach="this.accountRows" t-as="r" t-key="r.id"><td><b t-out="r.name"/><small t-out="r.code"/></td><td t-out="r.team"/><td t-out="r.time"/><td t-out="r.operation==='in'?'Vào ca':'Ra ca'"/><td t-out="this.shift(r.shift)"/><td><a t-if="r.photo" t-att-href="'/cham-cong/face-history/image/'+r.id" target="_blank" rel="noopener">Xem ảnh đã lưu</a><span t-else="">—</span></td></tr></tbody></table></div></section>
+</t>
+<t t-name="dnu_native_hr.Notifications">
+<section class="dnu-n-panel"><div class="dnu-n-section-head"><h2>Thông báo · <t t-out="this.state.noticeCount"/></h2><button class="btn btn-outline-primary" t-on-click="this.refreshNotices">Cập nhật</button></div>
+<div t-if="this.state.noticeError" class="alert alert-warning" t-out="this.state.noticeError"/>
+<div t-foreach="this.state.noticeItems" t-as="n" t-key="n.id" class="dnu-n-notice"><span class="dnu-n-notice-icon"><span style="font-size:18px;display:inline-block;line-height:1.2;" aria-label="Notification">&#128276;</span></span><div><b t-out="n.title"/><p t-out="n.text"/></div><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.goNotice(n)">Xem</button></div><div t-if="!this.state.noticeItems.length" class="dnu-n-empty">Chưa có thông báo cần xử lý.</div></section>
+</t>
+<!-- DNU_SMART_AI_V7 -->
+<t t-name="dnu_native_hr.Chat">
+  <section t-if="this.state.aiOpen" class="dnu-v6-ai-panel" role="region" aria-label="Trợ lý DNU AI">
+    <div class="dnu-v6-ai-head">
+      <div class="dnu-v6-ai-symbol">✦</div>
+      <div class="dnu-v6-ai-title"><h2>DNU AI</h2><small t-out="this.state.aiInfoBusy?'Đang kết nối…':this.state.chatInfo?.configured?'Gemini · '+this.state.chatInfo.model:this.state.aiInfoError?'Chưa kiểm tra được Gemini':'Báo cáo Odoo · Gemini chưa cấu hình'"/></div>
+      <button type="button" class="dnu-v6-ai-head-btn" title="Chat mới" t-att-disabled="this.state.aiBusy" t-on-click="this.newChat">Chat mới</button>
+      <button type="button" class="dnu-v6-ai-x" title="Thu nhỏ" aria-label="Thu nhỏ DNU AI" t-on-click="this.closeAI">×</button>
+    </div>
+    <div class="dnu-v6-ai-body" aria-live="polite">
+      <div class="dnu-v6-bubble ai">Xin chào! Mình là DNU AI. Bạn muốn tìm hiểu điều gì?</div>
+      <div t-if="this.state.aiInfoError" class="dnu-v6-ai-notice"><span t-out="this.state.aiInfoError"/><button type="button" t-att-disabled="this.state.aiInfoBusy" t-on-click="this.loadAIInfo">Kiểm tra lại</button></div>
+      <div t-foreach="this.state.chat" t-as="m" t-key="m_index" t-att-class="'dnu-v6-bubble '+m.role+(m.error?' error':'')"><div t-out="m.text"/><small t-if="m.source" t-out="m.source"/></div>
+      <div t-if="this.state.aiBusy" class="dnu-v6-bubble ai dnu-v6-ai-typing"><i/><i/><i/><span>Đang xử lý…</span></div>
+    </div>
+    <div class="dnu-v6-ai-input"><textarea class="form-control" rows="2" maxlength="1500" placeholder="Hỏi DNU AI bất cứ điều gì…" t-model.proxy="this.state.question" t-on-keydown="this.aiKey"/><button class="btn btn-primary" type="button" t-att-disabled="this.state.aiBusy||!this.state.question.trim()" t-on-click="() => this.ask()">Gửi ↗</button></div>
+    <div class="dnu-v6-ai-footer">AI có thể nhầm lẫn. Dữ liệu Odoo chỉ đọc theo quyền của bạn.</div>
+  </section>
+</t>
+<!-- DNU_ELITE_V5 -->
+<t t-name="dnu_native_hr.EliteTrend">
+  <t t-set="tr" t-value="this.v5Trend"/>
+  <section class="dnu-n-panel dnu-v5-panel dnu-v5-trend">
+    <div class="dnu-v5-heading"><div><h2>Nhịp hoạt động theo ngày</h2><small>Chọn chỉ số và nhấn vào ngày để xem chi tiết.<t t-if="!this.c.director"> Lượt người vào ca tính theo từng ngày.</t></small></div><div class="dnu-v5-toggle"><button t-foreach="[['month','Cả kỳ'],['7','7 ngày cuối']]" t-as="m" t-key="m[0]" t-att-class="this.state.v5Span===m[0]?'active':''" t-on-click="() => this.state.v5Span=m[0]" t-out="m[1]"/></div></div>
+    <div class="dnu-v5-toggle dnu-v5-metrics-toggle"><button t-foreach="tr.modes" t-as="m" t-key="m[0]" t-att-class="tr.mode===m[0]?'active':''" t-on-click="() => {this.state.v5Metric=m[0];this.state.v5Date='';}" t-out="m[1]"/></div>
+    <div class="dnu-v5-trend-stats"><div><small>Tổng · <t t-out="tr.label"/></small><strong t-out="this.fmt(tr.total)"/></div><div><small>Bình quân ngày có bản ghi</small><strong t-out="tr.recorded?this.fmt(tr.average):'—'"/></div><div><small>Cao nhất</small><strong t-out="tr.maxDay?this.fmt(tr.peak):'—'"/><small t-if="tr.maxDay" t-out="this.date(tr.maxDay.date)"/></div></div>
+    <div t-if="tr.days.length" class="dnu-v8-lineplot">
+      <div class="dnu-v8-yaxis"><small t-out="this.fmt(tr.max)"/><small t-out="this.fmt(tr.max*0.75)"/><small t-out="this.fmt(tr.max*0.5)"/><small t-out="this.fmt(tr.max*0.25)"/><small>0</small></div>
+      <div class="dnu-v8-track">
+        <div class="dnu-v8-graph">
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" class="dnu-v8-svg" aria-hidden="true">
+            <path t-att-d="tr.line.area" class="dnu-v8-area"/>
+            <path t-att-d="tr.line.path" class="dnu-v8-line" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="dnu-v8-hitrow">
+            <button type="button" t-foreach="tr.line.points" t-as="d" t-key="d.date" t-att-class="'dnu-v8-point '+(tr.selected?.date===d.date?'chosen':'')" t-on-click="() => this.state.v5Date=d.date" t-att-title="this.date(d.date)+' · '+tr.label+': '+this.fmt(d.value)" t-att-aria-label="this.date(d.date)+' · '+tr.label+': '+this.fmt(d.value)" t-att-aria-pressed="tr.selected?.date===d.date?'true':'false'">
+              <span class="dnu-v8-marker" t-att-style="'bottom:'+d.pct+'%;'"/>
+            </button>
+          </div>
+        </div>
+        <div class="dnu-v8-xaxis"><button type="button" t-foreach="tr.days" t-as="d" t-key="d.date" t-att-class="tr.selected?.date===d.date?'chosen':''" t-on-click="() => this.state.v5Date=d.date" t-att-title="this.date(d.date)" t-out="d.date.slice(-2)"/></div>
+      </div>
+    </div>
+    <div t-else="" class="dnu-v4-empty">Chưa có ngày trong kỳ báo cáo.</div>
+    <div class="dnu-v5-daydetail" t-if="tr.selected"><div><small t-out="this.date(tr.selected.date)"/><strong t-out="tr.label+': '+this.fmt(tr.selected.value)"/><small t-out="this.fmt(tr.selected.records)+' bản ghi · '+this.fmt(tr.selected.draft)+' ca nháp'"/></div><button t-if="!this.c.director" class="btn btn-outline-primary btn-sm" t-on-click="() => this.v5OpenDay(tr.selected.date)">Mở bảng công ngày ↗</button></div>
+  </section>
+</t>
+<t t-name="dnu_native_hr.EliteHeat">
+  <t t-set="tr" t-value="this.v5Trend"/>
+  <section class="dnu-n-panel dnu-v5-panel">
+    <div class="dnu-v5-heading"><div><h2>Bản đồ hoạt động</h2><small t-out="tr.label+' · theo ngày đang xem'"/></div><span class="dnu-v5-tag" t-out="tr.recorded+' ngày có bản ghi'"/></div>
+    <div class="dnu-v5-heat">
+      <button t-foreach="tr.days" t-as="d" t-key="d.date" t-att-class="'dnu-v5-cell level-'+d.level+(tr.selected?.date===d.date?' chosen':'')" t-on-click="() => this.state.v5Date=d.date" t-att-title="this.date(d.date)+' · '+this.fmt(d.value)" t-out="d.date.slice(-2)"/>
+    </div>
+    <div class="dnu-v5-heat-key"><small>0</small><i class="level-0"/><i class="level-1"/><i class="level-2"/><i class="level-3"/><i class="level-4"/><small>Cao nhất</small></div>
+    <div class="dnu-v5-detail-note"><b t-out="tr.zero+' ngày chưa có bản ghi'"/><small>Không tự kết luận vắng mặt từ ngày không có dữ liệu.</small></div>
+  </section>
+</t>
+<t t-name="dnu_native_hr.EliteTeams">
+  <t t-set="ts" t-value="this.v5Teams"/>
+  <section class="dnu-n-panel dnu-v5-panel">
+    <div class="dnu-v5-heading"><div><h2>So sánh phòng ban</h2><small>Đổi chỉ số để so sánh quy mô, công và ngoại lệ.</small></div></div>
+    <div class="dnu-v5-toggle dnu-v5-team-toggle"><button t-foreach="ts.options" t-as="m" t-key="m[0]" t-att-class="ts.mode===m[0]?'active':''" t-on-click="() => this.state.v5TeamMetric=m[0]" t-out="m[1]"/></div>
+    <div class="dnu-v5-ranks"><button t-foreach="ts.rows" t-as="r" t-key="r.label" t-att-class="'dnu-v5-rank '+(this.state.v5TeamSelected===r.label?'chosen':'')" t-on-click="() => this.v5TeamSelect(r.label)">
+      <span><b t-out="r.label"/><strong t-out="this.fmt(r.value)+(ts.mode==='rate'?'%':ts.mode==='average'||ts.mode==='hours'?' h':'')"/></span>
+      <span class="dnu-v5-track"><i t-att-style="'width:'+r.pct+'%;background:'+r.color"/></span>
+    </button><div t-if="!ts.rows.length" class="dnu-v4-empty">Chưa có số liệu phù hợp.</div></div>
+    <div t-if="this.v5SelectedTeam" class="dnu-v5-detail-note"><b t-out="this.v5SelectedTeam.label"/><small><t t-out="this.fmt(this.v5SelectedTeam.active)"/> người đang làm việc · <t t-out="this.fmt(this.v5SelectedTeam.hours)"/> giờ xác nhận · <t t-out="this.fmt(this.v5SelectedTeam.late)"/> lượt muộn</small></div>
+  </section>
+</t>
+<t t-name="dnu_native_hr.EliteRing">
+  <div class="dnu-v5-ring-row">
+    <div class="dnu-v5-ring" t-att-style="'background:'+ring.background"><div><strong t-out="this.fmt(ring.total)"/><small t-out="ringLabel"/></div></div>
+    <div class="dnu-v5-ring-list"><div t-foreach="ring.values" t-as="r" t-key="r.label"><i t-att-style="'background:'+r.color"/><span t-out="r.label"/><b t-out="this.fmt(r.value)"/><small t-out="this.v5Percent(r.value,ring.total)"/></div></div>
+  </div>
+</t>
+<t t-name="dnu_native_hr.EliteAdmin">
+  <t t-set="ad" t-value="this.v5Admin"/>
+  <div class="dnu-v5-summary">
+    <div><small>Tỷ lệ xác nhận công</small><strong t-out="this.v5Percent(ad.donut.confirmed,ad.donut.total)"/><div class="dnu-v5-track"><i t-att-style="'width:'+ad.donut.pct+'%'"/></div><small t-out="this.fmt(ad.donut.confirmed)+' / '+this.fmt(ad.donut.total)+' bản ghi'"/></div>
+    <div><small>Giờ / bản ghi xác nhận</small><strong t-out="ad.donut.confirmed?this.fmt(ad.hoursPerRecord)+' h':'—'"/><small t-out="this.fmt(ad.worked)+' người có công xác nhận'"/></div>
+    <div><small>Tỷ lệ lượt đi muộn</small><strong t-out="this.v5Percent(ad.lateRecords,ad.rows)"/><small t-out="this.fmt(ad.lateRecords)+' / '+this.fmt(ad.rows)+' bản ghi trong kỳ'"/></div>
+    <div><small>Ca quá ngày chưa ghi giờ ra</small><strong t-out="this.fmt(ad.pastOpen)"/><small>Chỉ ca có giờ vào, trước hôm nay</small></div>
+  </div>
+  <div class="dnu-v5-grid main-side"><t t-call="dnu_native_hr.EliteTrend"/><t t-call="dnu_native_hr.EliteHeat"/></div>
+  <div class="dnu-v5-grid"><t t-call="dnu_native_hr.EliteTeams"/>
+    <section class="dnu-n-panel dnu-v5-panel"><div class="dnu-v5-heading"><div><h2>Phân bố thời lượng ca</h2><small>Số bản ghi đã xác nhận theo số giờ làm.</small></div></div><t t-set="ring" t-value="ad.durations"/><t t-set="ringLabel" t-value="'bản ghi'"/><t t-call="dnu_native_hr.EliteRing"/><div class="dnu-v5-detail-note">Các nhóm giờ phục vụ phân tích, không thay thế quy định công chuẩn.</div></section>
+  </div>
+  <div class="dnu-v5-grid">
+    <section class="dnu-n-panel dnu-v5-panel"><div class="dnu-v5-heading"><div><h2>Cơ cấu nhân sự</h2><small>Nhân viên đang làm việc theo phòng ban.</small></div></div><t t-set="ring" t-value="this.v5AdminHeadcount"/><t t-set="ringLabel" t-value="'nhân viên'"/><t t-call="dnu_native_hr.EliteRing"/></section>
+    <section class="dnu-n-panel dnu-v5-panel"><div class="dnu-v5-heading"><div><h2>Vận hành và đối soát</h2><small>Ngày đang chọn và kỳ hiện tại</small></div></div>
+      <div class="dnu-v5-task-grid">
+        <button t-on-click="() => this.go('attendance')"><small>Đã vào ca · ngày chọn</small><strong t-out="ad.entered"/><span>Kiểm tra bảng công ↗</span></button>
+        <button t-on-click="() => this.go('schedule')"><small>Đã phân ca chưa vào · ngày chọn</small><strong t-out="ad.unrecorded"/><span>Kiểm tra lịch ca ↗</span></button>
+        <button t-on-click="() => this.go('monthly')"><small>Chưa xác nhận · kỳ chọn</small><strong t-out="ad.donut.draft"/><span>Đối soát công ↗</span></button>
+        <button t-on-click="() => this.go('requests')"><small>Đơn chờ tôi duyệt · mọi kỳ</small><strong t-out="ad.pending"/><span>Xem đơn từ ↗</span></button>
+      </div>
+    </section>
+  </div>
+</t>
+<t t-name="dnu_native_hr.EliteDirector">
+  <t t-set="ex" t-value="this.v5Director"/>
+  <div class="dnu-v5-summary">
+    <div><small>Tỷ lệ bản ghi xác nhận</small><strong t-out="this.v5Percent(ex.confirmed,ex.confirmed+ex.draft)"/><div class="dnu-v5-track"><i t-att-style="'width:'+this.v5DirectorConfirmPct+'%'"/></div><small t-out="this.fmt(ex.confirmed)+' bản ghi đã xác nhận'"/></div>
+    <div><small>Ca đã qua chưa có công</small><strong t-out="this.fmt(ex.missing)"/><small>Ca đã phân, không có bản ghi</small></div>
+    <div><small>Nhân viên có cảnh báo</small><strong t-out="this.fmt(ex.staffWithRisk)"/><small>Thiếu công, muộn, thiếu giờ hoặc nháp</small></div>
+    <div><small>Lương đã ký / đã phát</small><strong t-out="this.cash(ex.signed+ex.paid)"/><small>Không gồm phiếu chờ ký</small></div>
+  </div>
+  <div class="dnu-v5-grid main-side"><t t-call="dnu_native_hr.EliteTrend"/><t t-call="dnu_native_hr.EliteHeat"/></div>
+  <div class="dnu-v5-grid"><t t-call="dnu_native_hr.EliteTeams"/>
+  <section class="dnu-n-panel dnu-v5-panel"><div class="dnu-v5-heading"><div><h2>Tiến độ lương toàn doanh nghiệp</h2><small>Phiếu lương đã lưu theo trạng thái.</small></div><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.go('payroll')">Mở bảng lương ↗</button></div><t t-set="ring" t-value="ex.stageRing"/><t t-set="ringLabel" t-value="'phiếu lương'"/><t t-call="dnu_native_hr.EliteRing"/>
+    <div class="dnu-v5-pay-list"><div><small>Chờ ký</small><b t-out="this.cash(ex.waiting)"/></div><div><small>Đã ký chưa phát</small><b t-out="this.cash(ex.signed)"/></div><div><small>Đã ghi nhận phát</small><b t-out="this.cash(ex.paid)"/></div></div><div t-if="ex.duplicates" class="dnu-v5-detail-note">Có <t t-out="ex.duplicates"/> nhóm phiếu trùng; số tổng loại trừ các nhóm này.</div>
+  </section></div>
+  <div>
+    <section class="dnu-n-panel dnu-v5-panel"><div class="dnu-v5-heading"><div><h2>Việc chờ phê duyệt</h2><small>Chuyển đến đúng nghiệp vụ qua từng thẻ.</small></div></div>
+      <div class="dnu-v5-task-grid"><button t-on-click="() => this.go('payroll')"><small>Phiếu lương chờ Giám đốc ký</small><strong t-out="this.executive.payroll?.stages?.waiting||0"/></button><button t-on-click="() => this.go('review')"><small>Hồ sơ công chờ xác nhận</small><strong t-out="this.executive.reports?.waiting||0"/></button><button t-on-click="() => this.go('requests')"><small>Đơn cần duyệt</small><strong t-out="this.executive.requests?.count||0"/></button><button t-on-click="() => this.go('insights')"><small>So sánh kỳ này với kỳ trước</small><span>Mở báo cáo điều hành ↗</span></button></div>
+    </section>
+  </div>
+</t>
+<t t-name="dnu_native_hr.EliteCompare">
+  <t t-set="co" t-value="this.v5Compare"/>
+  <div class="dnu-v5-summary"><div><small>Giờ công kỳ này</small><strong t-out="this.fmt(co.current)"/><small t-out="(this.data.current_from||'—')+' – '+(this.data.current_to||'—')"/></div><div><small>Giờ công kỳ trước</small><strong t-out="this.fmt(co.previous)"/><small t-out="(this.data.previous_from||'—')+' – '+(this.data.previous_to||'—')"/></div><div><small>Thay đổi tổng giờ</small><strong t-out="co.change===null?'—':this.v5Change(co.change)"/><small t-if="co.change===null">Không có nền so sánh</small></div><div><small>Tỷ lệ ca có bản ghi</small><strong t-out="this.v5Percent(co.covered,co.planned)"/><small>Ca đã qua trong kỳ hiện tại</small></div></div>
+  <section class="dnu-n-panel dnu-v5-panel"><div class="dnu-v5-heading"><div><h2>So sánh giờ làm theo phòng ban giữa hai kỳ</h2><small>Các kỳ lấy từ báo cáo Odoo: ngày đã qua, cùng phạm vi so sánh.</small></div></div><div class="dnu-v5-dual-key"><span><i/>Kỳ này</span><span><i/>Kỳ trước</span></div>
+    <div class="dnu-v5-compare"><div t-foreach="co.departments" t-as="d" t-key="d.id"><div><b t-out="d.name"/><small t-out="this.v5Change(d.change)"/></div><div class="dnu-v5-track"><i t-att-style="'width:'+d.cp+'%'"/></div><span t-out="this.fmt(d.cur)+' h'"/><div class="dnu-v5-track old"><i t-att-style="'width:'+d.pp+'%'"/></div><span t-out="this.fmt(d.prev)+' h'"/></div></div><div t-if="!co.departments.length" class="dnu-v4-empty">Chưa có dữ liệu so sánh.</div>
+  </section>
+</t>
+<t t-name="dnu_native_hr.ElitePayroll">
+  <t t-set="p5" t-value="this.v5Pay"/>
+  <div class="dnu-v5-summary"><div><small>Tỷ lệ đã lập phiếu</small><strong t-out="this.v5Percent(p5.slips,p5.employees)"/><small t-out="p5.slips+' / '+p5.employees+' nhân viên'"/></div><div><small>Tỷ lệ đã ký trong phiếu lưu</small><strong t-out="this.v5Percent(p5.approved,p5.slips)"/><small>Gồm phiếu đã ghi nhận phát</small></div><div><small>Thực lĩnh bình quân đã ký</small><strong t-out="p5.approved?this.cash(p5.average):'—'"/><small>Không tính phiếu nháp</small></div><div><small>Thắc mắc / rà soát</small><strong t-out="p5.issues"/><button class="btn btn-sm btn-outline-primary" t-on-click="() => this.v5PayFilter('issue')">Lọc phiếu cần xử lý ↗</button></div></div>
+  <div class="dnu-v5-grid">
+    <section class="dnu-n-panel dnu-v5-panel"><div class="dnu-v5-heading"><div><h2>Tiến độ xử lý bảng lương</h2><small>Chọn trạng thái để lọc danh sách phiếu phía dưới.</small></div></div><t t-set="ring" t-value="p5.ring"/><t t-set="ringLabel" t-value="'phiếu lưu'"/><t t-call="dnu_native_hr.EliteRing"/><div class="dnu-v5-toggle"><button t-foreach="p5.ring.values.filter(r=>['draft','waiting','approved','published','acknowledged','paid','disputed'].includes(r.key))" t-as="r" t-key="r.key" t-att-class="this.state.filter===(r.key==='disputed'?'issue':r.key)?'active':''" t-on-click="() => this.v5PayFilter(r.key==='disputed'?'issue':r.key)" t-out="r.label"/></div></section>
+    <section class="dnu-n-panel dnu-v5-panel"><div class="dnu-v5-heading"><div><h2>Phân bổ quỹ lương theo phòng ban</h2><small>Chỉ thực lĩnh đã ký hoặc đã ghi nhận phát.</small></div></div><div class="dnu-v5-pay-list"><div t-foreach="p5.groups" t-as="g" t-key="g.label"><span><b t-out="g.label"/><small t-out="g.n+' phiếu · bình quân '+this.cash(g.average)"/></span><span><b t-out="this.cash(g.value)"/><small t-out="this.fmt(g.share)+'%'"/></span><div class="dnu-v5-track"><i t-att-style="'width:'+g.pct+'%;background:'+g.color"/></div></div><div t-if="!p5.groups.length" class="dnu-v4-empty">Chưa có phiếu đã ký.</div></div></section>
+  </div>
+</t>
+
+<!-- DNU_WORKFORCE_V6 -->
+<t t-name="dnu_native_hr.AttendanceQuickV6">
+  <div class="dnu-v6-quick-grid"><button type="button" t-foreach="this.attendanceQuick" t-as="k" t-key="k.key" t-att-class="'dnu-v6-quick tone-'+k.tone+(this.state.filter===k.key?' active':'')" t-on-click="() => this.setQuickFilter(k.key)"><small t-out="k.label"/><strong t-out="k.value"/><span t-if="this.state.filter===k.key">Đang lọc</span><span t-else="">Xem danh sách ↗</span></button></div>
+  <details t-if="this.missingPlanRows.length" class="dnu-n-panel dnu-v6-missing">
+    <summary><b><t t-out="this.missingPlanRows.length"/> ca đã phân chưa có bản ghi cùng ca</b><small> · không mặc định là vắng mặt</small></summary>
+    <div class="dnu-n-table-wrap"><table class="table dnu-n-table"><thead><tr><th>Nhân viên</th><th>Phòng ban</th><th>Ca phân</th><th>Ngày</th></tr></thead><tbody><tr t-foreach="this.missingPlanRows" t-as="p" t-key="p.e+'|'+p.s"><td t-out="this.person(p.e).name"/><td t-out="this.person(p.e).team"/><td t-out="this.shift(p.s)"/><td t-out="this.date(p.d)"/></tr></tbody></table></div>
+    <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.go('schedule')">Mở lịch phân ca ↗</button>
+  </details>
+</t>
+<t t-name="dnu_native_hr.PayrollQuickV6">
+  <section class="dnu-v6-pay-queue">
+    <div class="dnu-v6-queue-head"><h2>Hàng đợi xử lý lương</h2><button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.state.filter=''">Xóa lọc trạng thái</button></div>
+    <div class="dnu-v6-quick-grid pay"><button type="button" t-foreach="this.payrollQuick" t-as="k" t-key="k.key" t-att-class="'dnu-v6-quick tone-'+k.tone+(this.state.filter===k.key?' active':'')" t-on-click="() => this.setQuickFilter(k.key)"><small t-out="k.label"/><strong t-out="k.value"/><span t-if="this.state.filter===k.key">Đang lọc</span><span t-else="">Xem danh sách ↗</span></button></div>
+    <small class="dnu-v6-queue-note">Theo bộ lọc tên / phòng ban hiện tại. Các nhóm có thể trùng nhau, chưa thay đổi trạng thái phiếu.</small>
+  </section>
+</t>
+
+<!-- DNU_LINE_HR_V8 -->
+<!-- DNU_SCROLL_V9 -->
+<t t-name="dnu_native_hr.HrAnalyticsV8">
+  <main class="o_action o_action_delegate_scroll dnu-hr8">
+    <div class="o_content dnu-hr8-scroll">
+    <div class="dnu-hr8-wrap">
+      <header class="dnu-hr8-header">
+        <div><h1>Tổng quan nhân sự</h1><p>Quản lý nguồn nhân lực và phân tích cơ cấu tổ chức</p></div>
+        <div class="dnu-hr8-actions">
+          <button class="dnu-hr8-btn secondary" type="button" t-on-click="() => this.go('nhan_su.action_nhan_vien')">Danh sách nhân viên</button>
+          <button class="dnu-hr8-btn primary" type="button" t-on-click="this.createEmployee">＋ Thêm nhân viên</button>
+        </div>
+      </header>
+      <div class="dnu-hr8-filters">
+        <div><label for="dnu-hr8-dept">Phòng ban</label><select id="dnu-hr8-dept" t-att-disabled="this.state.busy" t-on-change="(ev) => this.load(ev.target.value)"><option value="0" t-att-selected="this.state.department===0">Tất cả phòng ban</option><option t-foreach="this.state.options.filter(r=>r.id)" t-as="r" t-key="r.id" t-att-value="r.id" t-att-selected="this.state.department===r.id" t-out="r.label"/></select></div>
+        <div class="dnu-hr8-refresh"><small t-if="this.data.today">Ngày báo cáo: <t t-out="this.date(this.data.today)"/></small><button class="dnu-hr8-btn secondary" type="button" t-att-disabled="this.state.busy" t-on-click="() => this.load()">↻ <t t-out="this.state.busy?'Đang tải…':'Làm mới số liệu'"/></button></div>
+      </div>
+      <div t-if="this.state.error" class="dnu-hr8-error" role="alert" t-out="this.state.error"/>
+      <div t-if="this.state.busy &amp;&amp; !this.state.data" class="dnu-hr8-empty">Đang tổng hợp dữ liệu từ Odoo…</div>
+      <t t-if="this.state.data">
+        <section class="dnu-hr8-kpis" aria-label="Chỉ số nhân sự">
+          <button type="button" t-foreach="this.cards" t-as="k" t-key="k.label" t-att-class="'dnu-hr8-kpi tone-'+k.tone" t-on-click="() => this.go(k.action)"><div class="dnu-hr8-kpi-top"><span t-out="k.label"/><i t-out="k.glyph"/></div><strong t-out="this.fmt(k.value)"/><small t-out="k.sub"/></button>
+        </section>
+        <section class="dnu-hr8-grid wide">
+          <article class="dnu-hr8-card">
+            <t t-set="tr" t-value="this.hireTrend"/>
+            <div class="dnu-hr8-cardhead"><div><h2>Xu hướng nhân viên vào làm</h2><p>Thống kê theo ngày vào làm trên hồ sơ hiện có</p></div><div class="dnu-hr8-tabs"><button type="button" t-foreach="[6,12]" t-as="n" t-key="n" t-att-class="this.state.span===n?'active':''" t-on-click="() => {this.state.span=n;this.state.selected='';}" t-out="n+' tháng'"/></div></div>
+            <div class="dnu-hr8-trendstat"><strong t-out="this.fmt(tr.total)"/><span>nhân viên trong kỳ</span><small t-if="this.data.missing_join" t-out="this.fmt(this.data.missing_join)+' hồ sơ chưa có ngày vào làm'"/></div>
+            <div class="dnu-v8-lineplot dnu-hr8-lineplot">
+              <div class="dnu-v8-yaxis"><small t-out="this.fmt(tr.max)"/><small t-out="this.fmt(tr.max*.75)"/><small t-out="this.fmt(tr.max*.5)"/><small t-out="this.fmt(tr.max*.25)"/><small>0</small></div>
+              <div class="dnu-v8-track"><div class="dnu-v8-graph"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" class="dnu-v8-svg" aria-hidden="true"><path t-att-d="tr.line.area" class="dnu-v8-area"/><path t-att-d="tr.line.path" class="dnu-v8-line" vector-effect="non-scaling-stroke"/></svg><div class="dnu-v8-hitrow"><button t-foreach="tr.line.points" t-as="p" t-key="p.key" type="button" t-att-class="'dnu-v8-point '+(tr.selected?.key===p.key?'chosen':'')" t-att-title="p.label+': '+this.fmt(p.value)+' nhân viên'" t-att-aria-label="p.label+': '+this.fmt(p.value)+' nhân viên'" t-on-click="() => this.state.selected=p.key"><span class="dnu-v8-marker" t-att-style="'bottom:'+p.pct+'%;'"/></button></div></div><div class="dnu-v8-xaxis"><button t-foreach="tr.rows" t-as="r" t-key="r.key" type="button" t-att-class="tr.selected?.key===r.key?'chosen':''" t-on-click="() => this.state.selected=r.key" t-out="r.label"/></div></div>
+            </div>
+            <div class="dnu-hr8-detail" t-if="tr.selected"><span>Tháng <t t-out="tr.selected.label"/></span><strong t-out="this.fmt(tr.selected.value)+' nhân viên'"/></div>
+          </article>
+          <article class="dnu-hr8-card">
+            <div class="dnu-hr8-cardhead"><div><h2>Trạng thái nhân sự</h2><p>Phân loại theo trạng thái hồ sơ</p></div></div>
+            <t t-set="ring" t-value="this.statusRing"/>
+            <div class="dnu-hr8-ringrow">
+              <div class="dnu-hr8-ring" t-att-style="'background:'+ring.gradient"><div><strong t-out="this.fmt(ring.total)"/><small>Nhân viên</small></div></div>
+              <div class="dnu-hr8-legend"><div t-foreach="ring.slices" t-as="r" t-key="r.label"><i t-att-style="'background:'+r.color"/><span t-out="r.label"/><b t-out="this.fmt(r.value)"/><small t-out="this.pct(r.value,ring.total)"/></div></div>
+            </div>
+          </article>
+        </section>
+        <section class="dnu-hr8-grid wide">
+          <article class="dnu-hr8-card">
+            <div class="dnu-hr8-cardhead"><div><h2>Cơ cấu nhân viên theo phòng ban</h2><p>Nhấn phòng ban để lọc thống kê</p></div><button type="button" class="dnu-hr8-link" t-on-click="() => this.go('nhan_su.action_don_vi')">Quản lý phòng ban ↗</button></div>
+            <div class="dnu-hr8-bars" t-if="this.departmentRows.length">
+              <button type="button" t-foreach="this.departmentRows" t-as="r" t-key="r.id" class="dnu-hr8-barrow" t-att-disabled="!r.id || this.state.busy" t-on-click="() => this.load(r.id)"><span t-out="r.label"/><div class="dnu-hr8-meter"><i t-att-style="'width:'+this.percent(r.value,this.data.total)+'%;'"/></div><strong t-out="this.fmt(r.value)"/><small t-out="this.pct(r.value,this.data.total)"/></button>
+            </div><div t-else="" class="dnu-hr8-empty">Chưa có hồ sơ nhân viên trong phạm vi này.</div>
+          </article>
+          <article class="dnu-hr8-card">
+            <div class="dnu-hr8-cardhead"><div><h2>Cơ cấu chức vụ</h2><p>Tối đa 8 chức vụ có nhiều nhân viên nhất</p></div><button class="dnu-hr8-link" type="button" t-on-click="() => this.go('nhan_su.action_chuc_vu')">Quản lý ↗</button></div>
+            <div class="dnu-hr8-bars purple" t-if="this.positionRows.length"><div t-foreach="this.positionRows" t-as="r" t-key="r.id" class="dnu-hr8-barrow"><span t-out="r.label"/><div class="dnu-hr8-meter"><i t-att-style="'width:'+this.percent(r.value,this.data.total)+'%;'"/></div><strong t-out="this.fmt(r.value)"/><small t-out="this.pct(r.value,this.data.total)"/></div></div><div t-else="" class="dnu-hr8-empty">Chưa có hồ sơ.</div>
+          </article>
+        </section>
+        <section class="dnu-hr8-grid wide">
+          <article class="dnu-hr8-card"><div class="dnu-hr8-cardhead"><div><h2>Hồ sơ mới thêm gần đây</h2><p>8 hồ sơ có mã bản ghi mới nhất</p></div><button class="dnu-hr8-link" type="button" t-on-click="() => this.go('nhan_su.action_nhan_vien')">Xem tất cả ↗</button></div>
+            <div class="dnu-hr8-tablewrap" t-if="this.data.recent.length"><table class="dnu-hr8-table"><thead><tr><th>Nhân viên</th><th>Phòng ban / Chức vụ</th><th>Ngày vào làm</th><th>Trạng thái</th></tr></thead><tbody><tr t-foreach="this.data.recent" t-as="r" t-key="r.id"><td><button type="button" class="dnu-hr8-person" t-on-click="() => this.openEmployee(r.id)" t-out="r.name"/></td><td><b t-out="r.department"/><small t-out="r.position"/></td><td t-out="this.date(r.joined)"/><td><span t-att-class="'dnu-hr8-status '+r.status_key" t-out="r.status"/></td></tr></tbody></table></div><div t-else="" class="dnu-hr8-empty">Chưa có hồ sơ.</div>
+          </article>
+          <article class="dnu-hr8-card"><div class="dnu-hr8-cardhead"><div><h2>Mức độ hoàn thiện hồ sơ</h2><p>Các chỉ số dựa trên hồ sơ đang xem</p></div></div>
+            <div class="dnu-hr8-coverage"><div t-foreach="[['Tài khoản Odoo',this.data.accounts],['Có chứng chỉ / bằng cấp',this.data.certified],['Có ngày vào làm',this.data.total-this.data.missing_join]]" t-as="k" t-key="k[0]"><div><span t-out="k[0]"/><b t-out="this.pct(k[1],this.data.total)"/></div><div class="dnu-hr8-meter"><i t-att-style="'width:'+this.percent(k[1],this.data.total)+'%;'"/></div><small t-out="this.fmt(k[1])+' / '+this.fmt(this.data.total)+' hồ sơ'"/></div></div>
+            <div class="dnu-hr8-quick"><button class="dnu-hr8-btn secondary" type="button" t-on-click="() => this.go('nhan_su.action_danh_sach_chung_chi_bang_cap')">Chứng chỉ, bằng cấp ↗</button><button class="dnu-hr8-btn secondary" type="button" t-on-click="() => this.go('nhan_su.action_lich_su_cong_tac')">Lịch sử công tác ↗</button></div>
+          </article>
+        </section>
+      </t>
+    </div>
+    </div>
+  </main>
+</t>
+</templates>

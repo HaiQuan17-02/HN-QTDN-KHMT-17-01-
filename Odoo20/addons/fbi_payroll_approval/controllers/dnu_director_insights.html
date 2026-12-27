@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DNU · Trung tâm điều hành</title>
+<style>
+:root{--nav:#142b49;--nav2:#203f64;--bg:#eaf1f8;--ink:#203b59;--dim:#657d95;--line:#d4e1ee;--blue:#386eb2;--green:#14795a;--red:#aa4741;--orange:#a26a22}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 100% 0%,#d3e5f5,transparent 60%),var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a,select{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93bdf0;outline-offset:2px}
+.layout{display:grid;grid-template-columns:234px minmax(0,1fr);min-height:100vh}
+aside{background:linear-gradient(155deg,var(--nav),var(--nav2));color:#d6e6fa;padding:24px 13px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:5px;overflow:auto}
+.brand{font-weight:850;font-size:34px;letter-spacing:2px;color:white;margin:0 14px 3px}.brand-sub{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#a9c9e7;margin:0 14px 20px;font-weight:650}
+.nav-label{font-size:10px;color:#a9c5e0;font-weight:700;letter-spacing:1.5px;margin:17px 12px 4px}
+.nav-item{border:0;color:#e2edf9;background:transparent;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;text-align:left;width:100%;font-size:13px}
+.nav-item:hover{background:#ffffff17}.nav-item.active{background:#3d6898;color:white;box-shadow:inset 3px 0 #99c9ff}.ico{width:18px;display:inline-flex;justify-content:center;flex:none;font-size:16px}.aside-bottom{margin-top:auto}
+main{min-width:0;padding:20px 28px 35px}.bar{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:20px}.crumb{font-size:13px;color:#607d99}.who{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;display:grid;place-items:center;background:#dae9fa;color:#285d99;border-radius:12px;font-weight:750}.who small{display:block;color:var(--dim)}
+.hero{border-radius:18px;background:radial-gradient(circle at 95% 20%,#6594c55e,transparent 45%),linear-gradient(110deg,#193655,#376a9e);color:#fff;padding:23px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 8px 22px #25496524;margin-bottom:18px}
+h1,h2,h3,p{margin:0}.hero h1{font-size:28px;letter-spacing:-.6px}.hero p{font-size:12px;color:#deebf9;margin-top:5px}.toolbar,.filters,.row-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar label{font-size:11px;display:grid;gap:3px;color:#deebf9}
+.btn,.control{border:1px solid #c7d8eb;background:#fff;color:#28537f;border-radius:9px;padding:9px 12px;font-weight:650;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn:hover{background:#e8f1fa}.hero .btn{background:#ffffff19;color:white;border-color:#ffffff65}.hero .btn:hover{background:#ffffff30}.hero input{color:#234869}.btn:disabled{opacity:.5;cursor:not-allowed}
+.filters{border:1px solid var(--line);border-radius:13px;background:#fff;padding:11px;margin-bottom:16px}.filters label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim)}.filters .control{font-weight:500;min-width:0}.filters input{flex:1;min-width:160px}.filters .grow{flex:1}.note{font-size:12px;color:var(--dim);margin:10px 0}.notice{padding:12px 15px;border-radius:10px;background:#fff4df;color:#805321;border:1px solid #e8d4af;margin-bottom:14px}.err{background:#fce9e7;color:#9a3732;border-color:#e9c5c2}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.card,.panel{border-radius:15px;background:#fff;border:1px solid var(--line);box-shadow:0 3px 12px #31567a0c;min-width:0}.card{padding:15px;border-top:3px solid #82aee2}.card:nth-child(2){border-top-color:#75c5b3}.card:nth-child(3){border-top-color:#d9a966}.card:nth-child(4){border-top-color:#a699e0}.card .label{font-size:12px;color:#5e7893}.card strong{display:block;font-size:26px;letter-spacing:-.55px;color:#1c436b;margin:6px 0 4px;overflow-wrap:anywhere}.card small{color:var(--dim);font-size:11px;display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:16px}.panel{padding:16px;margin-bottom:15px}.grid>.panel{margin:0}.panel h2{color:#203f60;font-size:17px;font-weight:750;margin:0 0 4px}.panel h2+p{font-size:12px;color:var(--dim);margin-bottom:12px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}.panel-head small{color:var(--dim)}
+.compare{display:grid;gap:14px}.compare-row{display:grid;grid-template-columns:106px 1fr;gap:8px;align-items:center;font-size:12px}.bars{display:grid;gap:5px}.bar-line{display:flex;align-items:center;gap:6px}.bar-track{flex:1;background:#edf2f8;border-radius:5px;height:12px;overflow:hidden}.bar-fill{height:100%;border-radius:5px;min-width:0;background:#4782c8}.bar-fill.prev{background:#a5bedb}.bar-line span{font-size:11px;min-width:54px;text-align:right;font-weight:650}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--dim);margin:12px 0}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.table-wrap{overflow:auto;border-radius:10px;border:1px solid #e0e8f0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:12px}th,td{text-align:left;vertical-align:middle;padding:11px 10px;border-bottom:1px solid #e4ebf3;white-space:nowrap}th{font-size:11px;color:#5b7590;background:#eff5fb;font-weight:700;position:sticky;top:0}td small{display:block;color:var(--dim);margin-top:3px}tr:last-child td{border-bottom:0}tr:hover td{background:#f7faff}td.num{text-align:right;font-variant-numeric:tabular-nums}.bad{color:var(--red);font-weight:700}.good{color:var(--green);font-weight:700}.muted{color:var(--dim)}.badge{font-size:11px;display:inline-block;border-radius:6px;padding:4px 7px;background:#e9f0fa;color:#46658a;white-space:nowrap}.badge.red{background:#fbe6e2;color:#a23d36}.badge.amber{background:#fff0d6;color:#89581c}.badge.green{background:#dbf4e8;color:#16664a}
+.empty{padding:18px;text-align:center;color:var(--dim);background:#f4f8fc;border-radius:9px}.pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:11px;color:var(--dim);font-size:12px}.pager>div{display:flex;align-items:center;gap:8px}.cards-small{grid-template-columns:repeat(3,minmax(0,1fr))}
+.org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}.org-node{border:1px solid var(--line);border-radius:11px;padding:12px;background:#f9fbfe;display:grid;gap:7px}.org-node b{color:#22486f}.org-node small{color:var(--dim)}.org-node .btn{justify-self:start}.org-root{border-radius:12px;background:linear-gradient(120deg,#1c405f,#3d74ab);color:white;padding:17px;margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}.org-root strong{display:block;font-size:18px}.org-root small{color:#d6e7f9}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:14px}.cal-day{background:#f6faff;border:1px solid var(--line);border-radius:11px;padding:12px;text-align:left;color:var(--ink);min-width:0}.cal-day:hover,.cal-day.selected{border-color:#6795ce;background:#e9f2fd}.cal-day strong{display:block;font-size:24px;color:#24558d}.cal-day small{display:block;color:var(--dim);font-size:11px}.cal-day b{font-size:12px}
+dialog{width:min(850px,96vw);max-height:90vh;border:1px solid var(--line);padding:0;border-radius:15px;color:var(--ink);background:#f7faff;box-shadow:0 20px 70px #152a4c66;overflow:auto}dialog::backdrop{background:#182f50a0;backdrop-filter:blur(2px)}.dialog-head{padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:linear-gradient(120deg,#173957,#326497);color:white;position:sticky;top:0;z-index:2}.dialog-head strong{font-size:17px}.dialog-body{padding:16px}.dialog-body h3{margin:12px 0 8px;font-size:15px}.dialog-body .table-wrap{margin-bottom:11px}
+#loading{padding:35px;text-align:center;color:var(--dim)}.hidden,.filters[hidden]{display:none!important}#mobile-toggle{display:none}.print-only{display:none}
+@media(max-width:1050px){main{padding:17px}.layout{grid-template-columns:205px 1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.layout{display:block}aside{display:none;position:fixed;z-index:20;width:228px;height:100dvh;box-shadow:0 0 0 100vmax #18334f66}aside.open{display:flex}#mobile-toggle{display:inline-flex}.bar{gap:7px}.who small{display:none}.hero{padding:17px}.hero h1{font-size:23px}main{padding:12px}.grid{grid-template-columns:1fr}.cards{gap:8px}.card{padding:12px}.card strong{font-size:22px}.cal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.org-grid{grid-template-columns:1fr}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:white}.layout{display:block}aside,.bar,.hero .toolbar,.filters,.pager,.btn,dialog,#mobile-toggle{display:none!important}main{padding:0}.hero{background:white;color:#173957;border:1px solid #b0c5dc;box-shadow:none;padding:10px;margin-bottom:8px}.hero p{color:#596f86}.card,.panel{box-shadow:none;break-inside:avoid}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:1fr 1fr}.table-wrap{overflow:visible}table{min-width:0;font-size:10px}td,th{white-space:normal;padding:5px}.print-only{display:block;font-size:11px;color:#45617e;margin-bottom:8px}.cal-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+</style></head>
+<body><div class="layout">
+<aside id="side"><div class="brand">DNU</div><div class="brand-sub">Quản trị doanh nghiệp</div>
+<a class="nav-item" href="/cham-cong"><span class="ico">▦</span>Điều hành</a>
+<a class="nav-item" id="staffLink" href="/cham-cong?dnu_dir_staff=1"><span class="ico">♙</span>Giám sát nhân viên</a>
+<div class="nav-label">BÁO CÁO &amp; GIÁM SÁT</div>
+<button class="nav-item" data-tab="report"><span class="ico">▥</span>Báo cáo điều hành</button>
+<button class="nav-item" data-tab="alerts"><span class="ico">!</span>Trung tâm cảnh báo</button>
+<button class="nav-item" data-tab="org"><span class="ico">⊞</span>Cơ cấu tổ chức</button>
+<button class="nav-item" data-tab="schedule"><span class="ico">▤</span>Lịch ca 7 ngày tới</button>
+<button class="nav-item" data-tab="finance"><span class="ico">₫</span>Quỹ lương phòng ban</button>
+<div class="nav-label">NGHIỆP VỤ</div>
+<a class="nav-item" id="payLink" href="/cham-cong?fbi_payroll=1"><span class="ico">✓</span>Duyệt lương</a>
+<a class="nav-item" id="reviewLink" href="/dnu/attendance-review"><span class="ico">▣</span>Đối soát phòng ban</a>
+<a class="nav-item aside-bottom" href="/cham-cong"><span class="ico">←</span>Về trang Giám đốc</a>
+</aside>
+<main><div class="bar"><button class="btn" id="mobile-toggle" aria-label="Mở menu">☰</button><span id="crumb" class="crumb">Giám đốc / Báo cáo điều hành</span><div class="who"><span class="avatar" id="avatar">GD</span><div><b id="who">Giám đốc</b><small>Điều hành doanh nghiệp</small></div></div></div>
+<section class="hero"><div><h1 id="title">Báo cáo điều hành</h1><p id="subtitle">Dữ liệu tổng hợp từ hệ thống DNU</p></div><div class="toolbar"><label>Kỳ báo cáo<input class="control" type="month" id="month"></label><button class="btn" id="reload">Làm mới</button><button class="btn" id="csv" disabled>Xuất CSV</button><button class="btn" id="print" disabled>In báo cáo / PDF</button></div></section>
+<div id="notice" class="notice hidden" role="status"></div>
+<div class="filters" id="filters" hidden><label>Phòng ban <select class="control" id="dept"><option value="">Tất cả phòng ban</option></select></label><label id="kindWrap" class="hidden">Loại cảnh báo <select id="kind" class="control"><option value="all">Tất cả</option><option value="missing">Thiếu bản ghi</option><option value="draft">Chưa xác nhận</option><option value="incomplete">Thiếu giờ</option><option value="late">Đi muộn</option><option value="early">Về sớm</option><option value="duplicate">Trùng bản ghi</option><option value="unplanned">Có công chưa phân ca</option><option value="requests">Đơn chờ</option><option value="manager">Chưa rõ quản lý</option><option value="pay">Thắc mắc / trùng phiếu lương</option></select></label><input class="control hidden" id="search" type="search" placeholder="Tìm nhân viên, mã, quản lý..." aria-label="Tìm kiếm"><span class="grow"></span><span class="muted" id="scope"></span></div>
+<div class="print-only" id="printScope"></div>
+<div id="loading">Đang tải dữ liệu từ Odoo…</div><div id="view" aria-live="polite"></div></main></div>
+<dialog id="dialog"><div class="dialog-head"><strong id="dialogTitle"></strong><button class="btn" id="close">Đóng ×</button></div><div class="dialog-body" id="dialogBody"></div></dialog>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),E=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])),N=v=>Number(v||0).toLocaleString('vi-VN',{maximumFractionDigits:2}),money=v=>Number(v||0).toLocaleString('vi-VN',{maximumFractionDigits:0})+' đ',date=s=>s?String(s).slice(0,10).split('-').reverse().join('/'):'—';
+const tabs={report:['Báo cáo điều hành','So sánh tình hình công và nhân sự giữa hai kỳ'],alerts:['Trung tâm cảnh báo','Xem các trường hợp cần rà soát, theo từng phòng ban'],org:['Cơ cấu tổ chức','Theo dõi phân công quản lý và nhân sự hiện tại'],schedule:['Lịch ca 7 ngày tới','Theo dõi ca đã được phân sau hôm nay'],finance:['Quỹ lương phòng ban','Số tiền và trạng thái phiếu lương đã lưu trong hệ thống']};
+const kinds={missing:'Thiếu bản ghi',draft:'Chưa xác nhận',incomplete:'Thiếu giờ',late:'Đi muộn',early:'Về sớm',duplicate:'Trùng bản ghi',unplanned:'Có công chưa phân ca',requests:'Đơn chờ',manager:'Chưa rõ quản lý',pay:'Thắc mắc / trùng phiếu'};
+const roles={staff:'Nhân viên',head:'Trưởng phòng',chief:'Kế toán trưởng',accounting_staff:'Kế toán viên',director:'Giám đốc'};
+const statuses={dang_lam_viec:'Đang làm việc',tam_nghi:'Tạm nghỉ',nghi_viec:'Đã nghỉ việc'};
+const hasStaffDetail=true;
+let q=new URLSearchParams(location.search),tab=tabs[q.get('tab')]?q.get('tab'):'report',data=null,seq=0,page=0,selectedDay=0,printAll=false,csvRows=[];
+const fmtMonth=s=>s?s.slice(5)+'/'+s.slice(0,4):'';
+function norm(v){return String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function deptName(id){return data.departments.find(d=>d.id===Number(id))?.name||'Chưa phân phòng'}
+function currentDepts(){return data.departments.filter(d=>!$('dept').value||String(d.id)===$('dept').value)}
+function people(){const dept=$('dept').value,k=norm($('search').value);return data.employees.filter(p=>(!dept||String(p.dept)===dept)&&(!k||norm([p.name,p.code,p.manager,p.position].join(' ')).includes(k)))}
+function sum(list,key,section){return list.reduce((a,d)=>a+Number((section?d[section]?.[key]:d[key])||0),0)}
+function pair(label,a,b,format=N){const peak=Math.max(1,a,b);return '<div class="compare-row"><b>'+E(label)+'</b><div class="bars">'+[[a,''],[b,'prev']].map(([v,cl])=>'<div class="bar-line"><div class="bar-track"><div class="bar-fill '+cl+'" style="width:'+Math.max(0,100*v/peak)+'%"></div></div><span>'+E(format(v))+'</span></div>').join('')+'</div></div>'}
+function kpi(label,v,sub){return '<article class="card"><div class="label">'+E(label)+'</div><strong>'+E(v)+'</strong><small>'+E(sub)+'</small></article>'}
+function panel(title,sub,content){return '<section class="panel"><h2>'+E(title)+'</h2><p>'+E(sub)+'</p>'+content+'</section>'}
+function table(headers,rows){return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+E(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+(rows.length?'':'<tr><td colspan="'+headers.length+'">Không có dữ liệu phù hợp.</td></tr>')+'</tbody></table></div>'}
+function warn(v){return '<span class="'+(v?'bad':'muted')+'">'+N(v)+'</span>'}
+function ratio(c,p){return p?N(100*c/p)+'%':'—'}
+function delta(a,b){return N(a-b)+(a>b?' ↑':a<b?' ↓':'')}
+function pagination(total){const max=Math.max(1,Math.ceil(total/15));return printAll?'':'<div class="pager"><span>'+N(total)+' bản ghi</span><div><button class="btn" id="prev" '+(page===0?'disabled':'')+'>Trước</button><span>'+N(page+1)+' / '+N(max)+'</span><button class="btn" id="next" '+(page>=max-1?'disabled':'')+'>Sau</button></div></div>'}
+function slice(arr){page=Math.max(0,Math.min(page,Math.max(0,Math.ceil(arr.length/15)-1)));return printAll?arr:arr.slice(page*15,page*15+15)}
+function report(){const ds=currentDepts(),C=k=>sum(ds,k,'current'),P=k=>sum(ds,k,'previous'),active=sum(ds,'active'),joined=sum(ds,'new'),cov=ratio(C('covered'),C('planned'));csvRows=[['Phòng ban','Đang làm việc hiện tại','Vào làm trong kỳ','Ca phân','Có bản ghi','Thiếu bản ghi','Chưa xác nhận','Thiếu giờ','Đi muộn','Về sớm','Trùng ca','Giờ xác nhận kỳ này','Giờ xác nhận kỳ trước','Công xác nhận kỳ này','Công xác nhận kỳ trước'],...ds.map(d=>[d.name,d.active,d.new,d.current.planned,d.current.covered,d.current.missing,d.current.draft,d.current.incomplete,d.current.late,d.current.early,d.current.duplicate,d.current.hours,d.previous.hours,d.current.credit,d.previous.credit])];
+return '<div class="cards">'+kpi('Nhân sự đang làm việc',N(active),N(joined)+' người có ngày vào làm trong kỳ')+kpi('Giờ công xác nhận',N(C('hours'))+' h','Chênh lệch kỳ trước: '+delta(C('hours'),P('hours'))+' h')+kpi('Ca đã phân có bản ghi',cov,N(C('covered'))+' / '+N(C('planned'))+' ca đã qua')+kpi('Ca thiếu bản ghi',N(C('missing')),N(C('draft'))+' ca có công chưa xác nhận')+'</div>'+
+'<div class="grid">'+panel('So sánh hai kỳ','So sánh ngày đã kết thúc, không tính hôm nay đang diễn ra','<div class="legend"><span><i style="background:#4782c8"></i>Kỳ đang xem</span><span><i style="background:#a5bedb"></i>Kỳ trước</span></div><div class="compare">'+pair('Giờ xác nhận',C('hours'),P('hours'))+pair('Công xác nhận',C('credit'),P('credit'))+pair('Ca đã phân',C('planned'),P('planned'))+pair('Thiếu bản ghi',C('missing'),P('missing'))+pair('Đi muộn',C('late'),P('late'))+'</div>')+
+panel('Mức ghi nhận công theo phòng','Tỷ lệ có bản ghi trên ca đã phân, không phải tỷ lệ đủ công','<div class="compare">'+ds.map(d=>'<div class="compare-row"><b>'+E(d.name)+'</b><div class="bar-line"><div class="bar-track"><div class="bar-fill" style="width:'+(d.current.planned?100*d.current.covered/d.current.planned:0)+'%"></div></div><span>'+E(ratio(d.current.covered,d.current.planned))+'</span></div></div>').join('')+'</div>')+'</div>'+
+panel('Báo cáo chi tiết phòng ban','Phòng ban và cơ cấu theo hồ sơ hiện tại; các nhóm cảnh báo có thể trùng trên cùng một ca.',table(['Phòng ban','Nhân sự','Vào làm','Ca phân','Có bản ghi','Thiếu bản ghi','Nháp','Thiếu giờ','Muộn / sớm','Giờ kỳ này','Giờ kỳ trước','Công'],ds.map(d=>['<b>'+E(d.name)+'</b>',N(d.active),N(d.new),N(d.current.planned),E(ratio(d.current.covered,d.current.planned)),warn(d.current.missing),warn(d.current.draft),warn(d.current.incomplete),N(d.current.late)+' / '+N(d.current.early),N(d.current.hours),N(d.previous.hours),N(d.current.credit)])))+
+'<p class="note">Ca có nhiều công xác nhận cùng ngày/ca được loại khỏi tổng giờ và công để tránh cộng trùng. Không có lịch không mặc nhiên là nghỉ không phép.</p>';
+}
+function alertCount(p,k){if(k==='requests')return p.requests;if(k==='manager')return p.without_manager?1:0;if(k==='pay')return p.pay_issue;return p.current[k]||0}
+function alerts(){const k=$('kind').value,ps=people(),keys=Object.keys(kinds),tot=p=>keys.reduce((a,x)=>a+alertCount(p,x),0),arr=ps.filter(p=>k==='all'?tot(p)>0:alertCount(p,k)>0).sort((a,b)=>(b.current.missing+b.current.duplicate+b.current.incomplete)-(a.current.missing+a.current.duplicate+a.current.incomplete)||tot(b)-tot(a)||a.name.localeCompare(b.name,'vi'));
+csvRows=[['Nhân viên','Mã','Phòng ban','Quản lý',...keys.map(x=>kinds[x])],...arr.map(p=>[p.name,p.code,deptName(p.dept),p.manager,...keys.map(x=>alertCount(p,x))])];
+return '<div class="cards">'+kpi('Nhân viên có vấn đề',N(arr.length),'Theo bộ lọc hiện tại')+kpi('Thiếu bản ghi',N(ps.reduce((a,p)=>a+p.current.missing,0)),'Ca đã phân, ngày đã kết thúc')+kpi('Đơn đang chờ',N(ps.reduce((a,p)=>a+p.requests,0)),'Đơn có ngày nghiệp vụ trong kỳ')+kpi('Cần xác minh quản lý',N(ps.filter(p=>p.without_manager).length),'Hồ sơ đang làm việc')+'</div>'+
+panel('Danh sách cần rà soát','Giám đốc chỉ giám sát tại đây; xác nhận công, đơn và lương vẫn theo phân quyền hiện tại.',table(['Nhân viên','Phòng ban / quản lý','Ca thiếu / nháp','Thiếu giờ / trùng','Muộn / sớm','Công ngoài lịch','Đơn chờ','Lương cần rà soát','Thao tác'],slice(arr).map(p=>['<b>'+E(p.name)+'</b><small>'+E(p.code)+'</small>',E(deptName(p.dept))+'<small>'+E(p.manager)+(p.without_manager?' <span class="badge red">Cần kiểm tra</span>':'')+'</small>',warn(p.current.missing)+' / '+warn(p.current.draft),warn(p.current.incomplete)+' / '+warn(p.current.duplicate),N(p.current.late)+' / '+N(p.current.early),warn(p.current.unplanned),warn(p.requests),warn(p.pay_issue),'<button class="btn" data-person="'+p.id+'">Chi tiết</button>']))+pagination(arr.length));
+}
+function org(){const ps=people(),active=ps.filter(p=>p.active),ds=currentDepts(),heads=data.employees.filter(p=>p.active&&p.manager_id===data.director_id&&(!$('dept').value||String(p.dept)===$('dept').value));csvRows=[['Nhân viên','Mã','Phòng ban','Chức vụ','Vai trò','Quản lý trực tiếp','Ngày vào làm','Trạng thái'],...ps.map(p=>[p.name,p.code,deptName(p.dept),p.position,roles[p.role]||p.role,p.manager,p.join_date,statuses[p.status]||p.status])];
+return '<div class="cards">'+kpi('Đang làm việc',N(active.length),'Theo trạng thái hồ sơ hiện tại')+kpi('Vào làm trong kỳ',N(ps.filter(p=>p.joined).length),'Theo ngày vào làm đã lưu')+kpi('Tạm nghỉ / nghỉ việc',N(ps.filter(p=>!p.active).length),'Trạng thái hiện tại, không phải số nghỉ trong kỳ')+kpi('Thiếu quản lý hợp lệ',N(ps.filter(p=>p.without_manager).length),'Cần kiểm tra hồ sơ quản lý')+'</div>'+
+panel('Cơ cấu báo cáo trực tiếp','Mối quan hệ lấy từ trường quản lý trực tiếp đã lưu, không tự suy diễn.', '<div class="org-root"><div><strong>'+E(data.name)+'</strong><small>Giám đốc</small></div><span>'+N(heads.length)+' cấp dưới trực tiếp trong phạm vi lọc</span></div><div class="org-grid">'+heads.map(p=>'<article class="org-node"><b>'+E(p.name)+'</b><small>'+E(p.position)+' · '+E(deptName(p.dept))+'</small><span>'+N(data.employees.filter(x=>x.active&&x.manager_id===p.id).length)+' nhân viên báo cáo trực tiếp đang làm việc</span><button data-manager="'+p.id+'" class="btn">Xem cấp dưới</button></article>').join('')+(heads.length?'':'<div class="empty">Chưa có cấp dưới trực tiếp phù hợp bộ lọc.</div>')+'</div>')+
+panel('Danh bạ quản lý','Tìm tên nhân viên, chức vụ và người quản lý trực tiếp.',table(['Nhân viên','Phòng ban','Chức vụ / vai trò','Quản lý','Ngày vào làm','Trạng thái'],slice(ps).map(p=>['<b>'+E(p.name)+'</b><small>'+E(p.code)+'</small>',E(deptName(p.dept)),E(p.position)+'<small>'+E(roles[p.role]||'Chưa phân quyền')+'</small>',E(p.manager)+(p.without_manager?' <span class="badge red">Cần kiểm tra</span>':''),E(date(p.join_date)),E(statuses[p.status]||p.status)]))+pagination(ps.length));
+}
+function schedule(){const ds=currentDepts(),id=$('dept').value,days=data.upcoming,day=days[selectedDay]||days[0],count=d=>id?Number(d.dept[id]||0):d.total,total=days.reduce((a,d)=>a+count(d),0);csvRows=[['Ngày','Phòng ban','Ca đã phân'],...days.flatMap(d=>ds.map(x=>[d.date,x.name,d.dept[String(x.id)]||0]))];
+return '<div class="cards cards-small">'+kpi('Ca đã phân trong 7 ngày',N(total),'Từ ngày mai, theo phòng ban đã chọn')+kpi('Ngày có ca đã phân',N(days.filter(d=>count(d)>0).length)+' / 7','Chỉ tính lịch đã lưu')+kpi('Ngày đang xem',date(day.date),N(count(day))+' ca đã phân')+'</div>'+
+panel('Lịch phân ca sắp tới','Bấm từng ngày để xem số ca theo phòng ban. Không có lịch không đồng nghĩa vắng mặt.', '<div class="cal-grid">'+days.map((d,i)=>'<button class="cal-day '+(selectedDay===i?'selected':'')+'" data-cal="'+i+'"><b>'+E(date(d.date))+'</b><strong>'+N(count(d))+'</strong><small>ca đã phân</small></button>').join('')+'</div>'+
+table(['Phòng ban','Ca đã phân ngày '+date(day.date),'Tình trạng lịch'],ds.map(d=>{const n=day.dept[String(d.id)]||0;return ['<b>'+E(d.name)+'</b>',N(n),n?'<span class="badge green">Đã có lịch</span>':'<span class="badge">Chưa có lịch</span>']})))+
+panel('Lịch cả tuần theo phòng','Số ca phân lưu trong hệ thống, không phải số người sẽ đến làm.',table(['Phòng ban',...days.map(d=>date(d.date)),'Tổng'],ds.map(d=>[E(d.name),...days.map(x=>N(x.dept[String(d.id)]||0)),N(days.reduce((a,x)=>a+Number(x.dept[String(d.id)]||0),0))])));
+}
+function finance(){const ds=currentDepts(),P=k=>sum(ds,k,'pay');if(!data.pay_available){csvRows=[];return panel('Quỹ lương chưa khả dụng','Tài khoản không có quyền đọc phiếu lương qua ORM hiện tại.','<div class="empty">Không vượt quyền để lấy số liệu lương.</div>')}csvRows=[['Phòng ban','Phiếu nháp','Chờ ký','Tiền chờ ký','Đã ký chưa phát','Tiền đã ký chưa phát','Đã ghi nhận phát','Tiền đã ghi nhận phát','Thắc mắc','Trùng phiếu','Phiếu cũ'],...ds.map(d=>[d.name,d.pay.draft,d.pay.waiting,d.pay.waiting_money,d.pay.signed,d.pay.signed_money,d.pay.paid,d.pay.paid_money,d.pay.disputed,d.pay.duplicates,d.pay.legacy])];
+return '<div class="cards">'+kpi('Chờ Giám đốc ký',money(P('waiting_money')),N(P('waiting'))+' phiếu chờ ký')+kpi('Đã ký, chưa phát',money(P('signed_money')),N(P('signed'))+' phiếu chưa ghi nhận phát')+kpi('Đã ghi nhận phát',money(P('paid_money')),N(P('paid'))+' phiếu đã ghi nhận phát')+kpi('Phiếu có thắc mắc / trùng',N(P('disputed')+P('duplicates')),N(P('disputed'))+' thắc mắc · '+N(P('duplicates'))+' nhân viên có nhiều phiếu')+'</div>'+
+panel('Phân bổ quỹ lương theo phòng ban','Số thực lĩnh đã lưu, không gồm Giám đốc, không gồm phiếu hủy hoặc trùng; không tự xác nhận thanh toán.',table(['Phòng ban','Nháp','Chờ ký','Tiền chờ ký','Đã ký chưa phát','Đã ghi nhận phát','Có thắc mắc','Trùng phiếu'],ds.map(d=>['<b>'+E(d.name)+'</b>',N(d.pay.draft),N(d.pay.waiting),money(d.pay.waiting_money),money(d.pay.signed_money),money(d.pay.paid_money),warn(d.pay.disputed),warn(d.pay.duplicates)])))+
+'<div class="row-actions"><a class="btn" href="/cham-cong?fbi_payroll=1&dnu_dir_month='+encodeURIComponent(data.month)+'">Mở quy trình ký lương</a><a class="btn" href="/dnu/attendance-review?dnu_dir_month='+encodeURIComponent(data.month)+'">Mở hồ sơ đối soát công</a></div><p class="note">Quỹ lương báo cáo theo phòng ban hiện tại. Phiếu nháp, phiếu cũ ngoài quy trình và phiếu trùng không được cộng vào tổng tiền.</p>';
+}
+function personDetail(p){$('dialogTitle').textContent=p.name+' · '+deptName(p.dept);$('dialogBody').innerHTML='<p><b>'+E(p.position)+'</b> · Quản lý trực tiếp: '+E(p.manager)+'</p><h3>Chi tiết các ngày cần kiểm tra</h3>'+table(['Ngày','Ca','Loại','Nội dung'],p.events.map(x=>[E(date(x.date)),E(x.shift),E(kinds[x.kind]||x.kind),E(x.text)]))+(p.events.length>=250?'<p class="note">Hiển thị tối đa 250 mục mỗi nhân viên. Xem lịch công để kiểm tra toàn bộ.</p>':'')+'<h3>Đơn đang chờ trong kỳ</h3>'+table(['Ngày nghiệp vụ','Ca','Loại đơn'],p.request_days.map(x=>[E(date(x.date)),E(x.shift),E(x.kind)]))+(p.request_days.length<p.requests?'<p class="note">Hiển thị 50 đơn đầu tiên; tổng '+N(p.requests)+' đơn.</p>':'')+(p.without_manager?'<p class="notice">Quản lý trực tiếp chưa hợp lệ hoặc không còn đang làm việc.</p>':'')+'<a class="btn" href="'+E(staffURL(p.id))+'">'+(hasStaffDetail?'Mở lịch công nhân viên':'Về trang chấm công')+'</a>';if(!$('dialog').open)$('dialog').showModal()}
+function managerDetail(p){const arr=data.employees.filter(x=>x.manager_id===p.id&&x.id!==p.id);$('dialogTitle').textContent='Cấp dưới của '+p.name;$('dialogBody').innerHTML=table(['Nhân viên','Phòng ban','Chức vụ','Trạng thái'],arr.map(x=>[E(x.name),E(deptName(x.dept)),E(x.position),E(statuses[x.status]||x.status)]));$('dialog').showModal()}
+function staffURL(id){if(!hasStaffDetail)return '/cham-cong';return '/cham-cong?'+new URLSearchParams({dnu_dir_staff:'1',dnu_dir_month:data.month,...(id?{dnu_dir_staff_id:String(id)}:{})})}
+function render(){if(!data)return;
+ $('title').textContent=tabs[tab][0];$('subtitle').textContent=tabs[tab][1];$('crumb').textContent='Giám đốc / '+tabs[tab][0];
+ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
+ $('kindWrap').classList.toggle('hidden',tab!=='alerts');$('search').classList.toggle('hidden',!['alerts','org'].includes(tab));
+ $('scope').textContent=tab==='schedule'?'7 ngày tới, tính từ ngày mai':tab==='org'?'Cơ cấu hiện tại':(data.current_to?date(data.current_from)+' – '+date(data.current_to):'Chưa có ngày kết thúc trong kỳ');
+ $('printScope').textContent='Kỳ '+fmtMonth(data.month)+' · '+($('dept').value?deptName($('dept').value):'Toàn công ty')+' · '+$('scope').textContent+(tab==='alerts'?' · '+$('kind').selectedOptions[0].textContent:'');
+ $('staffLink').href=staffURL();$('payLink').href='/cham-cong?fbi_payroll=1&dnu_dir_month='+encodeURIComponent(data.month);$('reviewLink').href='/dnu/attendance-review?dnu_dir_month='+encodeURIComponent(data.month);
+ $('view').innerHTML=({report,alerts,org,schedule,finance})[tab]();
+ if(tab==='report')$('view').insertAdjacentHTML('afterbegin','<p class="note">Kỳ so sánh: '+E(data.previous_to?date(data.previous_from)+' – '+date(data.previous_to):'Chưa có ngày tương ứng')+'</p>');
+ $('view').querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{const p=data.employees.find(x=>x.id===Number(b.dataset.person));if(p)personDetail(p)});
+ $('view').querySelectorAll('[data-manager]').forEach(b=>b.onclick=()=>{const p=data.employees.find(x=>x.id===Number(b.dataset.manager));if(p)managerDetail(p)});
+ $('view').querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>{selectedDay=Number(b.dataset.cal);render()});
+ if($('prev'))$('prev').onclick=()=>{page--;render()};if($('next'))$('next').onclick=()=>{page++;render()};
+ $('csv').disabled=!csvRows.length;$('print').disabled=false;
+}
+function setTab(next){tab=next;page=0;$('side').classList.remove('open');const params=new URLSearchParams({tab,month:$('month').value});history.replaceState(null,'','/dnu/director/insights?'+params);render()}
+async function load(){const token=++seq;let month=$('month').value;data=null;$('loading').classList.remove('hidden');$('view').innerHTML='';$('notice').classList.add('hidden');$('csv').disabled=$('print').disabled=true;$('reload').disabled=true;
+ try{const r=await fetch('/dnu/director/insights/data?'+new URLSearchParams({month}),{credentials:'same-origin',cache:'no-store'}),v=await r.json();if(!r.ok||v.error)throw Error(v.error||'Không tải được báo cáo.');if(token!==seq)return;data=v;
+  $('month').value=v.month;$('month').max=v.today.slice(0,7);$('who').textContent=v.name||'Giám đốc';$('avatar').textContent=(v.name||'GD').trim().split(/\s+/).slice(-2).map(x=>x[0]).join('');
+  const last=$('dept').value;$('dept').innerHTML='<option value="">Tất cả phòng ban</option>'+v.departments.map(d=>'<option value="'+d.id+'">'+E(d.name)+'</option>').join('');if(v.departments.some(d=>String(d.id)===last))$('dept').value=last;
+  $('filters').hidden=false;
+  if(v.simulation){$('notice').textContent='Kỳ có dữ liệu mô phỏng nghiệp vụ; không dùng làm chứng từ thanh toán thực tế.';$('notice').className='notice'}
+  if(!v.pay_available){$('notice').textContent+=(v.simulation?' ':'')+'Chưa có quyền đọc số liệu lương.';$('notice').className='notice'}
+  page=0;render();history.replaceState(null,'','/dnu/director/insights?'+new URLSearchParams({tab,month:v.month}));
+ }catch(err){if(token===seq){$('notice').textContent=String(err.message||err);$('notice').className='notice err';$('filters').hidden=true}}
+ finally{if(token===seq){$('loading').classList.add('hidden');$('reload').disabled=false}}
+}
+function csvCell(v){let t=String(v??'');if(typeof v!=='number'&&/^[\s]*[=+\-@\t\r\n]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}
+$('csv').onclick=()=>{if(!data||!csvRows.length)return;const meta=[['DNU',tabs[tab][0]],['Kỳ',data.month],['Phạm vi',$('dept').value?deptName($('dept').value):'Toàn công ty'],['Dữ liệu mô phỏng',data.simulation?'Có':'Không phát hiện đánh dấu'],[]];const blob=new Blob(['\ufeff'+[...meta,...csvRows].map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='DNU-'+tab+'-'+data.month+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('print').onclick=()=>{if(!data)return;printAll=true;render();window.print();printAll=false;render()};
+$('close').onclick=()=>$('dialog').close();document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$('mobile-toggle').onclick=()=>$('side').classList.toggle('open');
+$('month').value=/^\d{4}-\d{2}$/.test(q.get('month')||'')?q.get('month'):'';$('month').onchange=()=>{if($('month').value)load()};$('reload').onclick=load;
+for(const id of ['dept','kind','search'])$(id).addEventListener(id==='search'?'input':'change',()=>{page=0;render()});
+if(!hasStaffDetail)$('staffLink').classList.add('hidden');
+load();
+})();
+</script>
+
+
+<!-- DNU_DIRECTOR_SNOW_CANVAS_V2 -->
+<style>
+body.dnu-director-snow-canvas-mode #dnu-snow,body.dnu-director-snow-canvas-mode #dnu-director-snow-layer{display:none!important}
+#dnu-director-snow-canvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;z-index:2147483000!important;pointer-events:none!important;opacity:1!important;display:block!important;background:transparent!important}
+#dnuDirectorSnowBoardToggle{display:flex;align-items:center;gap:7px;color:#fff;font-size:12px;font-weight:650;border:1px solid #ffffff65;background:#ffffff19;border-radius:9px;padding:8px 11px;white-space:nowrap;cursor:pointer}
+#dnuDirectorSnowBoardToggle input{width:15px;height:15px;accent-color:#92c5ff;margin:0}
+@media print{#dnu-director-snow-canvas,#dnuDirectorSnowBoardToggle{display:none!important}}
+</style>
+<script>
+(()=>{'use strict';
+const standalone=true;
+const key='dnuDirectorSnowCanvasV2',id='dnu-director-snow-canvas';
+let enabled=true;try{enabled=localStorage.getItem(key)!=='off'}catch{}
+const director=()=>standalone||(typeof D!=='undefined'&&D?.dnu_org===true&&D.role==='director');
+let canvas=null,ctx=null,flakes=[],raf=0,last=0,w=0,h=0,dpr=1;
+const random=(a,b)=>a+Math.random()*(b-a);
+function seed(initial){
+ const radius=random(5,11);
+ return {x:random(-10,w+10),y:initial?random(0,h):random(-80,-12),r:radius,speed:random(28,72),dx:random(-13,13),phase:random(0,Math.PI*2),rot:random(0,Math.PI*2),spin:random(-.6,.6),alpha:random(.70,.96)};
+}
+function resize(){
+ if(!canvas||!ctx)return;
+ w=Math.max(1,window.innerWidth);h=Math.max(1,window.innerHeight);dpr=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ flakes=Array.from({length:w<760?30:66},()=>seed(true));last=0;
+}
+function draw(f){
+ ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.globalAlpha=f.alpha;ctx.lineCap='round';ctx.lineJoin='round';
+ // Six-point snowflakes with dark-blue outline for visibility on white cards.
+ ctx.beginPath();
+ for(let a=0;a<6;a++){
+  const t=a*Math.PI/3,ux=Math.cos(t),uy=Math.sin(t),px=-uy,py=ux,R=f.r;
+  ctx.moveTo(0,0);ctx.lineTo(ux*R,uy*R);
+  ctx.moveTo(ux*R*.57,uy*R*.57);
+  ctx.lineTo(ux*R*.79+px*R*.25,uy*R*.79+py*R*.25);
+  ctx.moveTo(ux*R*.57,uy*R*.57);
+  ctx.lineTo(ux*R*.79-px*R*.25,uy*R*.79-py*R*.25);
+ }
+ ctx.strokeStyle='rgba(48,112,174,.78)';ctx.lineWidth=2.6;ctx.stroke();
+ ctx.strokeStyle='#f8fdff';ctx.lineWidth=1.25;ctx.stroke();ctx.restore();
+}
+function paint(now){
+ if(!canvas||!ctx)return;
+ const dt=last?Math.min(.05,Math.max(0,(now-last)/1000)):0;
+ last=now;ctx.clearRect(0,0,w,h);
+ for(let i=0;i<flakes.length;i++){
+  let f=flakes[i];f.y+=f.speed*dt;f.phase+=.85*dt;f.x+=(f.dx+12*Math.sin(f.phase))*dt;f.rot+=f.spin*dt;
+  if(f.y>h+20){f=flakes[i]=seed(false)}
+  if(f.x<-20)f.x=w+20;else if(f.x>w+20)f.x=-20;
+  draw(f);
+ }
+}
+function tick(now){
+ raf=0;
+ if(!enabled||!director()||document.hidden||!canvas?.isConnected){last=0;return}
+ paint(now);raf=requestAnimationFrame(tick);
+}
+function start(){
+ if(!enabled||!director())return;
+ if(!canvas?.isConnected){
+  canvas=document.createElement('canvas');canvas.id=id;
+  canvas.setAttribute('aria-hidden','true');canvas.setAttribute('role','presentation');
+  canvas.style.setProperty('pointer-events','none','important');
+  canvas.style.setProperty('display','block','important');
+  canvas.style.setProperty('z-index','2147483000','important');
+  ctx=canvas.getContext('2d');
+  if(!ctx){canvas=null;return}
+  document.body.appendChild(canvas);resize();paint(performance.now());
+ }
+ if(!document.hidden&&!raf){last=0;raf=requestAnimationFrame(tick)}
+}
+function stop(){
+ if(raf){cancelAnimationFrame(raf);raf=0}last=0;
+ if(canvas){canvas.remove();canvas=null;ctx=null}flakes=[];
+}
+function sync(){
+ if(!director()){document.body.classList.remove('dnu-director-snow-canvas-mode');stop();return}
+ document.body.classList.add('dnu-director-snow-canvas-mode');
+ if(standalone){
+  const tools=document.querySelector('.hero .toolbar');
+  if(tools&&!document.getElementById('dnuDirectorSnowBoardToggle')){
+   const label=document.createElement('label');label.id='dnuDirectorSnowBoardToggle';
+   const input=document.createElement('input');input.type='checkbox';input.id='dnuDirectorSnowBoardCheck';
+   label.append(input,document.createTextNode('❄ Tuyết rơi'));tools.appendChild(label);
+  }
+ }
+ const wrap=document.getElementById('dnuDirSnowWrap');if(wrap)wrap.hidden=false;
+ for(const name of ['dnuDirSnow','dnuSnowToggle','dnuDirectorSnowBoardCheck']){
+  const x=document.getElementById(name);if(x){x.checked=enabled;x.title=enabled?'Tuyết đang bật - bấm để tắt':'Bấm để bật tuyết'}
+ }
+ // User explicitly requested this effect; the checkbox controls motion directly.
+ // Canvas is independent of CSS animation and the OS's reduced-motion stylesheet.
+ if(enabled)start();else stop();
+}
+function set(v){enabled=!!v;try{localStorage.setItem(key,enabled?'on':'off')}catch{}sync()}
+document.addEventListener('change',e=>{
+ if(!director()||!['dnuDirSnow','dnuSnowToggle','dnuDirectorSnowBoardCheck'].includes(e.target?.id))return;
+ e.stopImmediatePropagation();set(e.target.checked);
+},true);
+window.addEventListener('storage',e=>{if(e.key===key){enabled=e.newValue!=='off';sync()}});
+window.addEventListener('resize',()=>{if(canvas){resize();paint(performance.now())}},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf){cancelAnimationFrame(raf);raf=0}last=0}else sync()});
+let pending=false;const watch=new MutationObserver(()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;sync()})});
+watch.observe(document.body,{childList:true,subtree:true});sync();
+})();
+</script>
+<!-- /DNU_DIRECTOR_SNOW_CANVAS_V2 -->
+</body></html>

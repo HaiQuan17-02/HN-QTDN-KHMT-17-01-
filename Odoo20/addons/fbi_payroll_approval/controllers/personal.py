@@ -17,6 +17,7 @@ def own_employee(env):
 def own_domain(env):
     employee=own_employee(env)
     if not employee:raise AccessError('Tài khoản chưa liên kết đúng một hồ sơ nhân viên.')
+    if employee.dnu_workflow_role=='director':return [('id','=',0)] # DNU_DIRECTOR_EXCLUDE_PERSONAL_V2
     return [('nhan_vien_id','=',employee.id),('nhan_vien_id.user_id','=',env.uid),
             ('nhan_vien_id.ma_dinh_danh','not like','FBI-DEMO-KT-%'),
             '|','&','&',('fbi_recipient_id','=',env.uid),('fbi_published_at','!=',False),('state','in',['xac_nhan','da_thanh_toan']),

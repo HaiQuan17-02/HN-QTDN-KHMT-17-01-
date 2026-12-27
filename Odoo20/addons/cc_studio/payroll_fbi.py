@@ -85,7 +85,7 @@ class FbiBangLuong(models.Model):
         ], order='ngay_bat_dau desc, id desc', limit=1)
 
     def _get_payroll_values(self, require_config=False, prefetched_data=None):
-        vals = super()._get_payroll_values(require_config=require_config, prefetched_data=None)
+        vals = super()._get_payroll_values(require_config=require_config, prefetched_data=prefetched_data)
         vals.setdefault('thuc_linh', 0.0)
         # Legacy computed draft should also never subtract disciplinary fines.
         if vals.get('tong_luong') is not None:

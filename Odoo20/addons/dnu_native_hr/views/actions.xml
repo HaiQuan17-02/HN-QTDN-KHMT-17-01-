@@ -1,0 +1,115 @@
+<odoo>
+ <record id="action_overview" model="ir.actions.client">
+   <field name="name">Tổng quan</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'overview'}"/>
+ </record>
+ <record id="action_attendance" model="ir.actions.client">
+   <field name="name">Bảng công ngày</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'attendance'}"/>
+ </record>
+ <record id="action_schedule" model="ir.actions.client">
+   <field name="name">Lịch phân ca</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'schedule'}"/>
+ </record>
+ <record id="action_monthly" model="ir.actions.client">
+   <field name="name">Tổng hợp tháng</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'monthly'}"/>
+ </record>
+ <record id="action_requests" model="ir.actions.client">
+   <field name="name">Đơn từ</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'requests'}"/>
+ </record>
+ <record id="action_camera" model="ir.actions.client">
+   <field name="name">Chấm công khuôn mặt</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'camera'}"/>
+ </record>
+ <record id="action_history" model="ir.actions.client">
+   <field name="name">Lịch sử khuôn mặt</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'history'}"/>
+ </record>
+ <record id="action_accounts" model="ir.actions.client">
+   <field name="name">Quản lý tài khoản</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'accounts'}"/>
+ </record>
+ <record id="action_payroll" model="ir.actions.client">
+   <field name="name">Lương doanh nghiệp</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'payroll'}"/>
+ </record>
+ <record id="action_personal" model="ir.actions.client">
+   <field name="name">Lương của tôi</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'personal'}"/>
+ </record>
+ <record id="action_review" model="ir.actions.client">
+   <field name="name">Đối soát phòng ban</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'review'}"/>
+ </record>
+ <record id="action_director" model="ir.actions.client">
+   <field name="name">Điều hành doanh nghiệp</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'director'}"/>
+ </record>
+ <record id="action_insights" model="ir.actions.client">
+   <field name="name">Báo cáo điều hành</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'insights'}"/>
+ </record>
+ <record id="action_hr" model="ir.actions.client">
+   <field name="name">Hồ sơ nhân viên</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'hr'}"/>
+ </record>
+ <record id="action_chat" model="ir.actions.client">
+   <field name="name">DNU AI</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'chat'}"/>
+ </record>
+ <record id="action_notifications" model="ir.actions.client">
+   <field name="name">Thông báo</field>
+   <field name="tag">dnu_native_hr.workspace</field>
+   <field name="params" eval="{'page':'notifications'}"/>
+ </record>
+ <record id="cc_studio.home" model="ir.ui.menu">
+   <field name="name">DNU · Quản trị nhân sự</field>
+   <field name="action" ref="action_overview"/>
+ </record>
+ <menuitem id="cc_studio.home" name="DNU · Quản trị nhân sự" action="action_overview" groups="base.group_user" sequence="1"/>
+ <menuitem id="menu_overview" name="Tổng quan" parent="cc_studio.home" action="action_overview" sequence="0" groups="base.group_user"/>
+ <menuitem id="menu_attendance" name="Bảng công ngày" parent="cc_studio.home" action="action_attendance" sequence="10" groups="base.group_user"/>
+ <menuitem id="menu_schedule" name="Lịch phân ca" parent="cc_studio.home" action="action_schedule" sequence="20" groups="base.group_user"/>
+ <menuitem id="menu_monthly" name="Tổng hợp tháng" parent="cc_studio.home" action="action_monthly" sequence="30" groups="base.group_user"/>
+ <menuitem id="menu_requests" name="Đơn từ" parent="cc_studio.home" action="action_requests" sequence="40" groups="base.group_user"/>
+ <menuitem id="menu_camera" name="Chấm công khuôn mặt" parent="cc_studio.home" action="action_camera" sequence="50" groups="base.group_user"/>
+ <menuitem id="menu_history" name="Lịch sử khuôn mặt" parent="cc_studio.home" action="action_history" sequence="60" groups="base.group_system"/>
+ <menuitem id="menu_accounts" name="Quản lý tài khoản" parent="cc_studio.home" action="action_accounts" sequence="70" groups="base.group_system"/>
+ <menuitem id="menu_payroll" name="Lương doanh nghiệp" parent="cc_studio.home" action="action_payroll" sequence="80" groups="base.group_system,cham_cong_tinh_luong.group_cham_cong_ke_toan,fbi_payroll_approval.group_fbi_payroll_director"/>
+ <menuitem id="menu_personal" name="Lương của tôi" parent="cc_studio.home" action="action_personal" sequence="90" groups="cham_cong_tinh_luong.group_cham_cong_self_service"/>
+ <menuitem id="menu_review" name="Đối soát phòng ban" parent="cc_studio.home" action="action_review" sequence="100" groups="base.group_system,cham_cong_tinh_luong.group_cham_cong_ke_toan,fbi_payroll_approval.group_fbi_payroll_director,dnu_attendance_review.group_accounting_staff"/>
+ <menuitem id="menu_director" name="Điều hành doanh nghiệp" parent="cc_studio.home" action="action_director" sequence="110" groups="fbi_payroll_approval.group_fbi_payroll_director"/>
+ <menuitem id="menu_insights" name="Báo cáo điều hành" parent="cc_studio.home" action="action_insights" sequence="120" groups="fbi_payroll_approval.group_fbi_payroll_director"/>
+ <menuitem id="menu_hr" name="Nhân sự" parent="cc_studio.home" action="nhan_su.action_nhan_vien" sequence="130" groups="nhan_su.group_nhan_su_nhan_su,nhan_su.group_nhan_su_quan_tri"/>
+ <menuitem id="menu_chat" name="DNU AI" parent="cc_studio.home" action="action_chat" sequence="140" groups="base.group_user"/>
+ <menuitem id="menu_notifications" name="Thông báo" parent="cc_studio.home" action="action_notifications" sequence="150" groups="base.group_user"/>
+ <record id="cc_studio.fbi_payroll_home" model="ir.ui.menu"><field name="action" ref="action_payroll"/></record>
+ <record id="cc_studio.fbi_accounting_menu" model="ir.ui.menu"><field name="action" ref="action_payroll"/></record>
+ <record id="nhan_su.menu_nhan_vien" model="ir.ui.menu"><field name="action" ref="nhan_su.action_nhan_vien"/></record>
+ <record id="cham_cong_tinh_luong.menu_bang_luong_cua_toi" model="ir.ui.menu"><field name="action" ref="action_personal"/></record>
+ <menuitem id="menu_hr_profile" name="Hồ sơ nhân viên" parent="menu_hr" sequence="0" action="nhan_su.action_nhan_vien" groups="nhan_su.group_nhan_su_nhan_su,nhan_su.group_nhan_su_quan_tri"/>
+ <menuitem id="menu_hr_dashboard" name="Dashboard nhân sự" parent="menu_hr" sequence="10" action="nhan_su.action_dashboard_nhan_su_server" groups="nhan_su.group_nhan_su_nhan_su,nhan_su.group_nhan_su_quan_tri"/>
+ <menuitem id="menu_hr_dept" name="Phòng ban" parent="menu_hr" sequence="20" action="nhan_su.action_don_vi" groups="nhan_su.group_nhan_su_nhan_su,nhan_su.group_nhan_su_quan_tri"/>
+ <menuitem id="menu_hr_positions" name="Chức vụ" parent="menu_hr" sequence="30" action="nhan_su.action_chuc_vu" groups="nhan_su.group_nhan_su_nhan_su,nhan_su.group_nhan_su_quan_tri"/>
+ <menuitem id="menu_hr_history" name="Quá trình công tác" parent="menu_hr" sequence="40" action="nhan_su.action_lich_su_cong_tac" groups="nhan_su.group_nhan_su_nhan_su,nhan_su.group_nhan_su_quan_tri"/>
+ <menuitem id="menu_hr_certs" name="Chứng chỉ, bằng cấp" parent="menu_hr" sequence="50" action="nhan_su.action_danh_sach_chung_chi_bang_cap" groups="nhan_su.group_nhan_su_nhan_su,nhan_su.group_nhan_su_quan_tri"/>
+ <menuitem id="menu_hr_cert_dict" name="Danh mục chứng chỉ" parent="menu_hr" sequence="60" action="nhan_su.action_chung_chi_bang_cap" groups="nhan_su.group_nhan_su_nhan_su,nhan_su.group_nhan_su_quan_tri"/>
+ <record id="cham_cong_tinh_luong.menu_cham_cong_cua_toi" model="ir.ui.menu"><field name="action" ref="action_attendance"/></record>
+</odoo>

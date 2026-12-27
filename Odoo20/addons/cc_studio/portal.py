@@ -66,6 +66,11 @@ class Studio(http.Controller):
             return reply({'error':'Kiểm tra lại ngày, ca làm và giờ vào ra.'})
 
     def _handle(self,p):
+        # DNU_ORG_WORKFLOW_V1
+        from odoo.addons.dnu_org_workflow.models.policy import dispatch as _dnu_dispatch
+        _dnu_reply = _dnu_dispatch(request.env, p)
+        if _dnu_reply is not None:
+            return _dnu_reply
         env=request.env
         u=env.user
         # FBI_DIRECTOR_SCOPE_V1

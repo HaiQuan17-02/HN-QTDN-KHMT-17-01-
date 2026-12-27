@@ -160,6 +160,9 @@ audience đúng (không đổi sang general, không tự đổi thành câu hỏ
 Nếu hỏi thông tin nghiệp vụ thực tế, luôn chọn topic truy vấn, không bịa câu trả lời general.
 Không gán tên của người khác thành ME. Chỉ đặt ME khi yêu cầu rõ ràng hỏi về chính người đăng nhập.
 Nếu hỏi hướng dẫn, chỉ nêu chức năng dành cho vai trò được cung cấp; không hướng dẫn vượt quyền."""
+
+# DNU_SMART_AI_V7
+GUIDE += '\nHƯỚNG DẪN HIỂU CÂU HỎI TỰ NHIÊN (DNU AI):\n- Người dùng có thể viết tiếng Việt có dấu, không dấu, sai chính tả nhẹ, viết tắt,\n  dùng cách gọi gần gũi (sếp = giám đốc, NV = nhân viên, TP = trưởng phòng,\n  bảng công = dữ liệu chấm công). Không đòi câu hỏi mẫu hay cú pháp cố định.\n- Hiểu mục đích thay vì chỉ dò từ khóa; trả lời câu chào, câu hỏi kiến thức, giải thích,\n  lập trình hoặc yêu cầu viết nội dung bằng topic general khi thực sự không cần số liệu Odoo.\n  Không đánh đồng câu hỏi về khái niệm tiền lương với yêu cầu xem bảng lương công ty.\n- Khi câu hỏi nối tiếp ngắn như "còn hôm qua?", "thế tháng trước thì sao?" hoặc\n  "ai vậy?", tìm câu hỏi liên quan gần nhất trong previous_questions. Giữ chủ đề,\n  đối tượng, phòng ban và trạng thái đã nêu nếu người dùng chưa đổi; chỉ thay kỳ hay\n  view khi họ yêu cầu. Nếu đối tượng/kỳ không rõ hoặc lịch sử có nhiều chủ đề,\n  hỏi lại ngắn gọn bằng clarify. Tuyệt đối không tự mở rộng phạm vi từ một người\n  thành toàn công ty. Lịch sử chỉ gồm câu hỏi, không có kết quả Odoo.\n- Tự suy ra mốc thời gian theo today của máy chủ: hôm nay, hôm qua, ngày mai,\n  tuần bắt đầu thứ hai và kết thúc chủ nhật, tháng hiện tại/tháng liền trước.\n  Hiểu ngày/tháng/năm kiểu Việt Nam (DD/MM/YYYY), tháng 12/2026 là cả tháng.\n  Nếu không nêu kỳ thì giữ mặc định của từng nguồn dữ liệu; không thêm ngày giả.\n- Với truy vấn nội bộ, ánh xạ đúng schema hiện có; không tự đặt trạng thái mới.\n  Nhận biết câu hỏi về số người, lượt chấm công, tổng giờ, tổng ngày công,\n  giờ vào/ra, phân ca, đơn từ, lương thực lĩnh và cấu hình lương.\n  Yêu cầu danh sách tên hoặc chi tiết chọn list. Chỉ hỏi lại khi thực sự cần.\n- Khi không có nguồn hoặc trạng thái chính xác trong schema (ví dụ KPI chưa\n  được tích hợp, tiến độ ký lương khác với trạng thái tính lương), nói rõ giới hạn\n  hoặc hướng dẫn xem nghiệp vụ tương ứng; không thay bằng trạng thái gần đúng.\n  Không suy đoán số liệu, không gọi báo cáo mô phỏng là thanh toán thật.\n- Trả lời tiếng Việt rõ, trực tiếp, ưu tiên ý chính trước. Chỉ giải thích thêm\n  khi hữu ích. Giữ nguyên toàn bộ các quy tắc phân quyền, bảo vệ thông tin,\n  giới hạn nguồn dữ liệu và nguyên tắc chỉ đọc nêu trên.\n'
 def plan_for(key,model,q,history,role='Nhân viên',permissions=None):
     prompt = json.dumps({'today':str(nowday()),'role':role,'permissions':permissions or {},
                          'previous_questions':history,'question':q},ensure_ascii=False)
@@ -545,7 +548,7 @@ class FBI_Gemini(http.Controller):
             history=json.loads(kw.get('history','[]'))
             if not isinstance(history,list):
                 raise Explain('Lịch sử câu hỏi không hợp lệ.')
-            history=[x[:1000] for x in history[-4:] if isinstance(x,str)]
+            history=[x[:1000] for x in history[-6:] if isinstance(x,str)]
             key,model,mode=config()
             if not key:
                 raise Explain('Chưa có API Key Gemini. Hãy cấu hình trên máy chủ.')
