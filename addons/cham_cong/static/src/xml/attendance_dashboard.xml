@@ -1,0 +1,545 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cham_cong.AttendanceDashboard">
+        <div class="o_cc_page">
+            <!-- Role notice banner for Employee -->
+            <div t-if="!this.state.isAdmin" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:13px;">
+                <span><strong>Chế độ Nhân viên:</strong> Bạn chỉ xem được dữ liệu chấm công của chính mình và có thể gửi đơn giải trình / nghỉ phép / OT.</span>
+                <div style="display:flex;gap:8px;">
+                    <button type="button" class="o_cc_btn btn-sm btn-green" t-on-click="() => this.openNewRequest()">+ Gửi đơn giải trình</button>
+                    <button type="button" class="o_cc_btn btn-sm btn-blue" t-on-click="() => this.openMyProfile()">Hồ sơ cá nhân</button>
+                </div>
+            </div>
+
+            <!-- ==================== TAB 1: BẢNG CÔNG THÁNG (Ảnh 3) ==================== -->
+            <t t-if="this.state.activeTab === 'monthly'">
+                <div class="o_cc_kpi_grid">
+                    <div class="o_cc_kpi">
+                        <div class="o_cc_kpi_label"><t t-out="this.state.isAdmin ? 'Tổng nhân viên' : 'Công thực tế của tôi'"/></div>
+                        <div class="o_cc_kpi_val"><t t-out="this.state.isAdmin ? this.state.kpis.total : `${this.state.kpis.my_days} ngày`"/></div>
+                        <div class="o_cc_kpi_sub text-blue"><t t-out="this.state.currentPeriod.name || ''"/> • Chuẩn <t t-out="this.state.currentPeriod.cong_chuan || 26"/> công</div>
+                    </div>
+                    <div class="o_cc_kpi is-green">
+                        <div class="o_cc_kpi_label">Đã duyệt bảng công</div>
+                        <div class="o_cc_kpi_val"><t t-out="this.state.kpis.approved"/></div>
+                        <div class="o_cc_kpi_sub">Sẵn sàng tính lương</div>
+                    </div>
+                    <div class="o_cc_kpi is-amber">
+                        <div class="o_cc_kpi_label"><t t-out="this.state.isAdmin ? 'Cần rà soát' : 'Đi muộn (lần)'"/></div>
+                        <div class="o_cc_kpi_val"><t t-out="this.state.isAdmin ? this.state.kpis.review : this.state.kpis.my_late"/></div>
+                        <div class="o_cc_kpi_sub"><t t-out="this.state.isAdmin ? 'Phản hồi từ Tính lương / NV' : 'Trong kỳ hiện tại'"/></div>
+                    </div>
+                    <div class="o_cc_kpi">
+                        <div class="o_cc_kpi_label">Tổng giờ OT</div>
+                        <div class="o_cc_kpi_val"><t t-out="this.fmtHours(this.state.kpis.total_ot)"/></div>
+                        <div class="o_cc_kpi_sub text-purple">Hệ số 150% / 200% / 300%</div>
+                    </div>
+                </div>
+
+                <div class="o_cc_card">
+                    <div class="o_cc_toolbar">
+                        <div class="o_cc_filters">
+                            <select t-att-value="this.state.selectedPeriodId" t-on-change="(ev) => this.onPeriodChange(ev)">
+                                <t t-foreach="this.state.periods" t-as="p" t-key="p.id"><option t-att-value="p.id"><t t-out="p.name"/></option></t>
+                            </select>
+                            <t t-if="this.state.isAdmin">
+                                <select t-att-value="this.state.departmentId" t-on-change="(ev) => this.onDeptChange(ev)">
+                                    <option value="">Tất cả phòng ban</option>
+                                    <t t-foreach="this.state.departments" t-as="d" t-key="d.id"><option t-att-value="d.id"><t t-out="d.name"/></option></t>
+                                </select>
+                                <select t-att-value="this.state.status" t-on-change="(ev) => this.onStatusChange(ev)">
+                                    <option value="all">Tất cả trạng thái</option>
+                                    <option value="cho_duyet">Chưa chốt</option>
+                                    <option value="da_duyet">Đã duyệt</option>
+                                    <option value="can_ra_soat">Cần rà soát</option>
+                                    <option value="da_khoa">Đã chốt</option>
+                                </select>
+                                <input type="text" placeholder="Tìm mã NV / họ tên..." t-att-value="this.state.search" t-on-input="(ev) => this.onSearchInput(ev)"/>
+                            </t>
+                        </div>
+                        <div class="o_cc_actions" t-if="this.state.isAdmin">
+                            <a href="/cham-cong/dang-ky" target="_blank" class="o_cc_btn">Đăng ký mặt</a>
+                            <button type="button" class="o_cc_btn" t-on-click="() => this.syncAll()" t-att-disabled="this.state.currentPeriod.trang_thai === 'da_khoa'">Đồng bộ công</button>
+                            <button type="button" class="o_cc_btn btn-green" t-on-click="() => this.approveAll()" t-att-disabled="this.state.currentPeriod.trang_thai === 'da_khoa' || this.state.kpis.pending === 0">✓ Duyệt tất cả</button>
+                        </div>
+                    </div>
+
+                    <div class="o_cc_table_wrap">
+                        <table class="o_cc_table">
+                            <thead>
+                                <tr>
+                                    <th>NHÂN VIÊN</th>
+                                    <th class="num">CÔNG CHUẨN</th>
+                                    <th class="num">CÔNG THỰC TẾ</th>
+                                    <th class="num">CÔNG PHÉP/LỄ</th>
+                                    <th class="num">NGHỈ KHÔNG LƯƠNG</th>
+                                    <th class="num">GIỜ OT (150% / 200% / 300%)</th>
+                                    <th class="num">ĐI MUỘN (LẦN)</th>
+                                    <th>TRẠNG THÁI</th>
+                                    <th style="text-align:right;">THAO TÁC</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="this.state.loading"><tr><td colspan="9" style="text-align:center;padding:24px;color:#64748b;">Đang tải bảng công...</td></tr></t>
+                                <t t-elif="!this.state.lines.length"><tr><td colspan="9" style="text-align:center;padding:24px;color:#64748b;">Không có dữ liệu bảng công.</td></tr></t>
+                                <t t-foreach="this.state.lines" t-as="row" t-key="row.id">
+                                    <tr>
+                                        <td>
+                                            <div class="fw-bold link-name" t-on-click="() => this.openSessions(row)"><t t-out="row.ten_nv"/></div>
+                                            <div class="muted"><t t-out="row.ma_nv"/> • <t t-out="row.department_name"/></div>
+                                        </td>
+                                        <td class="num"><t t-out="row.cong_chuan"/></td>
+                                        <td class="num fw-bold"><t t-out="row.cong_thuc_te"/></td>
+                                        <td t-attf-class="num {{ row.cong_phep_le &gt; 0 ? 'text-blue fw-bold' : '' }}"><t t-out="row.cong_phep_le"/></td>
+                                        <td t-attf-class="num {{ row.nghi_khong_luong &gt; 0 ? 'val-danger' : '' }}"><t t-out="row.nghi_khong_luong"/></td>
+                                        <td class="num val-purple"><t t-out="`${row.gio_ot_150}h / ${row.gio_ot_200}h / ${row.gio_ot_300}h`"/></td>
+                                        <td t-attf-class="num {{ row.so_lan_di_tre &gt; 0 ? 'val-warn' : '' }}"><t t-out="row.so_lan_di_tre"/></td>
+                                        <td>
+                                            <span t-attf-class="o_cc_badge st-{{ row.trang_thai }}"><t t-out="this.statusLabel(row.trang_thai)"/></span>
+                                            <div class="muted" t-if="row.ghi_chu"><t t-out="row.ghi_chu"/></div>
+                                        </td>
+                                        <td style="text-align:right;white-space:nowrap;">
+                                            <div style="display:inline-flex;gap:6px;">
+                                                <button type="button" class="o_cc_btn btn-sm" t-on-click="() => this.openSessions(row)">Phiên</button>
+                                                <t t-if="row.trang_thai !== 'da_khoa'">
+                                                    <t t-if="this.state.isAdmin">
+                                                        <button type="button" class="o_cc_btn btn-sm" t-on-click="() => this.openEdit(row)">Sửa</button>
+                                                        <button t-if="row.trang_thai !== 'da_duyet'" type="button" class="o_cc_btn btn-sm btn-green" t-on-click="() => this.approveLine(row)">Duyệt</button>
+                                                        <button type="button" class="o_cc_btn btn-sm btn-amber" t-on-click="() => this.openReview(row)">Rà soát</button>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <button type="button" class="o_cc_btn btn-sm btn-amber" t-on-click="() => this.openReview(row)">Khiếu nại</button>
+                                                    </t>
+                                                </t>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+
+            <!-- ==================== TAB 2: NHẬT KÝ CHẤM CÔNG NGÀY (Giao diện nâng cấp) ==================== -->
+            <t t-if="this.state.activeTab === 'daily'">
+                <!-- 1. Clean Page Header -->
+                <div class="o_cc_page_head">
+                    <div>
+                        <h1 class="o_cc_h1">Nhật ký chấm công ngày</h1>
+                        <p class="o_cc_sub">
+                            Dữ liệu đồng bộ trực tiếp từ Kiosk Face ID &amp; Chấm công thủ công • Ca chuẩn <strong>08:00 – 17:30</strong>
+                        </p>
+                    </div>
+                    <div class="o_cc_head_actions">
+                        <button type="button" class="o_cc_btn" t-on-click="() => this.exportDailyCsv()">⬇ Xuất Excel</button>
+                        <button t-if="this.state.isAdmin" type="button" class="o_cc_btn btn-indigo" t-on-click="() => this.openAddAttendance()">+ Chấm công bù</button>
+                        <button type="button" class="o_cc_btn" t-on-click="() => this.loadDaily()" title="Làm mới dữ liệu">↻ Làm mới</button>
+                    </div>
+                </div>
+
+                <!-- 2. 4 Interactive KPI Cards (Click to filter) -->
+                <div class="o_cc_dkpi_grid">
+                    <button type="button" t-attf-class="o_cc_dkpi {{ this.state.dailyFilter === 'all' ? 'is-active-indigo' : '' }}" t-on-click="() => this.setDailyFilter('all')">
+                        <div class="dkpi_top">
+                            <span class="dkpi_lbl">Tổng lượt chấm</span>
+                            <span class="dkpi_ico ico-indigo">👥</span>
+                        </div>
+                        <div class="dkpi_bot">
+                            <span class="dkpi_val"><t t-out="this.state.dailyCounts.all"/></span>
+                            <span class="dkpi_chip chip-indigo">Tất cả</span>
+                        </div>
+                    </button>
+
+                    <button type="button" t-attf-class="o_cc_dkpi {{ this.state.dailyFilter === 'full' ? 'is-active-emerald' : '' }}" t-on-click="() => this.setDailyFilter('full')">
+                        <div class="dkpi_top">
+                            <span class="dkpi_lbl">Đủ công / Đúng giờ</span>
+                            <span class="dkpi_ico ico-emerald">✓</span>
+                        </div>
+                        <div class="dkpi_bot">
+                            <span class="dkpi_val val-emerald"><t t-out="this.state.dailyCounts.full"/></span>
+                            <span class="dkpi_chip chip-emerald">1.0 công</span>
+                        </div>
+                    </button>
+
+                    <button type="button" t-attf-class="o_cc_dkpi {{ this.state.dailyFilter === 'short' ? 'is-active-amber' : '' }}" t-on-click="() => this.setDailyFilter('short')">
+                        <div class="dkpi_top">
+                            <span class="dkpi_lbl">Đi muộn / Thiếu giờ</span>
+                            <span class="dkpi_ico ico-amber">🕒</span>
+                        </div>
+                        <div class="dkpi_bot">
+                            <span class="dkpi_val val-amber"><t t-out="this.state.dailyCounts.short"/></span>
+                            <span class="dkpi_chip chip-amber">Cần lưu ý</span>
+                        </div>
+                    </button>
+
+                    <button type="button" t-attf-class="o_cc_dkpi is-rose-border {{ this.state.dailyFilter === 'pending' ? 'is-active-rose' : '' }}" t-on-click="() => this.setDailyFilter('pending')">
+                        <div class="dkpi_top">
+                            <span class="dkpi_lbl lbl-rose">Cần xử lý / Thiếu ra</span>
+                            <span class="dkpi_ico ico-rose">⚠</span>
+                        </div>
+                        <div class="dkpi_bot">
+                            <span class="dkpi_val val-rose"><t t-out="this.state.dailyCounts.pending"/></span>
+                            <span class="dkpi_chip chip-rose">Ưu tiên duyệt</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- 3. Single-Row Filter Toolbar + Compact Scannable Table -->
+                <div class="o_cc_card">
+                    <div class="o_cc_dtoolbar">
+                        <input t-if="this.state.isAdmin" type="text" class="o_cc_dsearch" placeholder="Tìm tên hoặc mã NV (VD: NV005)..." t-att-value="this.state.dailySearch" t-on-input="(ev) => this.onDailySearchInput(ev)"/>
+                        <input type="date" t-att-value="this.state.dailyDate" t-on-change="(ev) => this.onDailyDateChange(ev)"/>
+                        <select t-if="this.state.isAdmin" t-att-value="this.state.dailyDeptId" t-on-change="(ev) => this.onDailyDeptChange(ev)">
+                            <option value="">Tất cả phòng ban</option>
+                            <t t-foreach="this.state.dailyDepts" t-as="d" t-key="d.id"><option t-att-value="d.id"><t t-out="d.name"/></option></t>
+                        </select>
+                        <select t-if="this.state.isAdmin" t-att-value="this.state.dailyMethod" t-on-change="(ev) => this.onDailyMethodChange(ev)">
+                            <option value="all">Tất cả phương thức</option>
+                            <option value="face">Face ID</option>
+                            <option value="pin">Mã NV</option>
+                            <option value="manual">Thủ công</option>
+                        </select>
+                        <button type="button" class="o_cc_btn btn-soft" t-on-click="() => this.resetDailyFilters()">Đặt lại bộ lọc</button>
+                    </div>
+
+                    <div class="o_cc_table_wrap">
+                        <table class="o_cc_table o_cc_dtable">
+                            <thead>
+                                <tr>
+                                    <th>NHÂN VIÊN</th>
+                                    <th>NGÀY</th>
+                                    <th>PHƯƠNG THỨC</th>
+                                    <th>GIỜ VÀO / GIỜ RA</th>
+                                    <th style="width:140px;">THỜI LƯỢNG</th>
+                                    <th style="text-align:center;">CÔNG NGÀY</th>
+                                    <th>ĐI MUỘN</th>
+                                    <th>TRẠNG THÁI</th>
+                                    <th style="text-align:right;">THAO TÁC</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="this.state.dailyLoading"><tr><td colspan="9" style="text-align:center;padding:28px;color:#64748b;">Đang tải nhật ký chấm công...</td></tr></t>
+                                <t t-elif="!this.state.dailyRows.length"><tr><td colspan="9" style="text-align:center;padding:32px;color:#64748b;">Không có dữ liệu chấm công phù hợp với bộ lọc hiện tại.</td></tr></t>
+                                <t t-foreach="this.state.dailyRows" t-as="r" t-key="r.id">
+                                    <tr t-attf-class="o_cc_drow {{ r.status === 'pending' ? 'row-alert' : '' }}" t-on-click="() => this.openDrawer(r)">
+                                        <td>
+                                            <div class="o_cc_emp_cell">
+                                                <div t-attf-class="o_cc_avatar {{ this.getAvatarClass(r.ma_nv) }}"><t t-out="this.getInitials(r.ten_nv)"/></div>
+                                                <div>
+                                                    <div class="fw-bold"><t t-out="r.ten_nv"/></div>
+                                                    <div class="muted"><t t-out="r.ma_nv"/> • <t t-out="r.department_name"/></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td style="white-space:nowrap;font-weight:600;color:#475569;"><t t-out="r.ngay"/></td>
+                                        <td style="white-space:nowrap;">
+                                            <span t-attf-class="o_cc_mpill {{ r.method_code === 'face' ? 'is-face' : (r.method_code === 'pin' ? 'is-pin' : 'is-manual') }}">
+                                                <t t-out="r.phuong_thuc"/>
+                                            </span>
+                                        </td>
+                                        <td style="white-space:nowrap;">
+                                            <div class="o_cc_time_pill">
+                                                <span><t t-out="r.gio_vao || '--:--'"/></span>
+                                                <span class="arrow">→</span>
+                                                <span t-if="!r.missing_out"><t t-out="r.gio_ra"/></span>
+                                                <span t-else="" class="missing-out" title="Thiếu giờ ra"><span class="qdot">?</span>--:--</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="o_cc_dur_top">
+                                                <strong><t t-out="r.so_gio_lam.toFixed(1)"/>h</strong>
+                                                <span>/ 8h</span>
+                                            </div>
+                                            <div class="o_cc_dur_bar">
+                                                <div t-attf-class="o_cc_dur_fill {{ this.hoursBarClass(r.so_gio_lam) }}" t-attf-style="width:{{ this.hoursPct(r.so_gio_lam) }}%;"></div>
+                                            </div>
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <span t-attf-class="o_cc_day_chip {{ r.cong_ngay &gt;= 1 ? 'is-full' : (r.cong_ngay &gt; 0 ? 'is-half' : 'is-zero') }}">
+                                                <t t-out="r.cong_ngay.toFixed(1)"/>
+                                            </span>
+                                        </td>
+                                        <td style="white-space:nowrap;">
+                                            <div t-attf-class="{{ r.phut_di_tre &gt; 0 ? 'o_cc_late_main' : 'muted' }}"><t t-out="this.formatLateMain(r.phut_di_tre)"/></div>
+                                            <div t-if="r.phut_di_tre &gt; 0" class="o_cc_late_sub"><t t-out="this.formatLateSub(r.phut_di_tre)"/></div>
+                                        </td>
+                                        <td style="white-space:nowrap;">
+                                            <span t-attf-class="o_cc_badge {{ r.status === 'full' ? 'st-da_duyet' : (r.status === 'short' ? 'st-can_ra_soat' : 'st-can_xu_ly') }}">
+                                                <t t-out="this.dailyStatusLabel(r.status)"/>
+                                            </span>
+                                            <div class="muted o_cc_note_trim" t-att-title="r.status_note"><t t-out="r.status_note"/></div>
+                                        </td>
+                                        <td style="text-align:right;white-space:nowrap;">
+                                            <button type="button" class="o_cc_btn btn-sm btn-indigo-soft" t-on-click.stop="() => this.openDrawer(r)">
+                                                <t t-out="this.state.isAdmin ? 'Chi tiết / Sửa' : 'Xem chi tiết'"/>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="o_cc_dfooter">
+                        <span>Hiển thị <strong><t t-out="this.state.dailyRows.length"/></strong> / <t t-out="this.state.dailyCounts.all"/> bản ghi</span>
+                        <span>Bấm vào bất kỳ dòng nào để mở ngăn kéo chi tiết <t t-if="this.state.isAdmin">&amp; chỉnh sửa nhanh</t></span>
+                    </div>
+                </div>
+
+                <!-- Side Drawer: Chi tiết & Chỉnh sửa nhanh lượt chấm -->
+                <div t-if="this.state.drawer" class="o_cc_drawer_bg" t-on-click.self="() => this.closeDrawer()">
+                    <aside class="o_cc_drawer">
+                        <div class="o_cc_drawer_head">
+                            <div>
+                                <div class="kicker">CHI TIẾT LƯỢT CHẤM CÔNG</div>
+                                <h4><t t-out="this.state.drawer.ten_nv"/> (<t t-out="this.state.drawer.ma_nv"/>)</h4>
+                                <div class="muted"><t t-out="this.state.drawer.department_name"/> • Ngày <t t-out="this.state.drawer.ngay"/></div>
+                            </div>
+                            <button type="button" class="o_cc_drawer_close" t-on-click="() => this.closeDrawer()">✕</button>
+                        </div>
+
+                        <div class="o_cc_drawer_body">
+                            <div t-attf-class="o_cc_drawer_status st-{{ this.state.drawer.status }}">
+                                <strong><t t-out="this.dailyStatusLabel(this.state.drawer.status)"/> (<t t-out="this.state.drawer.cong_ngay.toFixed(1)"/> công)</strong>
+                                <span><t t-out="this.state.drawer.missing_out ? 'Thiếu Check-out' : `${this.state.drawer.so_gio_lam.toFixed(1)}h / 8h`"/></span>
+                            </div>
+
+                            <div t-if="this.state.drawer.anh_in_url || this.state.drawer.anh_out_url" class="o_cc_drawer_snaps">
+                                <div t-if="this.state.drawer.anh_in_url">
+                                    <div class="lbl">Ảnh Check-in</div>
+                                    <img t-att-src="this.state.drawer.anh_in_url" alt="Check-in"/>
+                                </div>
+                                <div t-if="this.state.drawer.anh_out_url">
+                                    <div class="lbl">Ảnh Check-out</div>
+                                    <img t-att-src="this.state.drawer.anh_out_url" alt="Check-out"/>
+                                </div>
+                            </div>
+
+                            <div class="o_cc_grid2">
+                                <div>
+                                    <label>Giờ vào (Check-in)</label>
+                                    <input type="time" t-att-disabled="!this.state.isAdmin" t-att-value="this.state.drawer.editCheckIn" t-on-input="(ev) => this.state.drawer.editCheckIn = ev.target.value"/>
+                                </div>
+                                <div>
+                                    <label>Giờ ra (Check-out)</label>
+                                    <input type="time" t-att-disabled="!this.state.isAdmin" t-att-value="this.state.drawer.editCheckOut" t-on-input="(ev) => this.state.drawer.editCheckOut = ev.target.value"/>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label>Phương thức ghi nhận</label>
+                                <select t-att-disabled="!this.state.isAdmin" t-att-value="this.state.drawer.editMethod" t-on-change="(ev) => this.state.drawer.editMethod = ev.target.value">
+                                    <option value="face">Face ID (Kiosk)</option>
+                                    <option value="pin">Mã NV (Kiosk)</option>
+                                    <option value="manual">Thủ công (Admin)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label>Ghi chú / Lý do điều chỉnh</label>
+                                <textarea rows="3" t-att-disabled="!this.state.isAdmin" placeholder="VD: Đã xác nhận quên check-out qua camera cổng..." t-att-value="this.state.drawer.editNote" t-on-input="(ev) => this.state.drawer.editNote = ev.target.value"/>
+                            </div>
+
+                            <div t-if="this.state.isAdmin" class="o_cc_quick_approve">
+                                <div class="qa_title">Thao tác nhanh cho Admin HR</div>
+                                <p>Nếu nhân viên có đơn giải trình hợp lệ, bấm nút dưới đây để tự động điền giờ chuẩn <strong>08:00 – 17:30</strong> và duyệt đủ <strong>1.0 công</strong>.</p>
+                                <button type="button" class="o_cc_btn btn-green" style="width:100%;justify-content:center;" t-on-click="() => this.quickApproveFullDay()">
+                                    ✓ Duyệt đủ công chuẩn (1.0 công)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="o_cc_drawer_foot">
+                            <button type="button" class="o_cc_btn" t-on-click="() => this.closeDrawer()">Đóng</button>
+                            <button t-if="this.state.isAdmin" type="button" class="o_cc_btn btn-indigo" t-on-click="() => this.saveDrawer()">Lưu thay đổi</button>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- Modal: Chấm công bù (Admin only) -->
+                <div t-if="this.state.addAttModal" class="o_cc_modal_bg" t-on-click.self="() => this.state.addAttModal = null">
+                    <div class="o_cc_modal">
+                        <h4>Chấm công bù (Thêm lượt mới)</h4>
+                        <label>Nhân viên</label>
+                        <select t-att-value="this.state.addAttModal.employee_id" t-on-change="(ev) => this.state.addAttModal.employee_id = ev.target.value">
+                            <t t-foreach="this.state.dailyEmployees" t-as="e" t-key="e.id">
+                                <option t-att-value="e.id"><t t-out="e.ma_nv"/> — <t t-out="e.name"/> (<t t-out="e.department_name"/>)</option>
+                            </t>
+                        </select>
+                        <label>Ngày chấm công</label>
+                        <input type="date" t-att-value="this.state.addAttModal.date_str" t-on-input="(ev) => this.state.addAttModal.date_str = ev.target.value"/>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                            <div>
+                                <label>Giờ vào</label>
+                                <input type="time" t-att-value="this.state.addAttModal.check_in_hm" t-on-input="(ev) => this.state.addAttModal.check_in_hm = ev.target.value"/>
+                            </div>
+                            <div>
+                                <label>Giờ ra</label>
+                                <input type="time" t-att-value="this.state.addAttModal.check_out_hm" t-on-input="(ev) => this.state.addAttModal.check_out_hm = ev.target.value"/>
+                            </div>
+                        </div>
+                        <label>Lý do chấm bù</label>
+                        <input type="text" t-att-value="this.state.addAttModal.note" t-on-input="(ev) => this.state.addAttModal.note = ev.target.value"/>
+                        <div class="o_cc_modal_footer">
+                            <button type="button" class="o_cc_btn" t-on-click="() => this.state.addAttModal = null">Hủy</button>
+                            <button type="button" class="o_cc_btn btn-indigo" t-on-click="() => this.submitAddAttendance()">Thêm lượt chấm</button>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- ==================== TAB 3: ĐƠN GIẢI TRÌNH & PHÉP / OT (Ảnh 2) ==================== -->
+            <t t-if="this.state.activeTab === 'requests'">
+                <div class="o_cc_daily_bar">
+                    <div class="o_cc_pills">
+                        <button type="button" t-attf-class="o_cc_pill {{ this.state.reqFilter === 'all' ? 'is-dark' : '' }}" t-on-click="() => this.setReqFilter('all')">
+                            Tất cả (<t t-out="this.state.reqCounts.all"/>)
+                        </button>
+                        <button type="button" t-attf-class="o_cc_pill is-amber-outline {{ this.state.reqFilter === 'cho_duyet' ? 'is-active-amber' : '' }}" t-on-click="() => this.setReqFilter('cho_duyet')">
+                            Chờ duyệt (<t t-out="this.state.reqCounts.cho_duyet"/>)
+                        </button>
+                        <button type="button" t-attf-class="o_cc_pill {{ this.state.reqFilter === 'da_duyet' ? 'is-dark' : '' }}" t-on-click="() => this.setReqFilter('da_duyet')">
+                            Đã duyệt (<t t-out="this.state.reqCounts.da_duyet"/>)
+                        </button>
+                        <button type="button" t-attf-class="o_cc_pill is-red-outline {{ this.state.reqFilter === 'tu_choi' ? 'is-active-red' : '' }}" t-on-click="() => this.setReqFilter('tu_choi')">
+                            Từ chối (<t t-out="this.state.reqCounts.tu_choi"/>)
+                        </button>
+                    </div>
+                    <button type="button" class="o_cc_btn btn-green btn-sm" t-on-click="() => this.openNewRequest()">+ Tạo đơn giải trình / Phép / OT</button>
+                </div>
+
+                <t t-if="this.state.reqLoading">
+                    <div class="o_cc_card" style="padding:30px;text-align:center;color:#64748b;">Đang tải danh sách đơn...</div>
+                </t>
+                <t t-elif="!this.state.reqItems.length">
+                    <div class="o_cc_card" style="padding:36px;text-align:center;color:#64748b;">Chưa có đơn giải trình / nghỉ phép / tăng ca nào.</div>
+                </t>
+                <div t-else="" class="o_cc_req_grid">
+                    <t t-foreach="this.state.reqItems" t-as="rq" t-key="rq.id">
+                        <div t-attf-class="o_cc_req_card st-{{ rq.trang_thai }}">
+                            <div class="o_cc_req_head">
+                                <div>
+                                    <div class="o_cc_req_type"><t t-out="rq.loai_don_label"/></div>
+                                    <div class="o_cc_req_emp"><t t-out="rq.ten_nv"/> (<t t-out="rq.ma_nv"/>)</div>
+                                    <div class="muted"><t t-out="rq.department_name"/> • Ngày phát sinh: <strong><t t-out="rq.ngay_phat_sinh"/></strong></div>
+                                </div>
+                                <span t-attf-class="o_cc_badge st-req-{{ rq.trang_thai }}">
+                                    <t t-out="rq.trang_thai === 'cho_duyet' ? 'Chờ duyệt' : (rq.trang_thai === 'da_duyet' ? '✓ Đã duyệt' : 'Từ chối')"/>
+                                </span>
+                            </div>
+                            <div class="o_cc_req_box">
+                                <div><strong>Lý do:</strong> <t t-out="rq.ly_do"/></div>
+                                <div t-if="rq.bang_chung" style="margin-top:4px;"><strong>Bằng chứng:</strong> <span class="text-blue"><t t-out="rq.bang_chung"/></span></div>
+                                <div t-if="rq.ghi_chu_duyet" style="margin-top:4px;color:#475569;"><strong>Phản hồi Admin:</strong> <t t-out="rq.ghi_chu_duyet"/></div>
+                            </div>
+                            <div class="o_cc_req_foot" t-if="this.state.isAdmin &amp;&amp; rq.trang_thai === 'cho_duyet'">
+                                <button type="button" class="o_cc_btn btn-sm btn-red-soft" t-on-click="() => this.rejectRequest(rq)">Từ chối</button>
+                                <button type="button" class="o_cc_btn btn-sm btn-green" t-on-click="() => this.approveRequest(rq)">✓ Duyệt đơn</button>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+
+            <!-- Edit Monthly Timesheet Modal (Admin) -->
+            <div t-if="this.state.editModal" class="o_cc_modal_bg">
+                <div class="o_cc_modal">
+                    <h4>Sửa bảng công: <t t-out="this.state.editModal.ten_nv"/> (<t t-out="this.state.editModal.ma_nv"/>)</h4>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                        <div><label>Công thực tế</label><input type="number" step="0.5" t-att-value="this.state.editModal.cong_thuc_te" t-on-input="(ev) => this.state.editModal.cong_thuc_te = ev.target.value"/></div>
+                        <div><label>Công phép/lễ</label><input type="number" step="0.5" t-att-value="this.state.editModal.cong_phep_le" t-on-input="(ev) => this.state.editModal.cong_phep_le = ev.target.value"/></div>
+                        <div><label>Nghỉ không lương</label><input type="number" step="0.5" t-att-value="this.state.editModal.nghi_khong_luong" t-on-input="(ev) => this.state.editModal.nghi_khong_luong = ev.target.value"/></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                        <div><label>OT 150% (h)</label><input type="number" step="0.5" t-att-value="this.state.editModal.gio_ot_150" t-on-input="(ev) => this.state.editModal.gio_ot_150 = ev.target.value"/></div>
+                        <div><label>OT 200% (h)</label><input type="number" step="0.5" t-att-value="this.state.editModal.gio_ot_200" t-on-input="(ev) => this.state.editModal.gio_ot_200 = ev.target.value"/></div>
+                        <div><label>OT 300% (h)</label><input type="number" step="0.5" t-att-value="this.state.editModal.gio_ot_300" t-on-input="(ev) => this.state.editModal.gio_ot_300 = ev.target.value"/></div>
+                    </div>
+                    <label>Số lần đi muộn</label>
+                    <input type="number" step="1" t-att-value="this.state.editModal.so_lan_di_tre" t-on-input="(ev) => this.state.editModal.so_lan_di_tre = ev.target.value"/>
+                    <label>Ghi chú</label>
+                    <input type="text" t-att-value="this.state.editModal.ghi_chu" t-on-input="(ev) => this.state.editModal.ghi_chu = ev.target.value"/>
+                    <div class="o_cc_modal_footer">
+                        <button type="button" class="o_cc_btn" t-on-click="() => this.state.editModal = null">Hủy</button>
+                        <button type="button" class="o_cc_btn btn-green" t-on-click="() => this.saveEdit()">Lưu thay đổi</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review / Complaint Modal -->
+            <div t-if="this.state.reviewModal" class="o_cc_modal_bg">
+                <div class="o_cc_modal">
+                    <h4><t t-out="this.state.isAdmin ? 'Yêu cầu rà soát' : 'Gửi khiếu nại công'"/>: <t t-out="this.state.reviewModal.ten_nv"/></h4>
+                    <label><t t-out="this.state.isAdmin ? 'Lý do rà soát' : 'Nội dung khiếu nại gửi Admin'"/></label>
+                    <textarea rows="3" placeholder="Mô tả chi tiết ngày/giờ cần kiểm tra..." t-att-value="this.state.reviewModal.reason" t-on-input="(ev) => this.state.reviewModal.reason = ev.target.value"/>
+                    <div class="o_cc_modal_footer">
+                        <button type="button" class="o_cc_btn" t-on-click="() => this.state.reviewModal = null">Hủy</button>
+                        <button type="button" class="o_cc_btn btn-amber" t-on-click="() => this.saveReview()"><t t-out="this.state.isAdmin ? 'Gửi rà soát' : 'Gửi khiếu nại'"/></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Explanation / Leave / OT Request Modal -->
+            <div t-if="this.state.newReqModal" class="o_cc_modal_bg">
+                <div class="o_cc_modal">
+                    <h4>Tạo đơn giải trình / Nghỉ phép / Tăng ca</h4>
+                    <label>Loại đơn</label>
+                    <select t-att-value="this.state.newReqModal.loai_don" t-on-change="(ev) => this.state.newReqModal.loai_don = ev.target.value">
+                        <option value="quen_cham_cong">Quên chấm công ra</option>
+                        <option value="cong_tac">Đi gặp khách / Công tác (Ngoại lệ Kiosk)</option>
+                        <option value="nghi_phep">Xin nghỉ phép năm (Hưởng lương)</option>
+                        <option value="tang_ca_150">Đăng ký tăng ca ngày thường (OT 150%)</option>
+                        <option value="tang_ca_200">Đăng ký tăng ca cuối tuần (OT 200%)</option>
+                        <option value="tang_ca_300">Đăng ký tăng ca ngày lễ (OT 300%)</option>
+                        <option value="khieu_nai">Khiếu nại bảng công / lương</option>
+                    </select>
+                    <label>Ngày phát sinh</label>
+                    <input type="date" t-att-value="this.state.newReqModal.ngay_phat_sinh" t-on-change="(ev) => this.state.newReqModal.ngay_phat_sinh = ev.target.value"/>
+                    <t t-if="this.state.newReqModal.loai_don === 'quen_cham_cong'">
+                        <label>Giờ ra thực tế bổ sung (VD: 17:35)</label>
+                        <input type="text" t-att-value="this.state.newReqModal.gio_ra_bo_sung" t-on-input="(ev) => this.state.newReqModal.gio_ra_bo_sung = ev.target.value"/>
+                    </t>
+                    <t t-if="this.state.newReqModal.loai_don === 'nghi_phep' or this.state.newReqModal.loai_don === 'cong_tac'">
+                        <label><t t-out="this.state.newReqModal.loai_don === 'cong_tac' ? 'Số ngày công tác / gặp khách (0.5 hoặc 1.0)' : 'Số ngày nghỉ phép'"/></label>
+                        <input type="number" step="0.5" t-att-value="this.state.newReqModal.so_ngay" t-on-input="(ev) => this.state.newReqModal.so_ngay = ev.target.value"/>
+                    </t>
+                    <t t-if="this.state.newReqModal.loai_don.startsWith('tang_ca')">
+                        <label>Số giờ tăng ca (OT)</label>
+                        <input type="number" step="0.5" t-att-value="this.state.newReqModal.so_gio_ot" t-on-input="(ev) => this.state.newReqModal.so_gio_ot = ev.target.value"/>
+                    </t>
+                    <label>Lý do</label>
+                    <textarea rows="3" placeholder="Nhập lý do chi tiết..." t-att-value="this.state.newReqModal.ly_do" t-on-input="(ev) => this.state.newReqModal.ly_do = ev.target.value"/>
+                    <label>Bằng chứng (tuỳ chọn)</label>
+                    <input type="text" placeholder="VD: Log hệ thống, email bàn giao, ảnh xác nhận..." t-att-value="this.state.newReqModal.bang_chung" t-on-input="(ev) => this.state.newReqModal.bang_chung = ev.target.value"/>
+                    <div class="o_cc_modal_footer">
+                        <button type="button" class="o_cc_btn" t-on-click="() => this.state.newReqModal = null">Hủy</button>
+                        <button type="button" class="o_cc_btn btn-green" t-on-click="() => this.submitNewRequest()">Gửi đơn</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Session History Modal -->
+            <div t-if="this.state.sessionModal" class="o_cc_modal_bg">
+                <div class="o_cc_modal is-wide">
+                    <h4>Phiên Check-in / Check-out: <t t-out="this.state.sessionModal.line.ten_nv"/> (<t t-out="this.state.sessionModal.line.ma_nv"/>)</h4>
+                    <t t-if="!this.state.sessionModal.sessions.length"><div style="padding:18px;text-align:center;color:#64748b;background:#f8fafc;border-radius:10px;">Chưa có phiên quét Kiosk nào trong kỳ này.</div></t>
+                    <t t-foreach="this.state.sessionModal.sessions" t-as="ss" t-key="ss.id">
+                        <div class="o_cc_session_card">
+                            <div>
+                                <div><strong>Vào:</strong> <t t-out="ss.check_in"/> • <span class="muted"><t t-out="ss.phuong_thuc_in"/> (<t t-out="ss.liveness_in"/> <t t-if="ss.do_khop_in">— <t t-out="ss.do_khop_in"/>%</t>)</span></div>
+                                <div><strong>Ra:</strong> <t t-out="ss.check_out || 'Chưa check-out'"/> <t t-if="ss.check_out">• <span class="muted"><t t-out="ss.phuong_thuc_out"/> (<t t-out="ss.liveness_out"/> <t t-if="ss.do_khop_out">— <t t-out="ss.do_khop_out"/>%</t>)</span></t></div>
+                                <div class="muted" style="margin-top:4px;">Giờ công: <strong><t t-out="ss.worked_hours"/>h</strong> • Đi trễ: <strong><t t-out="ss.phut_di_tre"/> phút</strong> • OT: <strong><t t-out="ss.gio_ot"/>h</strong></div>
+                            </div>
+                            <div class="o_cc_snaps">
+                                <img t-if="ss.anh_in_url" t-att-src="ss.anh_in_url" title="Ảnh Check-in"/>
+                                <img t-if="ss.anh_out_url" t-att-src="ss.anh_out_url" title="Ảnh Check-out"/>
+                            </div>
+                        </div>
+                    </t>
+                    <div class="o_cc_modal_footer"><button type="button" class="o_cc_btn" t-on-click="() => this.state.sessionModal = null">Đóng</button></div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

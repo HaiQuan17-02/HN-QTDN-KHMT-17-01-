@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_phien_kiosk_list" model="ir.ui.view">
+        <field name="name">cham_cong.phien_kiosk.list</field>
+        <field name="model">cham_cong.phien_kiosk</field>
+        <field name="arch" type="xml">
+            <list decoration-success="trang_thai == 'success'" decoration-danger="trang_thai == 'rejected'">
+                <field name="thoi_gian"/>
+                <field name="ma_nv"/>
+                <field name="employee_id"/>
+                <field name="hanh_dong"/>
+                <field name="phuong_thuc"/>
+                <field name="liveness_type"/>
+                <field name="do_khop"/>
+                <field name="trang_thai"/>
+                <field name="anh_chup" widget="image" options="{'size': [40, 40]}"/>
+                <field name="ghi_chu"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_phien_kiosk_form" model="ir.ui.view">
+        <field name="name">cham_cong.phien_kiosk.form</field>
+        <field name="model">cham_cong.phien_kiosk</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Thông tin phiên">
+                            <field name="thoi_gian"/>
+                            <field name="employee_id"/>
+                            <field name="ma_nv"/>
+                            <field name="attendance_id"/>
+                            <field name="hanh_dong"/>
+                            <field name="trang_thai"/>
+                        </group>
+                        <group string="Xác thực &amp; thiết bị">
+                            <field name="phuong_thuc"/>
+                            <field name="liveness_type"/>
+                            <field name="do_khop"/>
+                            <field name="khoang_cach"/>
+                            <field name="ip_address"/>
+                            <field name="thiet_bi"/>
+                        </group>
+                    </group>
+                    <group string="Ảnh &amp; ghi chú">
+                        <field name="anh_chup" widget="image" options="{'size': [260, 260]}"/>
+                        <field name="ghi_chu"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_phien_kiosk" model="ir.actions.act_window">
+        <field name="name">Nhật ký Kiosk</field>
+        <field name="res_model">cham_cong.phien_kiosk</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

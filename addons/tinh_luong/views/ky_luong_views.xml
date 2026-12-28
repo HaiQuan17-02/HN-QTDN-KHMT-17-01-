@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ky_luong_list" model="ir.ui.view">
+        <field name="name">tinh_luong.ky_luong.list</field>
+        <field name="model">tinh_luong.ky_luong</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="ten_ky"/>
+                <field name="cong_chuan"/>
+                <field name="phu_cap_an_trua_ngay"/>
+                <field name="ty_le_bao_hiem"/>
+                <field name="phat_di_tre"/>
+                <field name="tong_thuc_linh"/>
+                <field name="trang_thai"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ky_luong_form" model="ir.ui.view">
+        <field name="name">tinh_luong.ky_luong.form</field>
+        <field name="model">tinh_luong.ky_luong</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_recalculate" string="Chạy lại bảng lương" type="object" class="btn-secondary" invisible="trang_thai == 'da_chot'"/>
+                    <button name="action_close_period" string="Chốt kỳ lương" type="object" class="btn-primary" invisible="trang_thai == 'da_chot'"/>
+                    <field name="trang_thai" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="ky_cong_id"/>
+                            <field name="ten_ky" readonly="1"/>
+                            <field name="cong_chuan"/>
+                        </group>
+                        <group>
+                            <field name="phu_cap_an_trua_ngay"/>
+                            <field name="ty_le_bao_hiem"/>
+                            <field name="phat_di_tre"/>
+                            <field name="tong_thuc_linh" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="bang_luong_ids" readonly="1">
+                        <list>
+                            <field name="ma_nv"/>
+                            <field name="employee_id"/>
+                            <field name="luong_co_ban"/>
+                            <field name="cong_thuc_te"/>
+                            <field name="cong_phep_le"/>
+                            <field name="tien_cong"/>
+                            <field name="tong_ot_phu_cap"/>
+                            <field name="tong_khau_tru"/>
+                            <field name="thuc_linh"/>
+                            <field name="trang_thai_cong"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ky_luong" model="ir.actions.act_window">
+        <field name="name">Kỳ lương (Danh sách)</field>
+        <field name="res_model">tinh_luong.ky_luong</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_tinh_luong_dashboard" model="ir.actions.client">
+        <field name="name">Bảng lương kỳ</field>
+        <field name="tag">tinh_luong.payroll_dashboard</field>
+    </record>
+</odoo>

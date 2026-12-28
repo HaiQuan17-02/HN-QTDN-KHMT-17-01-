@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ca_lam_viec_list" model="ir.ui.view">
+        <field name="name">cham_cong.ca_lam_viec.list</field>
+        <field name="model">cham_cong.ca_lam_viec</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="ma_ca"/>
+                <field name="ten_ca"/>
+                <field name="loai_ca"/>
+                <field name="gio_bat_dau" widget="float_time"/>
+                <field name="gio_ket_thuc" widget="float_time"/>
+                <field name="gio_nghi_trua" widget="float_time"/>
+                <field name="so_gio_chuan_ngay"/>
+                <field name="cong_chuan_ngay"/>
+                <field name="phut_an_han"/>
+                <field name="phut_check_in_som_toi_da"/>
+                <field name="department_ids" widget="many2many_tags"/>
+                <field name="phu_hop_cho"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ca_lam_viec_form" model="ir.ui.view">
+        <field name="name">cham_cong.ca_lam_viec.form</field>
+        <field name="model">cham_cong.ca_lam_viec</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_apply_to_departments"
+                            string="Áp dụng ca này cho các Phòng ban đã chọn"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="1. Thông tin ca làm việc">
+                            <field name="ma_ca"/>
+                            <field name="ten_ca"/>
+                            <field name="loai_ca"/>
+                            <field name="display_label" readonly="1"/>
+                            <field name="phu_hop_cho"/>
+                            <field name="department_ids" widget="many2many_tags"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="2. Khung giờ &amp; Tách nghỉ giữa ca (Quy tắc 2)">
+                            <field name="gio_bat_dau" widget="float_time"/>
+                            <field name="gio_ket_thuc" widget="float_time"/>
+                            <field name="gio_vao_linh_hoat_toi_da" widget="float_time" invisible="loai_ca != 'linh_hoat'"/>
+                            <field name="nghi_trua_bat_dau" widget="float_time"/>
+                            <field name="nghi_trua_ket_thuc" widget="float_time"/>
+                            <field name="gio_nghi_trua" widget="float_time"/>
+                            <field name="so_gio_chuan_ngay" readonly="1"/>
+                            <field name="cong_chuan_ngay"/>
+                            <field name="gio_cong_chuan_thang"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="3. Ân hạn &amp; Biên độ Kiosk (Quy tắc 1 &amp; 3)">
+                            <field name="phut_an_han"/>
+                            <field name="phut_check_in_som_toi_da"/>
+                            <field name="tu_dong_dong_phien_2359"/>
+                            <field name="he_so_ot"/>
+                        </group>
+                        <group string="4. Quy tắc đặc thù theo Phòng ban / Vị trí">
+                            <field name="cho_phep_ngoai_le_cong_tac"/>
+                            <field name="yeu_cau_duyet_ot_truoc"/>
+                            <field name="xoay_ngay_nghi_tuan"/>
+                            <field name="mien_phat_di_muon"/>
+                        </group>
+                    </group>
+                    <field name="ghi_chu" placeholder="Ghi chú quy chế áp dụng cho ca làm việc..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ca_lam_viec" model="ir.actions.act_window">
+        <field name="name">Bộ khung Ca làm việc</field>
+        <field name="res_model">cham_cong.ca_lam_viec</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Quy tắc 4: Lịch phân ca & Đổi ca có ngày hiệu lực (effective_date) -->
+    <record id="view_phan_ca_list" model="ir.ui.view">
+        <field name="name">cham_cong.phan_ca.list</field>
+        <field name="model">cham_cong.phan_ca</field>
+        <field name="arch" type="xml">
+            <list editable="top">
+                <field name="employee_id"/>
+                <field name="ma_nv" readonly="1"/>
+                <field name="department_id" readonly="1"/>
+                <field name="ca_lam_viec_id"/>
+                <field name="effective_date"/>
+                <field name="end_date"/>
+                <field name="ngay_nghi_tuan"/>
+                <field name="ghi_chu"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_phan_ca_form" model="ir.ui.view">
+        <field name="name">cham_cong.phan_ca.form</field>
+        <field name="model">cham_cong.phan_ca</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="ca_lam_viec_id"/>
+                            <field name="ngay_nghi_tuan"/>
+                        </group>
+                        <group>
+                            <field name="effective_date"/>
+                            <field name="end_date"/>
+                            <field name="ghi_chu"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_phan_ca" model="ir.actions.act_window">
+        <field name="name">Phân ca &amp; Đổi ca (Ngày hiệu lực)</field>
+        <field name="res_model">cham_cong.phan_ca</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

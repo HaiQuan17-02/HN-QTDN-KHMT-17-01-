@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_attendance.menu_hr_attendance_root" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="action_my_profile_client" model="ir.actions.client">
+        <field name="name">Hồ sơ của tôi</field>
+        <field name="tag">cham_cong.my_profile</field>
+    </record>
+
+    <record id="action_cham_cong_daily" model="ir.actions.client">
+        <field name="name">Nhật ký chấm công ngày</field>
+        <field name="tag">cham_cong.attendance_dashboard</field>
+        <field name="context">{'default_tab': 'daily'}</field>
+    </record>
+
+    <record id="action_cham_cong_requests" model="ir.actions.client">
+        <field name="name">Đơn giải trình &amp; Phép/OT</field>
+        <field name="tag">cham_cong.attendance_dashboard</field>
+        <field name="context">{'default_tab': 'requests'}</field>
+    </record>
+
+    <menuitem id="menu_cham_cong_root" name="Chấm công" sequence="15" web_icon="hr_attendance,static/description/icon.png"/>
+    <menuitem id="menu_cham_cong_dashboard" name="Bảng công tháng" parent="menu_cham_cong_root" sequence="1" action="action_cham_cong_dashboard"/>
+    <menuitem id="menu_cham_cong_daily" name="Nhật ký ngày" parent="menu_cham_cong_root" sequence="2" action="action_cham_cong_daily"/>
+    <menuitem id="menu_cham_cong_requests" name="Đơn giải trình" parent="menu_cham_cong_root" sequence="3" action="action_cham_cong_requests"/>
+    <menuitem id="menu_cham_cong_my_profile" name="Hồ sơ của tôi" parent="menu_cham_cong_root" sequence="4" action="action_my_profile_client"/>
+    <menuitem id="menu_cham_cong_config" name="Cấu hình" parent="menu_cham_cong_root" sequence="20" groups="hr.group_hr_user,base.group_system"/>
+    <menuitem id="menu_cham_cong_shifts" name="Ca làm việc (6 ca chuẩn)" parent="menu_cham_cong_config" sequence="1" action="action_ca_lam_viec"/>
+    <menuitem id="menu_cham_cong_phan_ca" name="Phân ca &amp; Đổi ca (Hiệu lực)" parent="menu_cham_cong_config" sequence="2" action="action_phan_ca"/>
+    <menuitem id="menu_cham_cong_faces" name="Mẫu khuôn mặt" parent="menu_cham_cong_config" sequence="3" action="action_khuon_mat"/>
+    <menuitem id="menu_cham_cong_periods" name="Kỳ công (Danh sách)" parent="menu_cham_cong_config" sequence="4" action="action_ky_cong"/>
+</odoo>

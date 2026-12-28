@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tinh_luong.PayrollDashboard">
+        <div class="o_tl_page">
+            <!-- Header Card -->
+            <div class="o_tl_header_card" t-if="this.state.currentPeriod">
+                <div>
+                    <h2>
+                        <t t-out="this.state.currentPeriod.name"/>
+                        <span t-attf-class="o_tl_status_pill {{ this.state.currentPeriod.trang_thai === 'da_chot' ? 'is-closed' : '' }}">
+                            <t t-out="this.state.currentPeriod.trang_thai === 'da_chot' ? 'Đã chốt' : 'Đang tính toán'"/>
+                        </span>
+                    </h2>
+                    <div class="o_tl_formula">
+                        <t t-if="!this.state.isAdmin"><strong>Chế độ Nhân viên:</strong> Bạn chỉ xem được bảng lương của chính mình. • </t>
+                        Công thức: <strong>Thực lĩnh (NET)</strong> = (A) Lương công (/<t t-out="this.state.currentPeriod.cong_chuan"/> ngày)
+                        + (B) OT (150%/200%/300%) &amp; Phụ cấp ăn trưa (<t t-out="this.fmtMoney(this.state.currentPeriod.phu_cap_an_trua_ngay)"/>/ngày)
+                        − (C) BH <t t-out="this.state.currentPeriod.ty_le_bao_hiem"/>% &amp; Phạt đi muộn (<t t-out="this.fmtMoney(this.state.currentPeriod.phat_di_tre)"/>/lần).
+                    </div>
+                </div>
+                <div class="o_tl_header_btns" t-if="this.state.isAdmin">
+                    <button type="button" class="o_tl_btn" t-on-click="() => this.recalculate()" t-att-disabled="this.state.currentPeriod.trang_thai === 'da_chot'">↻ Chạy lại bảng lương</button>
+                    <button type="button" class="o_tl_btn btn-purple" t-on-click="() => this.closePeriod()" t-att-disabled="this.state.currentPeriod.trang_thai === 'da_chot'">🔒 Chốt kỳ lương</button>
+                </div>
+            </div>
+
+            <!-- Summary KPIs -->
+            <div class="o_tl_summary_bar" t-if="this.state.currentPeriod">
+                <div class="o_tl_stat">
+                    <div class="lbl"><t t-out="this.state.isAdmin ? 'Tổng quỹ lương thực lĩnh' : 'Thực lĩnh của tôi (NET)'"/></div>
+                    <div class="val purple"><t t-out="this.fmtMoney(this.state.summary.total_net)"/></div>
+                </div>
+                <div class="o_tl_stat">
+                    <div class="lbl"><t t-out="this.state.isAdmin ? 'Tổng (B) OT &amp; Phụ cấp' : '(B) OT &amp; Phụ cấp'"/></div>
+                    <div class="val green">+<t t-out="this.fmtMoney(this.state.summary.total_ot_phu_cap)"/></div>
+                </div>
+                <div class="o_tl_stat">
+                    <div class="lbl"><t t-out="this.state.isAdmin ? 'Tổng (C) Khấu trừ' : '(C) Khấu trừ (BH + Phạt)'"/></div>
+                    <div class="val red">-<t t-out="this.fmtMoney(this.state.summary.total_khau_tru)"/></div>
+                </div>
+                <div class="o_tl_stat">
+                    <div class="lbl"><t t-out="this.state.isAdmin ? 'Sẵn sàng chốt' : 'Trạng thái công'"/></div>
+                    <div class="val amber"><t t-out="this.readyStatLabel"/></div>
+                </div>
+            </div>
+
+            <!-- Main Table matching Screenshot 4 -->
+            <div class="o_tl_card">
+                <div class="o_tl_toolbar">
+                    <select t-att-value="this.state.selectedPeriodId" t-on-change="(ev) => this.onPeriodChange(ev)">
+                        <t t-foreach="this.state.periods" t-as="p" t-key="p.id"><option t-att-value="p.id"><t t-out="p.name"/></option></t>
+                    </select>
+                    <t t-if="this.state.isAdmin">
+                        <select t-att-value="this.state.departmentId" t-on-change="(ev) => this.onDeptChange(ev)">
+                            <option value="">Tất cả phòng ban</option>
+                            <t t-foreach="this.state.departments" t-as="d" t-key="d.id"><option t-att-value="d.id"><t t-out="d.name"/></option></t>
+                        </select>
+                        <select t-att-value="this.state.status" t-on-change="(ev) => this.onStatusChange(ev)">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="da_duyet">Đã duyệt công</option>
+                            <option value="cho_duyet">Chưa chốt công</option>
+                            <option value="can_ra_soat">Cần rà soát</option>
+                            <option value="da_khoa">Đã chốt</option>
+                        </select>
+                        <input type="text" placeholder="Tìm mã NV / họ tên..." t-att-value="this.state.search" t-on-input="(ev) => this.onSearchInput(ev)"/>
+                    </t>
+                </div>
+
+                <div class="o_tl_table_wrap">
+                    <table class="o_tl_table">
+                        <thead>
+                            <tr>
+                                <th>NHÂN VIÊN</th>
+                                <th class="num">LƯƠNG CƠ BẢN</th>
+                                <th class="num" style="color:#1d4ed8;">(A) LƯƠNG CÔNG</th>
+                                <th class="num" style="color:#059669;">(B) OT &amp; PHỤ CẤP</th>
+                                <th class="num" style="color:#dc2626;">(C) KHẤU TRỪ</th>
+                                <th class="num" style="color:#6d28d9;">THỰC LĨNH (NET)</th>
+                                <th style="text-align:right;">HÀNH ĐỘNG</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-if="this.state.loading"><tr><td colspan="7" style="text-align:center;padding:24px;color:#64748b;">Đang tải bảng lương...</td></tr></t>
+                            <t t-elif="!this.state.lines.length"><tr><td colspan="7" style="text-align:center;padding:24px;color:#64748b;">Chưa có dữ liệu bảng lương trong kỳ này.</td></tr></t>
+                            <t t-foreach="this.state.lines" t-as="row" t-key="row.id">
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold"><t t-out="row.ten_nv"/></div>
+                                        <div class="muted"><t t-out="row.ma_nv"/> • <t t-out="row.cong_huong_luong"/>/<t t-out="row.cong_chuan"/> công hưởng lương</div>
+                                    </td>
+                                    <td class="num"><t t-out="this.fmtMoney(row.luong_co_ban)"/></td>
+                                    <td class="num" style="color:#1d4ed8;font-weight:700;"><t t-out="this.fmtMoney(row.tien_cong)"/></td>
+                                    <td class="num val-ot">+<t t-out="this.fmtMoney(row.tong_ot_phu_cap)"/></td>
+                                    <td class="num val-pen">-<t t-out="this.fmtMoney(row.tong_khau_tru)"/></td>
+                                    <td class="num val-net"><t t-out="this.fmtMoney(row.thuc_linh)"/></td>
+                                    <td style="text-align:right;white-space:nowrap;">
+                                        <div style="display:inline-flex;gap:6px;">
+                                            <button type="button" class="o_tl_btn btn-sm btn-tint" t-on-click="() => this.state.payslip = row">Xem phiếu lương</button>
+                                            <button t-if="this.state.currentPeriod.trang_thai !== 'da_chot'" type="button" class="o_tl_btn btn-sm btn-amber" t-on-click="() => this.openReview(row)">
+                                                <t t-out="this.state.isAdmin ? 'Y/c rà soát' : 'Khiếu nại'"/>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <tfoot t-if="this.state.lines.length">
+                            <tr class="o_tl_tfoot_row">
+                                <td colspan="5" style="text-align:right;font-weight:800;color:#6d28d9;">
+                                    TỔNG QUỸ LƯƠNG THỰC LĨNH KỲ <t t-out="this.currentPeriodShort"/>:
+                                </td>
+                                <td class="num val-net" style="font-size:16px;"><t t-out="this.fmtMoney(this.state.summary.filtered_net)"/></td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payslip Detail Modal matching Screenshot 5 -->
+            <div t-if="this.state.payslip" class="o_tl_modal_bg">
+                <div class="o_tl_payslip_modal">
+                    <div class="o_tl_ps_header">
+                        <div>
+                            <div class="o_tl_ps_kicker">PHIẾU LƯƠNG CHI TIẾT • KỲ <t t-out="this.state.payslip.period_short"/></div>
+                            <h3><t t-out="this.state.payslip.ten_nv"/> (<t t-out="this.state.payslip.ma_nv"/>) – <t t-out="this.state.payslip.chuc_danh || 'Nhân viên'"/></h3>
+                        </div>
+                        <button type="button" class="o_tl_ps_close" t-on-click="() => this.state.payslip = null">✕</button>
+                    </div>
+
+                    <div class="o_tl_ps_body">
+                        <div class="o_tl_ps_stats">
+                            <div><div class="lbl">Lương cơ bản</div><div class="val"><t t-out="this.fmtMoney(this.state.payslip.luong_co_ban)"/></div></div>
+                            <div><div class="lbl">Đơn giá ngày (/<t t-out="this.state.payslip.cong_chuan"/>)</div><div class="val"><t t-out="this.fmtMoney(this.state.payslip.don_gia_ngay)"/></div></div>
+                            <div><div class="lbl">Đơn giá giờ (/8h)</div><div class="val"><t t-out="this.fmtMoney(this.state.payslip.don_gia_gio)"/></div></div>
+                            <div><div class="lbl">Công thực tế / Phép</div><div class="val"><t t-out="this.state.payslip.cong_thuc_te"/> thực tế + <t t-out="this.state.payslip.cong_phep_le"/> phép</div></div>
+                        </div>
+
+                        <!-- (A) -->
+                        <div class="o_tl_ps_box is-blue">
+                            <div class="box-head">
+                                <span>(A) LƯƠNG THEO NGÀY CÔNG</span>
+                                <strong><t t-out="this.fmtMoney(this.state.payslip.tien_cong)"/></strong>
+                            </div>
+                            <div class="box-line">
+                                <span><t t-out="this.fmtMoney(this.state.payslip.don_gia_ngay)"/>/ngày × <t t-out="this.state.payslip.cong_huong_luong"/> công hưởng lương (<t t-out="this.state.payslip.cong_thuc_te"/> thực tế + <t t-out="this.state.payslip.cong_phep_le"/> phép)</span>
+                                <strong><t t-out="this.fmtMoney(this.state.payslip.tien_cong)"/></strong>
+                            </div>
+                        </div>
+
+                        <!-- (B) -->
+                        <div class="o_tl_ps_box is-green">
+                            <div class="box-head">
+                                <span>(B) TĂNG CA (OT) &amp; PHỤ CẤP</span>
+                                <strong>+<t t-out="this.fmtMoney(this.state.payslip.tong_ot_phu_cap)"/></strong>
+                            </div>
+                            <div class="box-line" t-if="this.state.payslip.gio_ot_150 &gt; 0">
+                                <span>OT ngày thường (150%): <t t-out="this.state.payslip.gio_ot_150"/>h × <t t-out="this.fmtMoney(this.state.payslip.don_gia_gio)"/> × 150%</span>
+                                <strong style="color:#059669;">+<t t-out="this.fmtMoney(this.state.payslip.tien_ot_150)"/></strong>
+                            </div>
+                            <div class="box-line" t-if="this.state.payslip.gio_ot_200 &gt; 0">
+                                <span>OT cuối tuần (200%): <t t-out="this.state.payslip.gio_ot_200"/>h × <t t-out="this.fmtMoney(this.state.payslip.don_gia_gio)"/> × 200%</span>
+                                <strong style="color:#059669;">+<t t-out="this.fmtMoney(this.state.payslip.tien_ot_200)"/></strong>
+                            </div>
+                            <div class="box-line" t-if="this.state.payslip.gio_ot_300 &gt; 0">
+                                <span>OT ngày lễ (300%): <t t-out="this.state.payslip.gio_ot_300"/>h × <t t-out="this.fmtMoney(this.state.payslip.don_gia_gio)"/> × 300%</span>
+                                <strong style="color:#059669;">+<t t-out="this.fmtMoney(this.state.payslip.tien_ot_300)"/></strong>
+                            </div>
+                            <div class="box-line">
+                                <span>Phụ cấp ăn trưa: <t t-out="this.state.payslip.cong_thuc_te"/> ngày đi làm thực tế × <t t-out="this.fmtMoney(this.state.payslip.phu_cap_an_trua_ngay)"/></span>
+                                <strong style="color:#059669;">+<t t-out="this.fmtMoney(this.state.payslip.phu_cap_an_trua)"/></strong>
+                            </div>
+                            <div class="box-line" t-if="this.state.payslip.phu_cap &gt; 0">
+                                <span>Phụ cấp cố định khác</span>
+                                <strong style="color:#059669;">+<t t-out="this.fmtMoney(this.state.payslip.phu_cap)"/></strong>
+                            </div>
+                        </div>
+
+                        <!-- GROSS -->
+                        <div class="o_tl_ps_gross">
+                            <span>TỔNG THU NHẬP (GROSS = A + B)</span>
+                            <strong><t t-out="this.fmtMoney(this.state.payslip.tong_thu_nhap)"/></strong>
+                        </div>
+
+                        <!-- (C) -->
+                        <div class="o_tl_ps_box is-red">
+                            <div class="box-head">
+                                <span>(C) CÁC KHOẢN KHẤU TRỪ</span>
+                                <strong>-<t t-out="this.fmtMoney(this.state.payslip.tong_khau_tru)"/></strong>
+                            </div>
+                            <div class="box-line">
+                                <span>Bảo hiểm bắt buộc (BHXH 8% + BHYT 1.5% + BHTN 1% = <t t-out="this.state.payslip.ty_le_bao_hiem"/>%)</span>
+                                <strong style="color:#dc2626;">-<t t-out="this.fmtMoney(this.state.payslip.khau_tru_bh)"/></strong>
+                            </div>
+                            <div class="box-line" t-if="this.state.payslip.so_lan_di_tre &gt; 0">
+                                <span>Phạt đi muộn: <t t-out="this.state.payslip.so_lan_di_tre"/> lần × <t t-out="this.fmtMoney(this.state.payslip.phat_di_tre)"/></span>
+                                <strong style="color:#dc2626;">-<t t-out="this.fmtMoney(this.state.payslip.khau_tru_tre)"/></strong>
+                            </div>
+                        </div>
+
+                        <!-- NET -->
+                        <div class="o_tl_ps_net">
+                            <span>THỰC LĨNH (NET = GROSS − C)</span>
+                            <strong><t t-out="this.fmtMoney(this.state.payslip.thuc_linh)"/></strong>
+                        </div>
+                    </div>
+
+                    <div class="o_tl_ps_footer">
+                        <span class="muted">Dữ liệu đồng bộ từ bảng công trên Odoo 20</span>
+                        <div style="display:flex;gap:8px;">
+                            <button type="button" class="o_tl_btn" t-on-click="() => this.printPayslip()">In phiếu lương</button>
+                            <button type="button" class="o_tl_btn btn-dark" t-on-click="() => this.state.payslip = null">Đóng phiếu lương</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Request Review / Complaint Modal -->
+            <div t-if="this.state.reviewModal" class="o_tl_modal_bg">
+                <div class="o_tl_modal">
+                    <h4><t t-out="this.state.isAdmin ? 'Yêu cầu rà soát công' : 'Khiếu nại bảng lương / ngày công'"/>: <t t-out="this.state.reviewModal.ten_nv"/></h4>
+                    <label><t t-out="this.state.isAdmin ? 'Nội dung phản hồi gửi về Chấm công' : 'Nội dung khiếu nại gửi Admin'"/></label>
+                    <textarea rows="3" placeholder="Ví dụ: Giờ OT / số lần đi muộn chưa chính xác, nhờ kiểm tra lại..." t-att-value="this.state.reviewModal.reason" t-on-input="(ev) => this.state.reviewModal.reason = ev.target.value"/>
+                    <div class="o_tl_modal_footer">
+                        <button type="button" class="o_tl_btn" t-on-click="() => this.state.reviewModal = null">Hủy</button>
+                        <button type="button" class="o_tl_btn btn-amber" t-on-click="() => this.submitReview()"><t t-out="this.state.isAdmin ? 'Gửi yêu cầu rà soát' : 'Gửi khiếu nại'"/></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

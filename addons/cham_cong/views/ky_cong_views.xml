@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ky_cong_list" model="ir.ui.view">
+        <field name="name">cham_cong.ky_cong.list</field>
+        <field name="model">cham_cong.ky_cong</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="ten_ky"/>
+                <field name="cong_chuan"/>
+                <field name="tong_nhan_vien"/>
+                <field name="so_da_duyet"/>
+                <field name="so_can_ra_soat"/>
+                <field name="tong_gio_ot"/>
+                <field name="trang_thai"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ky_cong_form" model="ir.ui.view">
+        <field name="name">cham_cong.ky_cong.form</field>
+        <field name="model">cham_cong.ky_cong</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_sync_all" string="Đồng bộ từ Chấm công" type="object" class="btn-secondary" invisible="trang_thai == 'da_khoa'"/>
+                    <button name="action_approve_all_pending" string="Duyệt tất cả chờ duyệt" type="object" class="btn-primary" invisible="trang_thai == 'da_khoa'"/>
+                    <field name="trang_thai" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="thang"/>
+                            <field name="nam"/>
+                            <field name="ten_ky" readonly="1"/>
+                            <field name="cong_chuan"/>
+                        </group>
+                        <group>
+                            <field name="tong_nhan_vien" readonly="1"/>
+                            <field name="so_da_duyet" readonly="1"/>
+                            <field name="so_can_ra_soat" readonly="1"/>
+                            <field name="tong_gio_ot" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="bang_cong_ids">
+                        <list editable="bottom" decoration-success="trang_thai in ('da_duyet', 'da_khoa')" decoration-warning="trang_thai == 'can_ra_soat'">
+                            <field name="ma_nv" readonly="1"/>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="department_id" readonly="1"/>
+                            <field name="cong_chuan" readonly="1"/>
+                            <field name="cong_thuc_te"/>
+                            <field name="cong_phep_le"/>
+                            <field name="nghi_khong_luong"/>
+                            <field name="gio_ot_150"/>
+                            <field name="gio_ot_200"/>
+                            <field name="gio_ot_300"/>
+                            <field name="so_lan_di_tre"/>
+                            <field name="trang_thai"/>
+                            <field name="ghi_chu"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ky_cong" model="ir.actions.act_window">
+        <field name="name">Kỳ &amp; Bảng công</field>
+        <field name="res_model">cham_cong.ky_cong</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_cham_cong_dashboard" model="ir.actions.client">
+        <field name="name">Quản lý chấm công</field>
+        <field name="tag">cham_cong.attendance_dashboard</field>
+    </record>
+
+    <record id="action_open_face_kiosk" model="ir.actions.act_url">
+        <field name="name">Kiosk khuôn mặt (Điện thoại)</field>
+        <field name="url">/cham-cong/kiosk</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_open_face_enroll" model="ir.actions.act_url">
+        <field name="name">Đăng ký khuôn mặt</field>
+        <field name="url">/cham-cong/dang-ky</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

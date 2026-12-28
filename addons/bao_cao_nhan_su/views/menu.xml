@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_bao_cao_nhan_su_dashboard" model="ir.actions.client">
+        <field name="name">Phân tích &amp; Báo cáo Nhân sự</field>
+        <field name="tag">bao_cao_nhan_su.analytics_dashboard</field>
+    </record>
+
+    <menuitem id="menu_bao_cao_nhan_su_root"
+              name="Báo cáo NS"
+              sequence="36"
+              action="action_bao_cao_nhan_su_dashboard"/>
+
+    <menuitem id="menu_bao_cao_nhan_su_dashboard"
+              name="Báo cáo &amp; Phân tích"
+              parent="menu_bao_cao_nhan_su_root"
+              action="action_bao_cao_nhan_su_dashboard"
+              sequence="10"/>
+</odoo>

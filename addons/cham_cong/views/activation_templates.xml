@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="activation_page_template" name="Kích hoạt tài khoản nhân viên">
+        <html lang="vi">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+                <title>Kích hoạt tài khoản nhân viên</title>
+                <link rel="stylesheet" href="/cham_cong/static/src/scss/activation.css?v=2"/>
+            </head>
+            <body t-att-data-token="token" t-att-data-step="step" t-att-data-status="status">
+                <div class="act-wrap">
+                    <div class="act-brand">
+                        <span class="act-logo">EM</span>
+                        <div>
+                            <div class="act-brand-name">EmployeeManagement</div>
+                            <div class="act-brand-sub">Chấm công &amp; Tính lương</div>
+                        </div>
+                    </div>
+
+                    <!-- ============ Link không dùng được ============ -->
+                    <t t-if="status != 'ok'">
+                        <div class="act-card act-center">
+                            <t t-if="status == 'used'">
+                                <div class="act-icon ok">✓</div>
+                                <h1>Tài khoản đã được kích hoạt</h1>
+                                <p>Bạn có thể đăng nhập bằng email <b t-out="login"/> và mật khẩu đã tạo.</p>
+                                <a class="act-btn primary" href="/web/login">Đăng nhập</a>
+                            </t>
+                            <t t-elif="status == 'rejected'">
+                                <div class="act-icon warn">!</div>
+                                <h1>Đang chờ Admin chỉnh thông tin</h1>
+                                <p>Bạn đã báo thông tin chưa đúng. Admin sẽ cập nhật hồ sơ và gửi lại email kích hoạt mới cho bạn.</p>
+                            </t>
+                            <t t-elif="status in ('expired', 'revoked')">
+                                <div class="act-icon warn">⏱</div>
+                                <h1 t-if="status == 'expired'">Link kích hoạt đã hết hạn</h1>
+                                <h1 t-else="">Link này đã được thay bằng link mới</h1>
+                                <p>Bấm nút bên dưới để nhận email kích hoạt mới vào hộp thư của bạn.</p>
+                                <button type="button" class="act-btn primary" id="btnResend">Gửi lại email kích hoạt</button>
+                                <p class="act-msg" id="resendMsg"></p>
+                            </t>
+                            <t t-else="">
+                                <div class="act-icon err">×</div>
+                                <h1>Link kích hoạt không hợp lệ</h1>
+                                <p>Hãy mở đúng link trong email mới nhất hoặc liên hệ bộ phận Nhân sự.</p>
+                            </t>
+                        </div>
+                    </t>
+
+                    <!-- ============ Luồng kích hoạt ============ -->
+                    <t t-else="">
+                        <div class="act-inapp" id="inappWarn">
+                            Bạn đang mở bằng trình duyệt trong ứng dụng (Zalo/Facebook...). Hãy bấm <b>⋯</b> chọn
+                            <b>"Mở bằng Safari / Chrome"</b> để dùng được camera ở bước 3.
+                        </div>
+
+                        <div class="act-stepper" id="stepper">
+                            <div class="act-dot" data-dot="1"><span>1</span><label>Xác nhận</label></div>
+                            <div class="act-line"></div>
+                            <div class="act-dot" data-dot="2"><span>2</span><label>Mật khẩu</label></div>
+                            <div class="act-line"></div>
+                            <div class="act-dot" data-dot="3"><span>3</span><label>Khuôn mặt</label></div>
+                        </div>
+
+                        <!-- Bước 1: Kiểm tra & sửa trực tiếp nếu sai -->
+                        <div class="act-card" data-panel="1">
+                            <h1>Xác nhận &amp; cập nhật thông tin</h1>
+                            <p class="act-sub">Kiểm tra hồ sơ dưới đây. Nếu có thông tin sai hoặc thiếu, bạn có thể <b>sửa trực tiếp ngay tại đây</b> rồi bấm tiếp tục.</p>
+
+                            <div class="act-meta-grid">
+                                <div class="act-meta-box">
+                                    <span>Mã nhân viên</span>
+                                    <strong t-out="emp.get('ma_nv')"/>
+                                </div>
+                                <div class="act-meta-box">
+                                    <span>Ca làm việc</span>
+                                    <strong t-out="emp.get('shift') or 'Hành chính'"/>
+                                </div>
+                            </div>
+
+                            <label for="fLoginRead">Email đăng nhập (cố định)</label>
+                            <input type="text" id="fLoginRead" t-att-value="login or emp.get('email')" readonly="readonly"/>
+
+                            <label for="fEmpName">Họ và tên *</label>
+                            <input type="text" id="fEmpName" t-att-value="emp.get('name')" placeholder="Nhập họ và tên đầy đủ"/>
+
+                            <label for="fEmpPhone">Số điện thoại</label>
+                            <input type="tel" id="fEmpPhone" t-att-value="emp.get('phone')" placeholder="Ví dụ: 0912345678"/>
+
+                            <label for="fEmpBirthday">Ngày sinh</label>
+                            <input type="date" id="fEmpBirthday" t-att-value="emp.get('birthday_iso')"/>
+
+                            <label for="fEmpPrivateEmail">Email cá nhân (tuỳ chọn)</label>
+                            <input type="email" id="fEmpPrivateEmail" t-att-value="emp.get('private_email')" placeholder="email.canhan@gmail.com"/>
+
+                            <label for="fEmpPlace">Nơi sinh / Địa chỉ</label>
+                            <input type="text" id="fEmpPlace" t-att-value="emp.get('place_of_birth')" placeholder="Hà Nội, TP.HCM..."/>
+
+                            <label for="fEmpDept">Phòng ban</label>
+                            <select id="fEmpDept">
+                                <option value="">-- Chọn phòng ban --</option>
+                                <t t-foreach="departments" t-as="d">
+                                    <option t-att-value="d['id']" t-att-selected="d['id'] == emp.get('department_id') and 'selected' or None" t-out="d['name']"/>
+                                </t>
+                            </select>
+
+                            <label for="fEmpJob">Chức danh / Vị trí</label>
+                            <input type="text" id="fEmpJob" t-att-value="emp.get('job')" placeholder="Ví dụ: Kỹ sư Phần mềm"/>
+
+                            <button type="button" class="act-btn primary" id="btnInfoOk">Lưu thông tin &amp; Tiếp tục →</button>
+                            <p class="act-msg" id="msg1"></p>
+                        </div>
+
+                        <!-- Bước 2 -->
+                        <div class="act-card" data-panel="2" hidden="hidden">
+                            <h1>Tạo mật khẩu của bạn</h1>
+                            <p class="act-sub">Mật khẩu do chính bạn đặt, không ai khác biết.</p>
+                            <label>Email đăng nhập</label>
+                            <input type="text" id="fLogin" t-att-value="login" readonly="readonly"/>
+                            <label for="fPass">Mật khẩu (tối thiểu 8 ký tự, gồm chữ và số)</label>
+                            <div class="act-pass">
+                                <input type="password" id="fPass" autocomplete="new-password"/>
+                                <button type="button" class="act-eye" data-eye="fPass">Hiện</button>
+                            </div>
+                            <label for="fConfirm">Nhập lại mật khẩu</label>
+                            <div class="act-pass">
+                                <input type="password" id="fConfirm" autocomplete="new-password"/>
+                                <button type="button" class="act-eye" data-eye="fConfirm">Hiện</button>
+                            </div>
+                            <label for="fPin">Mã PIN chấm công (4–6 chữ số, dùng khi không quét được mặt)</label>
+                            <input type="password" id="fPin" inputmode="numeric" maxlength="6" autocomplete="off"/>
+                            <button type="button" class="act-btn primary" id="btnPassword">Lưu &amp; tiếp tục</button>
+                            <p class="act-msg" id="msg2"></p>
+                        </div>
+
+                        <!-- Bước 3 -->
+                        <div class="act-card" data-panel="3" hidden="hidden">
+                            <h1>Đăng ký khuôn mặt chấm công</h1>
+                            <p class="act-sub">Chụp 3 ảnh, mỗi ảnh nghiêng mặt nhẹ khác nhau. Đứng nơi đủ sáng, không đeo khẩu trang/kính đen.</p>
+                            <div class="act-cam"><video id="video" autoplay="autoplay" playsinline="playsinline" muted="muted"></video>
+                                <div class="act-cam-badge" id="camBadge">Đang bật camera…</div></div>
+                            <div class="act-hint" id="faceHint">Đang chuẩn bị…</div>
+                            <div class="act-slots">
+                                <div class="act-slot" id="slot0">1. Nhìn thẳng</div>
+                                <div class="act-slot" id="slot1">2. Nghiêng nhẹ trái</div>
+                                <div class="act-slot" id="slot2">3. Nghiêng nhẹ phải</div>
+                            </div>
+                            <button type="button" class="act-btn primary" id="btnCapture" disabled="disabled">Chụp mẫu 1/3</button>
+                            <button type="button" class="act-btn success" id="btnSaveFace" disabled="disabled">Lưu khuôn mặt &amp; hoàn tất</button>
+                            <button type="button" class="act-btn link" id="btnSkipFace">Bỏ qua, nhờ Admin đăng ký sau</button>
+                            <p class="act-msg" id="msg3"></p>
+                        </div>
+
+                        <!-- Hoàn tất -->
+                        <div class="act-card act-center" data-panel="done" hidden="hidden">
+                            <div class="act-icon ok">✓</div>
+                            <h1>Kích hoạt thành công!</h1>
+                            <p>Tài khoản của bạn đã sẵn sàng. Đăng nhập bằng email <b t-out="login"/> và mật khẩu vừa tạo.</p>
+                            <p class="act-sub">Để chấm công: mở trang Kiosk trên điện thoại, nhìn camera và chớp mắt hoặc quay nhẹ đầu.</p>
+                            <a class="act-btn primary" href="/web/login">Đăng nhập ngay</a>
+                        </div>
+
+                        <!-- Chờ Admin chỉnh -->
+                        <div class="act-card act-center" data-panel="rejected" hidden="hidden">
+                            <div class="act-icon warn">!</div>
+                            <h1>Đã gửi phản hồi cho Admin</h1>
+                            <p>Sau khi Admin chỉnh sửa hồ sơ, bạn sẽ nhận email kích hoạt mới.</p>
+                        </div>
+                    </t>
+                </div>
+                <script src="/cham_cong/static/src/js/activation_app.js?v=2"></script>
+            </body>
+        </html>
+    </template>
+</odoo>

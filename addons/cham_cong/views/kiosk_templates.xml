@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="kiosk_page_template" name="Kiosk Chấm Công Khuôn Mặt">
+        <html lang="vi">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+                <title>Kiosk Chấm Công Khuôn Mặt</title>
+                <script src="/cham_cong/static/lib/face_api/face-api.js"></script>
+                <link rel="stylesheet" href="/cham_cong/static/src/scss/kiosk.css"/>
+            </head>
+            <body>
+                <div class="wrap">
+                    <div class="inapp-warn" id="inappWarn">Bạn đang mở bằng trình duyệt Zalo/App — hãy bấm nút <b>⋯</b> chọn <b>"Mở bằng Safari / Chrome"</b> để camera và AI nhận diện hoạt động ổn định!</div>
+                    <div class="top-bar">
+                        <div class="brand"><span class="dot"></span><span>Kiosk Chấm Công</span></div>
+                        <div class="clock">
+                            <div class="time" id="clockTime">--:--:--</div>
+                            <div class="date" id="clockDate">--/--/----</div>
+                        </div>
+                    </div>
+                    <div class="cam-box">
+                        <video id="video" autoplay="" playsinline="" muted=""></video>
+                        <canvas id="overlay"></canvas>
+                        <div class="oval-guide" id="ovalGuide"></div>
+                        <div class="status-banner" id="statusText">Đang tải mô hình nhận diện khuôn mặt...</div>
+                    </div>
+                    <div class="chips">
+                        <div class="chip" id="chipBlink">Chớp mắt</div>
+                        <div class="chip" id="chipTurn">Hoặc quay nhẹ đầu</div>
+                    </div>
+                    <div class="diag-line" id="diagLine">Đang khởi tạo camera...</div>
+                    <div class="actions">
+                        <button type="button" class="btn btn-pin" id="btnOpenPin">Chấm công bằng Mã NV + PIN</button>
+                    </div>
+                    <div class="recent">
+                        <h3>Lượt chấm công gần đây</h3>
+                        <div id="recentList"><div class="muted-sm">Chưa có phiên nào.</div></div>
+                    </div>
+                </div>
+                <div class="overlay-card" id="resultOverlay">
+                    <div class="result-card" id="resultCard">
+                        <div class="result-badge" id="resBadge">CHECK-IN</div>
+                        <img id="resPhoto" src="" alt="" style="display:none;"/>
+                        <div class="res-name" id="resName">-</div>
+                        <div class="res-meta" id="resMeta">-</div>
+                        <div class="res-time" id="resTime">-</div>
+                        <div class="res-msg" id="resMsg">-</div>
+                    </div>
+                </div>
+                <div class="pin-modal" id="pinModal">
+                    <div class="pin-box">
+                        <h3>Chấm công bằng Mã NV + PIN</h3>
+                        <input id="pinCode" type="text" placeholder="Mã NV (ví dụ: NV001)" autocomplete="off"/>
+                        <input id="pinValue" type="password" inputmode="numeric" placeholder="Mã PIN (ví dụ: 1234)" autocomplete="off"/>
+                        <div class="actions">
+                            <button type="button" class="btn btn-pin" id="btnClosePin">Đóng</button>
+                            <button type="button" class="btn btn-primary" id="btnSubmitPin">Xác nhận</button>
+                        </div>
+                    </div>
+                </div>
+                <script src="/cham_cong/static/src/js/kiosk_app.js"></script>
+            </body>
+        </html>
+    </template>
+
+    <template id="enroll_page_template" name="Đăng Ký Khuôn Mặt Nhân Viên">
+        <html lang="vi">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+                <title>Đăng Ký Khuôn Mặt Nhân Viên</title>
+                <script src="/cham_cong/static/lib/face_api/face-api.js"></script>
+                <link rel="stylesheet" href="/cham_cong/static/src/scss/enroll.css"/>
+            </head>
+            <body>
+                <div class="card">
+                    <h1>Đăng ký khuôn mặt nhân viên</h1>
+                    <select id="empSelect"><option value="">Đang tải danh sách nhân viên...</option></select>
+                    <div class="cam"><video id="video" autoplay="" playsinline="" muted=""></video></div>
+                    <div class="hint" id="hintText">Đang tải mô hình nhận diện...</div>
+                    <div class="samples">
+                        <div class="slot" id="slot0">1. Chính diện</div>
+                        <div class="slot" id="slot1">2. Hơi trái</div>
+                        <div class="slot" id="slot2">3. Hơi phải</div>
+                    </div>
+                    <button type="button" class="btn-capture" id="btnCapture">Chụp mẫu hiện tại</button>
+                    <button type="button" class="btn-save" id="btnSave" disabled="disabled">Lưu mẫu khuôn mặt</button>
+                    <a href="/cham-cong/kiosk" class="back">← Quay lại Kiosk chấm công</a>
+                </div>
+                <script src="/cham_cong/static/src/js/enroll_app.js"></script>
+            </body>
+        </html>
+    </template>
+</odoo>

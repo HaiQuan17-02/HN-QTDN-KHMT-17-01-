@@ -1,0 +1,35 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Chấm công khuôn mặt & Bảng công',
+    'summary': 'Kiosk chấm công khuôn mặt trên điện thoại (liveness chớp mắt / cử động đầu), ca làm việc và duyệt bảng công tháng',
+    'description': 'Quản lý ca làm việc, Kiosk nhận diện khuôn mặt trên điện thoại, lưu phiên check-in/out và duyệt bảng công tháng.',
+    'author': 'Business Internship',
+    'category': 'Human Resources/Attendances',
+    'license': 'LGPL-3',
+    'version': '20.0.1.0.0',
+    'depends': ['base', 'web', 'hr', 'hr_attendance'],
+    'data': [
+        'security/ir.access.csv',
+        'data/ca_lam_viec_data.xml',
+        'views/ca_lam_viec_views.xml',
+        'views/khuon_mat_views.xml',
+        'views/hr_employee_views.xml',
+        'views/hr_attendance_views.xml',
+        'views/phien_kiosk_views.xml',
+        'views/ky_cong_views.xml',
+        'views/kiosk_templates.xml',
+        'views/activation_templates.xml',
+        'views/menu.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'cham_cong/static/src/scss/cham_cong.scss',
+            'cham_cong/static/src/xml/attendance_dashboard.xml',
+            'cham_cong/static/src/js/attendance_dashboard.js',
+            'cham_cong/static/src/xml/my_profile.xml',
+            'cham_cong/static/src/js/my_profile.js',
+        ],
+    },
+    'application': True,
+    'installable': True,
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_tinh_luong_root" name="Tính lương" sequence="16" web_icon="hr,static/description/icon.png"/>
+    <menuitem id="menu_tinh_luong_dashboard" name="Bảng lương kỳ" parent="menu_tinh_luong_root" sequence="1" action="action_tinh_luong_dashboard"/>
+    <menuitem id="menu_tinh_luong_eval" name="Hồ sơ đánh giá" parent="menu_tinh_luong_root" sequence="5" action="action_ho_so_danh_gia"/>
+    <menuitem id="menu_tinh_luong_periods" name="Kỳ lương (Danh sách)" parent="menu_tinh_luong_root" sequence="10" groups="hr.group_hr_user,base.group_system" action="action_ky_luong"/>
+</odoo>

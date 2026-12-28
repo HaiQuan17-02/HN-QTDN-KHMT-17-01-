@@ -1,0 +1,107 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f1f5f9; color: #0f172a; min-height: 100dvh; padding: 16px 14px 40px;
+}
+[hidden] { display: none !important; }
+.act-wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.act-brand { display: flex; align-items: center; gap: 10px; }
+.act-logo {
+    width: 40px; height: 40px; border-radius: 12px; background: #0f172a; color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 15px;
+}
+.act-brand-name { font-weight: 800; font-size: 16px; }
+.act-brand-sub { font-size: 12px; color: #64748b; }
+
+.act-inapp {
+    display: none; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+    border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.45;
+}
+.act-inapp.show { display: block; }
+
+.act-stepper { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; }
+.act-dot { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; }
+.act-dot span {
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: #e2e8f0; color: #64748b; font-weight: 700; font-size: 14px; transition: all .2s;
+}
+.act-dot label { font-size: 11px; color: #64748b; }
+.act-dot.active span { background: #0f172a; color: #fff; }
+.act-dot.active label { color: #0f172a; font-weight: 700; }
+.act-dot.done span { background: #059669; color: #fff; }
+.act-line { flex: 1; height: 2px; background: #e2e8f0; margin-bottom: 16px; }
+
+.act-card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+}
+.act-center { text-align: center; }
+.act-card h1 { font-size: 20px; margin-bottom: 4px; }
+.act-card p { font-size: 14px; color: #334155; line-height: 1.5; margin: 8px 0; }
+.act-sub { color: #64748b !important; font-size: 13px !important; margin-bottom: 14px !important; }
+.act-icon {
+    width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center;
+    font-size: 28px; font-weight: 800;
+}
+.act-icon.ok { background: #dcfce7; color: #15803d; }
+.act-icon.warn { background: #fef3c7; color: #b45309; }
+.act-icon.err { background: #fee2e2; color: #b91c1c; }
+
+.act-info { margin: 6px 0 16px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+.act-info > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+.act-info > div:last-child { border-bottom: none; }
+.act-info dt { color: #64748b; flex-shrink: 0; }
+.act-info dd { font-weight: 600; text-align: right; word-break: break-word; }
+
+.act-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 6px; }
+.act-meta-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; }
+.act-meta-box span { display: block; font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase; }
+.act-meta-box strong { display: block; font-size: 14px; color: #0f172a; margin-top: 3px; }
+
+label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin: 12px 0 6px; }
+input[type=text], input[type=password], input[type=email], input[type=tel], input[type=date], select, textarea {
+    width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 16px; background: #fff; color: #0f172a;
+}
+input[readonly] { background: #f8fafc; color: #475569; }
+.act-pass { position: relative; }
+.act-pass input { padding-right: 64px; }
+.act-eye {
+    position: absolute; right: 6px; top: 6px; bottom: 6px; border: none; background: #f1f5f9; color: #334155;
+    border-radius: 8px; padding: 0 12px; font-size: 13px; font-weight: 600;
+}
+
+.act-btn {
+    display: block; width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 12px; text-align: center;
+    font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.act-btn.primary { background: #0f172a; color: #fff; }
+.act-btn.success { background: #059669; color: #fff; }
+.act-btn.warn { background: #f59e0b; color: #fff; }
+.act-btn.ghost { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+.act-btn.link { background: transparent; color: #64748b; font-weight: 600; font-size: 13px; text-decoration: underline; }
+.act-btn:disabled { opacity: .45; cursor: not-allowed; }
+.act-wrongbox { margin-top: 12px; padding-top: 4px; border-top: 1px dashed #e2e8f0; }
+.act-msg { min-height: 20px; font-size: 13px !important; font-weight: 600; margin-top: 10px !important; }
+.act-msg.err { color: #b91c1c !important; }
+.act-msg.ok { color: #15803d !important; }
+
+.act-cam { position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: #0f172a; }
+.act-cam video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.act-cam-badge {
+    position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(15, 23, 42, .85); color: #fff;
+    border-radius: 10px; padding: 8px 10px; font-size: 13px; font-weight: 600; text-align: center;
+}
+.act-cam-badge.ok { background: rgba(5, 150, 105, .92); }
+.act-hint {
+    margin-top: 10px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 10px 12px;
+    border-radius: 12px; font-size: 13px; font-weight: 600;
+}
+.act-hint.err { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.act-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.act-slot {
+    border: 2px dashed #cbd5e1; border-radius: 12px; padding: 8px 4px; min-height: 96px; text-align: center;
+    font-size: 11px; color: #64748b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+}
+.act-slot.filled { border-style: solid; border-color: #059669; color: #047857; }
+.act-slot img { width: 100%; height: 64px; object-fit: cover; border-radius: 8px; }

@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bao_cao_nhan_su.AnalyticsDashboard">
+        <div class="o_bc_page">
+            <!-- Header -->
+            <div class="o_bc_header">
+                <div class="o_bc_title_group">
+                    <div class="o_bc_logo_badge">O20</div>
+                    <div>
+                        <div class="o_bc_title_row">
+                            <h2><t t-out="this.state.isAdmin ? 'Phân tích &amp; Báo cáo Nhân sự' : 'Báo cáo Cá nhân của tôi'"/></h2>
+                            <span class="o_bc_pill_code">bao_cao_nhan_su</span>
+                            <span class="o_bc_pill_ro">
+                                <t t-out="this.state.isAdmin ? '🔒 Chế độ Read-only (Tổng hợp từ 3 module)' : '👤 Chế độ Nhân viên (Chỉ dữ liệu của bạn)'"/>
+                            </span>
+                        </div>
+                        <div class="o_bc_subtitle">
+                            <t t-if="this.state.isAdmin">
+                                Dữ liệu đồng bộ trực tiếp từ: <strong>Nhân sự</strong> • <strong>Chấm công khuôn mặt</strong> • <strong>Tính lương</strong>
+                            </t>
+                            <t t-else="">
+                                Tổng hợp chuyên cần, tăng ca, thu nhập &amp; cảnh báo sớm cá nhân của riêng bạn trên Odoo 20
+                            </t>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="o_bc_export_btn" t-on-click="() => this.exportCsv()" t-if="this.state.currentPeriod">
+                    ⬇ <t t-out="this.state.isAdmin ? 'Xuất báo cáo CSV' : 'Xuất báo cáo của tôi (CSV)'"/>
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="o_bc_filters" t-if="this.state.isAdmin">
+                <div class="o_bc_filter_item">
+                    <label>KỲ BÁO CÁO</label>
+                    <select t-att-value="this.state.selectedPeriodId" t-on-change="(ev) => this.onPeriodChange(ev)">
+                        <t t-foreach="this.state.periods" t-as="p" t-key="p.id">
+                            <option t-att-value="p.id"><t t-out="p.name"/></option>
+                        </t>
+                    </select>
+                </div>
+                <div class="o_bc_filter_item">
+                    <label>PHÒNG BAN</label>
+                    <select t-att-value="this.state.departmentId" t-on-change="(ev) => this.onDeptChange(ev)">
+                        <option value="">Tất cả phòng ban</option>
+                        <t t-foreach="this.state.departments" t-as="d" t-key="d.id">
+                            <option t-att-value="d.id"><t t-out="d.name"/></option>
+                        </t>
+                    </select>
+                </div>
+                <div class="o_bc_filter_item">
+                    <label>MỨC CẢNH BÁO</label>
+                    <select t-att-value="this.state.alertFilter" t-on-change="(ev) => this.onAlertChange(ev)">
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="has_alert">Có cảnh báo sớm</option>
+                        <option value="ot_overload">Quá tải OT (&gt;35h)</option>
+                        <option value="discipline">Đi muộn / Thiếu công / Quên Face ID</option>
+                        <option value="stable">Ổn định (Không cảnh báo)</option>
+                    </select>
+                </div>
+                <div class="o_bc_filter_item">
+                    <label>TÌM KIẾM NHANH</label>
+                    <input type="text" placeholder="Tên hoặc Mã NV (VD: NV001)..." t-att-value="this.state.search" t-on-input="(ev) => this.onSearchInput(ev)"/>
+                </div>
+            </div>
+
+            <!-- Employee Simple Period Filter -->
+            <div class="o_bc_filters" style="grid-template-columns:minmax(220px, 320px) 1fr;align-items:end;" t-elif="this.state.periods.length">
+                <div class="o_bc_filter_item">
+                    <label>CHỌN KỲ BÁO CÁO CỦA BẠN</label>
+                    <select t-att-value="this.state.selectedPeriodId" t-on-change="(ev) => this.onPeriodChange(ev)">
+                        <t t-foreach="this.state.periods" t-as="p" t-key="p.id">
+                            <option t-att-value="p.id"><t t-out="p.name"/></option>
+                        </t>
+                    </select>
+                </div>
+                <div style="font-size:13px;color:#475569;padding-bottom:6px;" t-if="this.state.ownEmployee">
+                    Hồ sơ: <strong><t t-out="this.state.ownEmployee.ten_nv"/> (<t t-out="this.state.ownEmployee.ma_nv"/>)</strong>
+                    • <t t-out="this.state.ownEmployee.department_full_name"/> • <t t-out="this.state.ownEmployee.chuc_danh"/>
+                </div>
+            </div>
+
+            <div t-if="this.state.loading" style="text-align:center;padding:40px;color:#64748b;">
+                Đang tổng hợp dữ liệu từ Nhân sự, Chấm công &amp; Tính lương...
+            </div>
+
+            <div t-elif="!this.state.currentPeriod" class="o_bc_card" style="text-align:center;padding:42px;color:#64748b;">
+                Chưa có kỳ chấm công / tính lương nào để tổng hợp báo cáo.
+            </div>
+
+            <div t-elif="!this.state.isAdmin and !this.state.ownEmployee" class="o_bc_card" style="text-align:center;padding:42px;color:#64748b;">
+                Tài khoản của bạn chưa được gắn với hồ sơ nhân viên nào. Vui lòng liên hệ Quản trị viên Nhân sự.
+            </div>
+
+            <t t-else="">
+                <!-- 4 KPI Cards -->
+                <div class="o_bc_kpi_grid">
+                    <!-- KPI 1: Admin = Headcount | Employee = Personal Profile & Contract -->
+                    <div class="o_bc_kpi_card" t-if="this.state.isAdmin">
+                        <div class="o_bc_kpi_top">
+                            <div>
+                                <div class="o_bc_kpi_lbl">QUÂN SỐ &amp; TRẠNG THÁI</div>
+                                <div class="o_bc_kpi_val"><t t-out="this.state.kpis.total_nv"/> NV</div>
+                            </div>
+                            <div class="o_bc_kpi_icon is-plum">👥</div>
+                        </div>
+                        <div class="o_bc_kpi_foot">
+                            <span class="o_bc_tag green">Chính thức: <t t-out="this.state.kpis.chinh_thuc"/></span>
+                            <span class="o_bc_tag purple">Thử việc: <t t-out="this.state.kpis.thu_viec"/></span>
+                            <span class="o_bc_tag slate">Thai sản: <t t-out="this.state.kpis.thai_san"/></span>
+                        </div>
+                    </div>
+
+                    <div class="o_bc_kpi_card" t-else="">
+                        <div class="o_bc_kpi_top">
+                            <div>
+                                <div class="o_bc_kpi_lbl">NGÀY CÔNG HƯỞNG LƯƠNG</div>
+                                <div class="o_bc_kpi_val">
+                                    <t t-out="this.state.ownEmployee.cong_huong_luong"/>/<t t-out="this.state.ownEmployee.cong_chuan"/>
+                                </div>
+                            </div>
+                            <div class="o_bc_kpi_icon is-plum">📅</div>
+                        </div>
+                        <div class="o_bc_kpi_foot">
+                            <span t-attf-class="o_bc_tag {{ this.state.ownEmployee.trang_thai_hd === 'chinh_thuc' ? 'green' : (this.state.ownEmployee.trang_thai_hd === 'thu_viec' ? 'purple' : 'slate') }}">
+                                <t t-out="this.state.ownEmployee.trang_thai_hd_label"/>
+                            </span>
+                            <span class="o_bc_tag slate">Thực tế: <t t-out="this.state.ownEmployee.cong_thuc_te"/> • Phép: <t t-out="this.state.ownEmployee.cong_phep_le"/></span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 2 -->
+                    <div class="o_bc_kpi_card">
+                        <div class="o_bc_kpi_top">
+                            <div>
+                                <div class="o_bc_kpi_lbl"><t t-out="this.state.isAdmin ? 'TỶ LỆ CHUYÊN CẦN' : 'ĐIỂM CHUYÊN CẦN CỦA TÔI'"/></div>
+                                <div class="o_bc_kpi_val is-green">
+                                    <t t-out="this.state.isAdmin ? `${this.state.kpis.attendance_rate}%` : `${this.state.ownEmployee.diem_chuyen_can}/100`"/>
+                                </div>
+                            </div>
+                            <div class="o_bc_kpi_icon is-green">✓</div>
+                        </div>
+                        <div class="o_bc_kpi_foot" style="justify-content:space-between;">
+                            <span>Đi muộn: <strong style="color:#d97706;"><t t-out="this.state.kpis.total_late"/> lượt</strong></span>
+                            <span>Quên Face ID: <strong style="color:#dc2626;"><t t-out="this.state.kpis.total_missing_face"/> lượt</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 3 -->
+                    <div class="o_bc_kpi_card">
+                        <div class="o_bc_kpi_top">
+                            <div>
+                                <div class="o_bc_kpi_lbl"><t t-out="this.state.isAdmin ? 'TỔNG GIỜ OT &amp; QUÁ TẢI' : 'GIỜ OT &amp; TẢI CÔNG VIỆC'"/></div>
+                                <div class="o_bc_kpi_val is-amber"><t t-out="this.fmtHours(this.state.kpis.total_ot)"/></div>
+                            </div>
+                            <div class="o_bc_kpi_icon is-amber">🕒</div>
+                        </div>
+                        <div class="o_bc_kpi_foot" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                            <div style="font-size:12px;">
+                                150%: <strong><t t-out="this.fmtHours(this.state.kpis.ot_150)"/></strong> •
+                                200%: <strong><t t-out="this.fmtHours(this.state.kpis.ot_200)"/></strong> •
+                                300%: <strong><t t-out="this.fmtHours(this.state.kpis.ot_300)"/></strong>
+                            </div>
+                            <t t-if="this.state.isAdmin">
+                                <div t-if="this.state.kpis.overload_count &gt; 0" style="color:#be123c;font-weight:700;font-size:12px;">
+                                    ⚠ <t t-out="this.state.kpis.overload_count"/> NV vượt ngưỡng quá tải (&gt;35h)
+                                </div>
+                                <div t-else="" style="color:#059669;font-weight:600;font-size:12px;">
+                                    ✓ Không có nhân sự quá tải OT
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div t-attf-style="color:{{ this.state.ownEmployee.tai_cong_viec === 'qua_tai' ? '#be123c' : '#059669' }};font-weight:700;font-size:12px;">
+                                    Tải công việc: <t t-out="this.state.ownEmployee.tai_cong_viec_label"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- KPI 4 -->
+                    <div class="o_bc_kpi_card">
+                        <div class="o_bc_kpi_top">
+                            <div>
+                                <div class="o_bc_kpi_lbl"><t t-out="this.state.isAdmin ? 'QUỸ LƯƠNG THỰC CHI (NET)' : 'THỰC LĨNH CỦA TÔI (NET)'"/></div>
+                                <div class="o_bc_kpi_val is-plum"><t t-out="this.fmtMoney(this.state.kpis.total_net)"/></div>
+                            </div>
+                            <div class="o_bc_kpi_icon is-blue">💳</div>
+                        </div>
+                        <div class="o_bc_kpi_foot" style="justify-content:space-between;">
+                            <span>So với tháng trước</span>
+                            <span t-attf-class="o_bc_tag {{ this.state.kpis.delta_pct &gt; 0 ? (this.state.isAdmin ? 'rose' : 'green') : (this.state.isAdmin ? 'green' : 'slate') }}">
+                                <t t-out="(this.state.kpis.delta_pct &gt; 0 ? '+' : '') + this.state.kpis.delta_pct + '%'"/>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row 1: 6-month Trend + Payroll Structure Donut -->
+                <div class="o_bc_charts_row">
+                    <!-- Combo Trend Chart -->
+                    <div class="o_bc_card">
+                        <div class="o_bc_card_head">
+                            <div>
+                                <h3>
+                                    <t t-out="this.state.isAdmin ? 'Xu hướng Quỹ lương &amp; Tổng giờ OT' : 'Xu hướng Thu nhập &amp; Giờ OT của tôi'"/>
+                                    (<t t-out="this.trendRangeLabel"/>)
+                                </h3>
+                                <div class="o_bc_card_sub">
+                                    <t t-out="this.state.isAdmin ? 'So sánh biến động tổng thực lĩnh (triệu ₫) và tổng giờ làm thêm (giờ)' : 'Biến động thu nhập thực lĩnh (triệu ₫) và số giờ OT của bạn qua các tháng'"/>
+                                </div>
+                            </div>
+                        </div>
+                        <svg viewBox="0 0 600 245" style="width:100%;height:auto;display:block;" t-if="this.trendGeom.bars.length">
+                            <t t-foreach="this.trendGeom.yTicks" t-as="tk" t-key="tk.idx">
+                                <line x1="52" t-att-y1="tk.y" x2="548" t-att-y2="tk.y" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+                                <text x="45" t-att-y="tk.y + 4" text-anchor="end" font-size="10.5" fill="#64748b"><t t-out="tk.leftLabel"/></text>
+                                <text x="556" t-att-y="tk.y + 4" text-anchor="start" font-size="10.5" fill="#d97706"><t t-out="tk.rightLabel"/></text>
+                            </t>
+                            <t t-foreach="this.trendGeom.bars" t-as="b" t-key="b.label">
+                                <rect t-att-x="b.x" t-att-y="b.y" t-att-width="b.w" t-att-height="b.h" rx="6" fill="#7d5975" opacity="0.88">
+                                    <title><t t-out="b.label"/>: Thực lĩnh <t t-out="this.fmtMoney(b.net)"/> | OT: <t t-out="b.total_ot"/>h</title>
+                                </rect>
+                                <text t-att-x="b.cx" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="#475569"><t t-out="b.label"/></text>
+                            </t>
+                            <polyline fill="none" stroke="#d97706" stroke-width="2.8" t-att-points="this.trendGeom.linePoints"/>
+                            <t t-foreach="this.trendGeom.bars" t-as="pt" t-key="'pt_' + pt.label">
+                                <circle t-att-cx="pt.cx" t-att-cy="pt.otY" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="2">
+                                    <title><t t-out="pt.label"/>: Giờ OT <t t-out="pt.total_ot"/>h</title>
+                                </circle>
+                            </t>
+                        </svg>
+                        <div class="o_bc_chart_legend">
+                            <span class="o_bc_legend_item"><span class="o_bc_dot" style="background:#7d5975;"></span><t t-out="this.state.isAdmin ? 'Quỹ lương thực lĩnh (triệu ₫)' : 'Thu nhập thực lĩnh của tôi (triệu ₫)'"/></span>
+                            <span class="o_bc_legend_item"><span class="o_bc_dot" style="background:#f59e0b;border-radius:50%;"></span>Giờ OT (giờ)</span>
+                        </div>
+                    </div>
+
+                    <!-- Donut Chart -->
+                    <div class="o_bc_card">
+                        <div class="o_bc_card_head">
+                            <div>
+                                <h3><t t-out="this.state.isAdmin ? 'Cơ cấu Quỹ lương kỳ' : 'Cơ cấu Thu nhập kỳ'"/> <t t-out="this.state.currentPeriod.short"/></h3>
+                                <div class="o_bc_card_sub">Phân bổ Lương công, Lương OT, Phụ cấp &amp; Khấu trừ</div>
+                            </div>
+                        </div>
+                        <div class="o_bc_donut_wrap">
+                            <svg viewBox="0 0 210 210" style="width:195px;height:195px;flex-shrink:0;">
+                                <circle cx="105" cy="105" r="74" fill="none" stroke="#f1f5f9" stroke-width="30"/>
+                                <t t-foreach="this.donutSlices" t-as="s" t-key="s.key">
+                                    <circle cx="105" cy="105" r="74" fill="none"
+                                            t-att-stroke="s.color" stroke-width="30"
+                                            t-att-stroke-dasharray="s.dashArray"
+                                            t-att-stroke-dashoffset="s.dashOffset"
+                                            transform="rotate(-90 105 105)">
+                                        <title><t t-out="s.label"/>: <t t-out="this.fmtMoney(s.value)"/> (<t t-out="s.pct"/>%)</title>
+                                    </circle>
+                                </t>
+                                <text x="105" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">THỰC LĨNH NET</text>
+                                <text x="105" y="120" text-anchor="middle" font-size="14" font-weight="800" fill="#714b67">
+                                    <t t-out="this.fmtShortTrieu(this.state.kpis.total_net)"/>
+                                </text>
+                            </svg>
+                            <div class="o_bc_donut_legend">
+                                <t t-foreach="this.state.payrollStructure" t-as="item" t-key="item.key">
+                                    <div class="o_bc_donut_row">
+                                        <span class="lbl">
+                                            <span class="o_bc_dot" t-attf-style="background:{{ item.color }};"></span>
+                                            <t t-out="item.label"/>
+                                        </span>
+                                        <span class="val">
+                                            <t t-out="item.pct"/>%
+                                            <div style="font-size:11px;font-weight:500;color:#64748b;"><t t-out="this.fmtMoney(item.value)"/></div>
+                                        </span>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row 2: Department Comparison (Admin) OR Personal Monthly Score & OT (Employee) -->
+                <div class="o_bc_card" t-if="this.deptGeom.groups.length">
+                    <div class="o_bc_card_head">
+                        <div>
+                            <h3>
+                                <t t-out="this.state.isAdmin ? 'Điểm chuyên cần &amp; Giờ OT trung bình theo Phòng ban' : 'Điểm chuyên cần &amp; Giờ OT của tôi qua các tháng'"/>
+                            </h3>
+                            <div class="o_bc_card_sub">
+                                <t t-out="this.state.isAdmin ? 'Đánh giá kỷ luật giờ giấc và mức độ tải công việc giữa các khối' : 'Theo dõi kỷ luật giờ giấc và khối lượng tăng ca cá nhân qua từng kỳ'"/>
+                            </div>
+                        </div>
+                        <div style="font-size:12px;color:#64748b;font-weight:600;">
+                            <t t-out="this.state.isAdmin ? 'Đơn vị: Điểm (/100) &amp; Giờ OT/người' : 'Đơn vị: Điểm (/100) &amp; Giờ OT/tháng'"/>
+                        </div>
+                    </div>
+                    <svg viewBox="0 0 960 240" style="width:100%;height:auto;display:block;">
+                        <t t-foreach="this.deptGeom.yTicks" t-as="tk" t-key="tk.val">
+                            <line x1="42" t-att-y1="tk.y" x2="945" t-att-y2="tk.y" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+                            <text x="34" t-att-y="tk.y + 4" text-anchor="end" font-size="10.5" fill="#64748b"><t t-out="tk.val"/></text>
+                        </t>
+                        <t t-foreach="this.deptGeom.groups" t-as="g" t-key="g.name">
+                            <rect t-att-x="g.scoreX" t-att-y="g.scoreY" t-att-width="g.barW" t-att-height="g.scoreH" rx="5" fill="#10b981">
+                                <title><t t-out="g.name"/>: Điểm chuyên cần <t t-out="g.avg_score"/>/100</title>
+                            </rect>
+                            <rect t-att-x="g.otX" t-att-y="g.otY" t-att-width="g.barW" t-att-height="g.otH" rx="5" fill="#714b67">
+                                <title><t t-out="g.name"/>: Giờ OT <t t-out="g.avg_ot"/>h</title>
+                            </rect>
+                            <text t-att-x="g.cx" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#475569"><t t-out="g.shortName"/></text>
+                        </t>
+                    </svg>
+                    <div class="o_bc_chart_legend">
+                        <span class="o_bc_legend_item"><span class="o_bc_dot" style="background:#10b981;"></span><t t-out="this.state.isAdmin ? 'Điểm chuyên cần TB (/100)' : 'Điểm chuyên cần của tôi (/100)'"/></span>
+                        <span class="o_bc_legend_item"><span class="o_bc_dot" style="background:#714b67;"></span><t t-out="this.state.isAdmin ? 'Giờ OT TB (giờ/người)' : 'Giờ OT của tôi (giờ)'"/></span>
+                    </div>
+                </div>
+
+                <!-- Watchlist / Personal Status Table -->
+                <div class="o_bc_card">
+                    <div class="o_bc_card_head">
+                        <div>
+                            <h3>
+                                <t t-out="this.state.isAdmin ? 'Bảng Cảnh báo sớm (Watchlist) &amp; Tình trạng nhân viên' : 'Tình trạng Chuyên cần &amp; Cảnh báo sớm của tôi'"/>
+                                <span class="o_bc_pill_code" t-if="this.state.isAdmin"><t t-out="this.state.watchlist.length"/> nhân viên</span>
+                            </h3>
+                            <div class="o_bc_card_sub">Bấm vào dòng nhân viên hoặc nút "Xem hồ sơ" để mở Employee Health Card chi tiết.</div>
+                        </div>
+                    </div>
+
+                    <div class="o_bc_table_wrap">
+                        <table class="o_bc_table">
+                            <thead>
+                                <tr>
+                                    <th>NHÂN VIÊN</th>
+                                    <th>PHÒNG BAN</th>
+                                    <th>TRẠNG THÁI HĐ</th>
+                                    <th>ĐIỂM CHUYÊN CẦN</th>
+                                    <th>CÔNG &amp; OT</th>
+                                    <th>TẢI CÔNG VIỆC</th>
+                                    <th>CỜ CẢNH BÁO SỚM</th>
+                                    <th style="text-align:right;">HÀNH ĐỘNG</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="!this.state.watchlist.length">
+                                    <tr><td colspan="8" style="text-align:center;padding:28px;color:#64748b;">Chưa có dữ liệu nhân viên trong kỳ báo cáo này.</td></tr>
+                                </t>
+                                <t t-foreach="this.state.watchlist" t-as="row" t-key="row.employee_id">
+                                    <tr t-on-click="() => this.openHealthCard(row.employee_id)">
+                                        <td>
+                                            <div class="o_bc_emp_name"><t t-out="row.ten_nv"/></div>
+                                            <div class="o_bc_emp_sub"><t t-out="row.ma_nv"/> • <t t-out="row.chuc_danh"/></div>
+                                        </td>
+                                        <td><t t-out="row.department_name"/></td>
+                                        <td>
+                                            <span t-attf-class="o_bc_tag {{ row.trang_thai_hd === 'chinh_thuc' ? 'green' : (row.trang_thai_hd === 'thu_viec' ? 'purple' : 'slate') }}">
+                                                <t t-out="row.trang_thai_hd_label"/>
+                                            </span>
+                                        </td>
+                                        <td class="o_bc_score_cell">
+                                            <div class="o_bc_score_top">
+                                                <strong><t t-out="row.diem_chuyen_can"/>/100</strong>
+                                                <span t-attf-style="color:{{ row.so_lan_di_tre &gt; 0 ? '#d97706' : '#059669' }};font-weight:600;">
+                                                    <t t-out="row.so_lan_di_tre &gt; 0 ? `${row.so_lan_di_tre} trễ` : 'Đúng giờ'"/>
+                                                </span>
+                                            </div>
+                                            <div class="o_bc_score_bar">
+                                                <div t-attf-class="o_bc_score_fill {{ row.diem_chuyen_can &gt;= 90 ? 'high' : (row.diem_chuyen_can &gt;= 75 ? 'mid' : 'low') }}"
+                                                     t-attf-style="width:{{ row.diem_chuyen_can }}%;"></div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight:700;">
+                                                <t t-out="row.cong_thuc_te"/>/<t t-out="row.cong_chuan"/> công
+                                                <t t-if="row.cong_phep_le &gt; 0"> (+<t t-out="row.cong_phep_le"/> phép)</t>
+                                            </div>
+                                            <div style="font-size:12px;color:#64748b;">
+                                                OT: <strong t-attf-style="color:{{ row.gio_ot &gt; 35 ? '#dc2626' : '#714b67' }};"><t t-out="this.fmtHours(row.gio_ot)"/></strong>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span t-attf-class="o_bc_tag {{ row.tai_cong_viec === 'qua_tai' ? 'rose' : (row.tai_cong_viec === 'thap' ? 'amber' : 'green') }}">
+                                                <t t-out="row.tai_cong_viec_label"/>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="o_bc_flags" t-if="row.flags.length">
+                                                <t t-foreach="row.flags" t-as="fl" t-key="fl.code">
+                                                    <span t-attf-class="o_bc_tag {{ fl.tone }}"><t t-out="fl.label"/></span>
+                                                </t>
+                                            </div>
+                                            <span t-else="" style="color:#059669;font-weight:700;font-size:13px;">✓ Ổn định</span>
+                                        </td>
+                                        <td style="text-align:right;">
+                                            <button type="button" class="o_bc_btn_profile" t-on-click.stop="() => this.openHealthCard(row.employee_id)">
+                                                Xem hồ sơ
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+
+            <!-- Employee Health Card Modal -->
+            <div t-if="this.state.healthCard" class="o_bc_modal_bg" t-on-click.self="() => this.state.healthCard = null">
+                <div class="o_bc_modal">
+                    <div class="o_bc_modal_head">
+                        <div>
+                            <div style="font-size:11.5px;opacity:0.85;letter-spacing:0.06em;font-weight:700;">
+                                EMPLOYEE HEALTH CARD • KỲ <t t-out="this.state.healthCard.period_short"/>
+                            </div>
+                            <h3><t t-out="this.state.healthCard.ten_nv"/> (<t t-out="this.state.healthCard.ma_nv"/>)</h3>
+                            <div style="font-size:13px;opacity:0.9;margin-top:4px;">
+                                <t t-out="this.state.healthCard.chuc_danh"/> • <t t-out="this.state.healthCard.department_full_name"/> • <t t-out="this.state.healthCard.trang_thai_hd_label"/>
+                            </div>
+                        </div>
+                        <button type="button" class="o_bc_modal_close" t-on-click="() => this.state.healthCard = null">✕</button>
+                    </div>
+
+                    <div class="o_bc_modal_body">
+                        <div class="o_bc_hc_grid">
+                            <div class="o_bc_hc_box">
+                                <div class="lbl">Điểm chuyên cần</div>
+                                <div class="val" t-attf-style="color:{{ this.state.healthCard.diem_chuyen_can &gt;= 90 ? '#059669' : (this.state.healthCard.diem_chuyen_can &gt;= 75 ? '#d97706' : '#dc2626') }};">
+                                    <t t-out="this.state.healthCard.diem_chuyen_can"/> / 100
+                                </div>
+                            </div>
+                            <div class="o_bc_hc_box">
+                                <div class="lbl">Tổng giờ OT</div>
+                                <div class="val" style="color:#714b67;">
+                                    <t t-out="this.fmtHours(this.state.healthCard.gio_ot)"/>
+                                    <span style="font-size:12px;font-weight:600;color:#64748b;"> (<t t-out="this.state.healthCard.tai_cong_viec_label"/>)</span>
+                                </div>
+                            </div>
+                            <div class="o_bc_hc_box">
+                                <div class="lbl">Thực lĩnh (NET)</div>
+                                <div class="val" style="color:#6d28d9;"><t t-out="this.fmtMoney(this.state.healthCard.thuc_linh)"/></div>
+                            </div>
+                        </div>
+
+                        <div class="o_bc_hc_section">
+                            <h4>Thông tin nhân sự &amp; Face ID</h4>
+                            <div class="o_bc_hc_line"><span>Email công việc</span><strong><t t-out="this.state.healthCard.email || 'Chưa cập nhật'"/></strong></div>
+                            <div class="o_bc_hc_line"><span>Ca làm việc</span><strong><t t-out="this.state.healthCard.ca_lam_viec"/></strong></div>
+                            <div class="o_bc_hc_line">
+                                <span>Nhận diện khuôn mặt</span>
+                                <strong t-attf-style="color:{{ this.state.healthCard.da_dang_ky_khuon_mat ? '#059669' : '#d97706' }};">
+                                    <t t-out="this.state.healthCard.da_dang_ky_khuon_mat ? `Đã đăng ký (${this.state.healthCard.so_mau_khuon_mat} mẫu)` : 'Chưa đăng ký khuôn mặt'"/>
+                                </strong>
+                            </div>
+                            <div class="o_bc_hc_line">
+                                <span>Cảnh báo sớm</span>
+                                <div class="o_bc_flags" t-if="this.state.healthCard.flags.length">
+                                    <t t-foreach="this.state.healthCard.flags" t-as="f" t-key="f.code">
+                                        <span t-attf-class="o_bc_tag {{ f.tone }}"><t t-out="f.label"/></span>
+                                    </t>
+                                </div>
+                                <strong t-else="" style="color:#059669;">✓ Ổn định</strong>
+                            </div>
+                        </div>
+
+                        <div class="o_bc_hc_section">
+                            <h4>Chi tiết Chấm công &amp; Lương kỳ <t t-out="this.state.healthCard.period_short"/></h4>
+                            <div class="o_bc_hc_line">
+                                <span>Ngày công thực tế / Phép / Không lương</span>
+                                <strong><t t-out="this.state.healthCard.cong_thuc_te"/> / <t t-out="this.state.healthCard.cong_phep_le"/> / <t t-out="this.state.healthCard.nghi_khong_luong"/> (Chuẩn <t t-out="this.state.healthCard.cong_chuan"/>)</strong>
+                            </div>
+                            <div class="o_bc_hc_line">
+                                <span>Chi tiết OT (150% / 200% / 300%)</span>
+                                <strong><t t-out="this.state.healthCard.gio_ot_150"/>h / <t t-out="this.state.healthCard.gio_ot_200"/>h / <t t-out="this.state.healthCard.gio_ot_300"/>h</strong>
+                            </div>
+                            <div class="o_bc_hc_line"><span>(A) Lương theo ngày công</span><strong><t t-out="this.fmtMoney(this.state.healthCard.tien_cong)"/></strong></div>
+                            <div class="o_bc_hc_line"><span>(B) Tăng ca &amp; Phụ cấp</span><strong style="color:#059669;">+<t t-out="this.fmtMoney(this.state.healthCard.tong_ot_phu_cap)"/></strong></div>
+                            <div class="o_bc_hc_line"><span>(C) Khấu trừ (BH + Phạt đi muộn)</span><strong style="color:#dc2626;">-<t t-out="this.fmtMoney(this.state.healthCard.tong_khau_tru)"/></strong></div>
+                        </div>
+
+                        <div class="o_bc_hc_section" t-if="this.state.healthCard.evaluations and this.state.healthCard.evaluations.length">
+                            <h4>Lịch sử Đánh giá gần đây</h4>
+                            <t t-foreach="this.state.healthCard.evaluations" t-as="ev" t-key="ev.ky">
+                                <div class="o_bc_hc_line">
+                                    <span>Kỳ <t t-out="ev.ky"/> — <t t-out="ev.nhan_xet"/></span>
+                                    <strong><t t-out="ev.xep_loai"/></strong>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="o_bc_modal_foot">
+                        <span style="font-size:12.5px;color:#64748b;">Chế độ Read-only • Dữ liệu tổng hợp tự động từ Odoo 20</span>
+                        <button type="button" class="o_bc_export_btn" style="padding:8px 16px;" t-on-click="() => this.state.healthCard = null">Đóng hồ sơ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

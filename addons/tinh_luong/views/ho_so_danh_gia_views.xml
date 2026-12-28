@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ho_so_danh_gia_list" model="ir.ui.view">
+        <field name="name">tinh_luong.ho_so_danh_gia.list</field>
+        <field name="model">tinh_luong.ho_so_danh_gia</field>
+        <field name="arch" type="xml">
+            <list decoration-success="xep_loai == 'xuat_sac'" decoration-warning="xep_loai == 'can_cai_thien'">
+                <field name="ky_luong_id"/>
+                <field name="ma_nv"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="gio_cong"/>
+                <field name="gio_ot"/>
+                <field name="so_lan_di_tre"/>
+                <field name="thuc_linh"/>
+                <field name="xep_loai"/>
+                <field name="nhan_xet"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ho_so_danh_gia" model="ir.actions.act_window">
+        <field name="name">Hồ sơ đánh giá</field>
+        <field name="res_model">tinh_luong.ho_so_danh_gia</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

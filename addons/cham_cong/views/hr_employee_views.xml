@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_cham_cong" model="ir.ui.view">
+        <field name="name">hr.employee.form.cham_cong</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Chấm công &amp; Tài khoản" name="page_cham_cong">
+                    <group>
+                        <group string="Ca làm việc &amp; nhận diện">
+                            <field name="trang_thai_hd"/>
+                            <field name="ca_lam_viec_id"/>
+                            <field name="so_mau_khuon_mat" readonly="1"/>
+                            <field name="da_dang_ky_khuon_mat" readonly="1"/>
+                            <button name="action_open_face_enrollment"
+                                    type="object"
+                                    string="Đăng ký / Cập nhật khuôn mặt"
+                                    groups="hr.group_hr_user,base.group_system"
+                                    class="btn-primary"/>
+                        </group>
+                        <group string="Tài khoản đăng nhập (Role Nhân viên)" groups="hr.group_hr_user,base.group_system">
+                            <field name="user_id" readonly="1"/>
+                            <button name="action_create_employee_user"
+                                    type="object"
+                                    string="Tạo tài khoản &amp; Gửi email kích hoạt"
+                                    class="btn-success"/>
+                            <button name="action_send_reset_password_email"
+                                    type="object"
+                                    string="Gửi link đặt lại mật khẩu"
+                                    invisible="not user_id"
+                                    class="btn-secondary"/>
+                        </group>
+                    </group>
+                    <field name="khuon_mat_ids" readonly="1">
+                        <list>
+                            <field name="goc_chup"/>
+                            <field name="anh_mau" widget="image" options="{'size': [48, 48]}"/>
+                            <field name="create_date"/>
+                            <field name="active"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_tinh_luong" model="ir.ui.view">
+        <field name="name">hr.employee.form.tinh_luong</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Căn cứ tính lương &amp; Đánh giá" name="page_tinh_luong">
+                    <group>
+                        <group string="Căn cứ tính lương">
+                            <field name="luong_co_ban"/>
+                            <field name="phu_cap"/>
+                        </group>
+                    </group>
+                    <field name="ho_so_danh_gia_ids" readonly="1">
+                        <list decoration-success="xep_loai == 'xuat_sac'" decoration-warning="xep_loai == 'can_cai_thien'">
+                            <field name="ky_luong_id"/>
+                            <field name="gio_cong"/>
+                            <field name="gio_ot"/>
+                            <field name="so_lan_di_tre"/>
+                            <field name="thuc_linh"/>
+                            <field name="xep_loai"/>
+                            <field name="nhan_xet"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

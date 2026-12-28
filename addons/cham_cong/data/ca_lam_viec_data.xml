@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- 5 Ca làm việc chuẩn theo Bộ khung ERP -->
+        <record id="ca_hc_01" model="cham_cong.ca_lam_viec">
+            <field name="sequence">1</field>
+            <field name="ma_ca">HC-01</field>
+            <field name="ten_ca">Hành chính chuẩn</field>
+            <field name="loai_ca">co_dinh</field>
+            <field name="gio_bat_dau">8.0</field>
+            <field name="gio_ket_thuc">17.5</field>
+            <field name="nghi_trua_bat_dau">12.0</field>
+            <field name="nghi_trua_ket_thuc">13.5</field>
+            <field name="gio_nghi_trua">1.5</field>
+            <field name="cong_chuan_ngay">1.0</field>
+            <field name="phut_an_han">5</field>
+            <field name="phut_check_in_som_toi_da">60</field>
+            <field name="tu_dong_dong_phien_2359">True</field>
+            <field name="he_so_ot">1.5</field>
+            <field name="gio_cong_chuan_thang">208.0</field>
+            <field name="cho_phep_ngoai_le_cong_tac">True</field>
+            <field name="phu_hop_cho">Khối văn phòng, Nhân sự, Kế toán, Hành chính, Kinh doanh (Sales)</field>
+            <field name="ghi_chu">Khung giờ cố định 08:00 – 17:30, nghỉ trưa 12:00 – 13:30 (tự trừ 1.5h), ân hạn 5 phút. Cho phép Phòng Kinh doanh tạo đơn Đi gặp khách / Công tác ngoại lệ Kiosk.</field>
+        </record>
+
+        <record id="ca_hc_flex" model="cham_cong.ca_lam_viec">
+            <field name="sequence">2</field>
+            <field name="ma_ca">HC-FLEX</field>
+            <field name="ten_ca">Hành chính linh hoạt</field>
+            <field name="loai_ca">linh_hoat</field>
+            <field name="gio_bat_dau">8.0</field>
+            <field name="gio_ket_thuc">17.5</field>
+            <field name="gio_vao_linh_hoat_toi_da">9.5</field>
+            <field name="nghi_trua_bat_dau">12.0</field>
+            <field name="nghi_trua_ket_thuc">13.5</field>
+            <field name="gio_nghi_trua">1.5</field>
+            <field name="cong_chuan_ngay">1.0</field>
+            <field name="phut_an_han">5</field>
+            <field name="phut_check_in_som_toi_da">60</field>
+            <field name="tu_dong_dong_phien_2359">True</field>
+            <field name="he_so_ot">1.5</field>
+            <field name="gio_cong_chuan_thang">208.0</field>
+            <field name="yeu_cau_duyet_ot_truoc">True</field>
+            <field name="phu_hop_cho">Kỹ thuật phần mềm (Dev, QA, BA), Thiết kế, Sáng tạo, Quản lý</field>
+            <field name="ghi_chu">Vào linh hoạt 08:00 – 09:30 (miễn đi muộn trước 09:30), làm đủ 8h thực tế (tự trừ nghỉ trưa 1.5h). OT tối/cuối tuần cần duyệt đơn OT trước.</field>
+        </record>
+
+        <record id="ca_xoay_sang" model="cham_cong.ca_lam_viec">
+            <field name="sequence">3</field>
+            <field name="ma_ca">CA-SANG</field>
+            <field name="ten_ca">Ca xoay Sáng</field>
+            <field name="loai_ca">xoay_ca</field>
+            <field name="gio_bat_dau">6.5</field>
+            <field name="gio_ket_thuc">15.0</field>
+            <field name="nghi_trua_bat_dau">0.0</field>
+            <field name="nghi_trua_ket_thuc">0.0</field>
+            <field name="gio_nghi_trua">0.5</field>
+            <field name="cong_chuan_ngay">1.0</field>
+            <field name="phut_an_han">5</field>
+            <field name="phut_check_in_som_toi_da">60</field>
+            <field name="tu_dong_dong_phien_2359">True</field>
+            <field name="he_so_ot">1.5</field>
+            <field name="gio_cong_chuan_thang">208.0</field>
+            <field name="xoay_ngay_nghi_tuan">True</field>
+            <field name="phu_hop_cho">CSKH, Kỹ thuật trực hệ thống (IT Support), Vận hành</field>
+            <field name="ghi_chu">Khung giờ 06:30 – 15:00, ăn ca 30 phút (8h = 1.0 công). Xoay ngày nghỉ tuần (không mặc định nghỉ CN để tránh tính nhầm OT 200%).</field>
+        </record>
+
+        <record id="ca_xoay_chieu" model="cham_cong.ca_lam_viec">
+            <field name="sequence">4</field>
+            <field name="ma_ca">CA-CHIEU</field>
+            <field name="ten_ca">Ca xoay Chiều</field>
+            <field name="loai_ca">xoay_ca</field>
+            <field name="gio_bat_dau">14.5</field>
+            <field name="gio_ket_thuc">23.0</field>
+            <field name="nghi_trua_bat_dau">0.0</field>
+            <field name="nghi_trua_ket_thuc">0.0</field>
+            <field name="gio_nghi_trua">0.5</field>
+            <field name="cong_chuan_ngay">1.0</field>
+            <field name="phut_an_han">5</field>
+            <field name="phut_check_in_som_toi_da">60</field>
+            <field name="tu_dong_dong_phien_2359">True</field>
+            <field name="he_so_ot">1.5</field>
+            <field name="gio_cong_chuan_thang">208.0</field>
+            <field name="xoay_ngay_nghi_tuan">True</field>
+            <field name="phu_hop_cho">CSKH, Kỹ thuật trực hệ thống (IT Support), Vận hành</field>
+            <field name="ghi_chu">Khung giờ 14:30 – 23:00, ăn ca 30 phút (8h = 1.0 công). Chia lịch trực theo tuần, nghỉ luân phiên 1 ngày/tuần.</field>
+        </record>
+
+        <record id="ca_part_01" model="cham_cong.ca_lam_viec">
+            <field name="sequence">5</field>
+            <field name="ma_ca">PART-01</field>
+            <field name="ten_ca">Ca bán thời gian Sáng</field>
+            <field name="loai_ca">ban_thoi_gian</field>
+            <field name="gio_bat_dau">8.0</field>
+            <field name="gio_ket_thuc">12.0</field>
+            <field name="nghi_trua_bat_dau">0.0</field>
+            <field name="nghi_trua_ket_thuc">0.0</field>
+            <field name="gio_nghi_trua">0.0</field>
+            <field name="cong_chuan_ngay">0.5</field>
+            <field name="phut_an_han">10</field>
+            <field name="phut_check_in_som_toi_da">60</field>
+            <field name="tu_dong_dong_phien_2359">True</field>
+            <field name="he_so_ot">1.5</field>
+            <field name="gio_cong_chuan_thang">104.0</field>
+            <field name="phu_hop_cho">Thực tập sinh (Intern), Cộng tác viên (Ca Sáng)</field>
+            <field name="ghi_chu">Ca bán thời gian buổi Sáng 08:00 – 12:00 (không nghỉ giữa ca, 4h = 0.5 công). Tính công theo tổng buổi/giờ thực tế thay vì ép đủ 26 công/tháng.</field>
+        </record>
+
+        <record id="ca_part_02" model="cham_cong.ca_lam_viec">
+            <field name="sequence">6</field>
+            <field name="ma_ca">PART-02</field>
+            <field name="ten_ca">Ca bán thời gian Chiều</field>
+            <field name="loai_ca">ban_thoi_gian</field>
+            <field name="gio_bat_dau">13.5</field>
+            <field name="gio_ket_thuc">17.5</field>
+            <field name="nghi_trua_bat_dau">0.0</field>
+            <field name="nghi_trua_ket_thuc">0.0</field>
+            <field name="gio_nghi_trua">0.0</field>
+            <field name="cong_chuan_ngay">0.5</field>
+            <field name="phut_an_han">10</field>
+            <field name="phut_check_in_som_toi_da">60</field>
+            <field name="tu_dong_dong_phien_2359">True</field>
+            <field name="he_so_ot">1.5</field>
+            <field name="gio_cong_chuan_thang">104.0</field>
+            <field name="phu_hop_cho">Thực tập sinh (Intern), Cộng tác viên (Ca Chiều)</field>
+            <field name="ghi_chu">Ca bán thời gian buổi Chiều 13:30 – 17:30 (không nghỉ giữa ca, 4h = 0.5 công). Tính công theo tổng buổi/giờ thực tế thay vì ép đủ 26 công/tháng.</field>
+        </record>
+
+        <!-- Cron hàng đêm: Quy tắc 3 tự đánh dấu Cần xử lý cho phiên quên Check-out sau 23:59 -->
+        <record id="ir_cron_flag_missing_checkouts" model="ir.cron">
+            <field name="name">Chấm công: Đánh dấu quên Check-out sau 23:59</field>
+            <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_flag_missing_checkouts()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

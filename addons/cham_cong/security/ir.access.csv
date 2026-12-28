@@ -1,0 +1,26 @@
+id,name,model_id,group_id/id,operation,domain
+access_hr_employee_own_read,hr.employee.own.read,hr.employee,base.group_user,r,"[('user_id', '=', user.id)]"
+access_ca_lam_viec_admin,cham_cong.ca_lam_viec.admin,cham_cong.ca_lam_viec,hr.group_hr_user,crud,
+access_ca_lam_viec_sys,cham_cong.ca_lam_viec.sys,cham_cong.ca_lam_viec,base.group_system,crud,
+access_ca_lam_viec_emp,cham_cong.ca_lam_viec.emp,cham_cong.ca_lam_viec,base.group_user,r,
+access_phan_ca_admin,cham_cong.phan_ca.admin,cham_cong.phan_ca,hr.group_hr_user,crud,
+access_phan_ca_sys,cham_cong.phan_ca.sys,cham_cong.phan_ca,base.group_system,crud,
+access_phan_ca_emp,cham_cong.phan_ca.emp,cham_cong.phan_ca,base.group_user,r,"[('employee_id.user_id', '=', user.id)]"
+access_khuon_mat_admin,cham_cong.khuon_mat.admin,cham_cong.khuon_mat,hr.group_hr_user,crud,
+access_khuon_mat_sys,cham_cong.khuon_mat.sys,cham_cong.khuon_mat,base.group_system,crud,
+access_khuon_mat_emp,cham_cong.khuon_mat.emp,cham_cong.khuon_mat,base.group_user,r,"[('employee_id.user_id', '=', user.id)]"
+access_phien_kiosk_admin,cham_cong.phien_kiosk.admin,cham_cong.phien_kiosk,hr.group_hr_user,crud,
+access_phien_kiosk_sys,cham_cong.phien_kiosk.sys,cham_cong.phien_kiosk,base.group_system,crud,
+access_phien_kiosk_emp,cham_cong.phien_kiosk.emp,cham_cong.phien_kiosk,base.group_user,r,"[('employee_id.user_id', '=', user.id)]"
+access_ky_cong_admin,cham_cong.ky_cong.admin,cham_cong.ky_cong,hr.group_hr_user,crud,
+access_ky_cong_sys,cham_cong.ky_cong.sys,cham_cong.ky_cong,base.group_system,crud,
+access_ky_cong_emp,cham_cong.ky_cong.emp,cham_cong.ky_cong,base.group_user,r,
+access_bang_cong_admin,cham_cong.bang_cong.admin,cham_cong.bang_cong,hr.group_hr_user,crud,
+access_bang_cong_sys,cham_cong.bang_cong.sys,cham_cong.bang_cong,base.group_system,crud,
+access_bang_cong_emp,cham_cong.bang_cong.emp,cham_cong.bang_cong,base.group_user,r,"[('employee_id.user_id', '=', user.id)]"
+access_hr_attendance_emp_own_read,hr.attendance.emp.own.read,hr.attendance,base.group_user,r,"[('employee_id.user_id', '=', user.id)]"
+access_kich_hoat_admin,cham_cong.kich_hoat.admin,cham_cong.kich_hoat,hr.group_hr_user,crud,
+access_kich_hoat_sys,cham_cong.kich_hoat.sys,cham_cong.kich_hoat,base.group_system,crud,
+access_don_giai_trinh_admin,cham_cong.don_giai_trinh.admin,cham_cong.don_giai_trinh,hr.group_hr_user,crud,
+access_don_giai_trinh_sys,cham_cong.don_giai_trinh.sys,cham_cong.don_giai_trinh,base.group_system,crud,
+access_don_giai_trinh_emp,cham_cong.don_giai_trinh.emp,cham_cong.don_giai_trinh,base.group_user,cr,"[('employee_id.user_id', '=', user.id)]"

@@ -74,10 +74,10 @@ fi
 
 database=$(venv/bin/python -c 'import configparser, sys; c = configparser.ConfigParser(); c.read(sys.argv[1]); print(c.get("options", "db_name"))' "$config")
 installed=$(psql -d "$database" -Atqc "SELECT count(*) FROM ir_module_module
-    WHERE state = 'installed' AND name IN ('nhan_su', 'quan_ly_van_ban', 'auto_backup', 'muk_web_theme')" 2>/dev/null || true)
-if [[ $installed != 4 ]]; then
+    WHERE state = 'installed' AND name IN ('auto_backup', 'muk_web_theme', 'cham_cong', 'tinh_luong', 'bao_cao_nhan_su')" 2>/dev/null || true)
+if [[ $installed != 5 ]]; then
     venv/bin/python odoo-bin.py -c "$config" -d "$database" \
-        -i nhan_su,quan_ly_van_ban,auto_backup,muk_web_theme \
+        -i auto_backup,muk_web_theme,cham_cong,tinh_luong,bao_cao_nhan_su \
         --without-demo --stop-after-init
 fi
 

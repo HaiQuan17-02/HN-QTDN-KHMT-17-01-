@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bao_cao_nhan_su.ErpAiAssistant">
+        <div class="o_ai_root">
+            <!-- Floating Action Button -->
+            <button t-if="!this.state.open" type="button" class="o_ai_fab" t-on-click="() => this.toggleOpen()" title="Mở Trợ lý AI ERP">
+                <span>✨ Trợ lý AI</span>
+                <span class="o_ai_pulse"></span>
+            </button>
+
+            <!-- Chat Window -->
+            <div t-else="" t-attf-class="o_ai_panel {{ this.state.wide ? 'is-wide' : '' }}">
+                <!-- Header -->
+                <div class="o_ai_head">
+                    <div class="o_ai_head_left">
+                        <div class="o_ai_avatar">✨</div>
+                        <div>
+                            <div class="o_ai_title">Trợ lý AI ERP</div>
+                            <div class="o_ai_sub">
+                                <span class="o_ai_dot"></span>
+                                <span><t t-out="this.state.roleLabel"/> • Gemini</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="o_ai_head_btns">
+                        <button type="button" class="o_ai_icon_btn" t-on-click="() => this.toggleWide()" title="Mở rộng / Thu gọn">⇔</button>
+                        <button type="button" class="o_ai_icon_btn" t-on-click="() => this.resetChat()" title="Hội thoại mới">↻</button>
+                        <button type="button" class="o_ai_icon_btn" t-on-click="() => this.toggleOpen()" title="Đóng">✕</button>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation Strip -->
+                <div class="o_ai_nav_strip" t-if="this.state.quickActions.length">
+                    <t t-foreach="this.state.quickActions" t-as="act" t-key="act.label">
+                        <button type="button" class="o_ai_nav_chip" t-on-click="() => this.runAction(act)">
+                            ↗ <t t-out="act.label"/>
+                        </button>
+                    </t>
+                </div>
+
+                <!-- Messages Feed -->
+                <div class="o_ai_messages">
+                    <t t-foreach="this.state.messages" t-as="m" t-key="m.id">
+                        <div t-attf-class="o_ai_msg_row {{ m.role === 'user' ? 'is-user' : 'is-bot' }}">
+                            <div t-attf-class="o_ai_bubble {{ m.role === 'user' ? 'is-user' : 'is-bot' }} {{ m.isError ? 'is-error' : '' }}">
+                                <t t-foreach="m.blocks" t-as="blk" t-key="blk.idx">
+                                    <div t-attf-class="{{ blk.isBullet ? 'o_ai_bullet' : 'o_ai_line' }}">
+                                        <t t-if="blk.isBullet">• </t>
+                                        <t t-foreach="blk.parts" t-as="seg" t-key="seg.idx">
+                                            <strong t-if="seg.bold"><t t-out="seg.text"/></strong>
+                                            <t t-else="" t-out="seg.text"/>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                            <div class="o_ai_msg_actions" t-if="m.actions and m.actions.length">
+                                <t t-foreach="m.actions" t-as="sa" t-key="sa.label">
+                                    <button type="button" class="o_ai_act_btn" t-on-click="() => this.runAction(sa)">
+                                        → <t t-out="sa.label"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Typing indicator -->
+                    <div t-if="this.state.sending" class="o_ai_msg_row is-bot">
+                        <div class="o_ai_typing">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Prompts (shown when conversation just started) -->
+                <div class="o_ai_prompts" t-if="this.state.messages.length &lt;= 1 and this.state.quickPrompts.length">
+                    <t t-foreach="this.state.quickPrompts" t-as="qp" t-key="qp">
+                        <button type="button" class="o_ai_prompt_chip" t-on-click="() => this.sendQuickPrompt(qp)">
+                            <t t-out="qp"/>
+                        </button>
+                    </t>
+                </div>
+
+                <!-- Input Bar -->
+                <div class="o_ai_input_bar">
+                    <textarea rows="1"
+                              placeholder="Hỏi về chấm công, lương, ca làm việc, đơn giải trình..."
+                              t-att-value="this.state.draft"
+                              t-on-input="(ev) => this.onDraftInput(ev)"
+                              t-on-keydown="(ev) => this.onKeyDown(ev)"/>
+                    <button type="button" class="o_ai_send_btn"
+                            t-att-disabled="this.state.sending || !this.state.draft.trim()"
+                            t-on-click="() => this.sendMessage()" title="Gửi">
+                        ➤
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
